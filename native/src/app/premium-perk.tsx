@@ -121,7 +121,7 @@ function Preview({ id }: { id: PerkId }) {
         </View>
       );
     case 'botlab':
-      // The eight dials, each from one end to the other, then the roster line.
+      // The five dials, each from one end to the other, then the roster line.
       return (
         <View style={{ gap: spacing.sm }}>
           <View style={{ ...box, gap: spacing.sm }}>

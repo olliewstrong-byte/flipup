@@ -128,7 +128,7 @@ function Empty({ onMake }: { onMake: () => void }) {
           No bots yet
         </ThemedText>
         <ThemedText variant="subhead" tone="secondaryLabel" style={{ textAlign: 'center' }}>
-          Give it a name and a face, then turn the dials: how many hands it plays, how often it bluffs, how much it talks.
+          Give it a name and a face, then turn the dials: how many hands it plays, how hard it bets, how often it bluffs.
         </ThemedText>
       </View>
       <PressableScale

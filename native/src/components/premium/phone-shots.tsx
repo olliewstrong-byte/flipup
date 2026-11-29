@@ -121,7 +121,7 @@ function Panel({ children, pad = spacing.sm }: { children: ReactNode; pad?: numb
 const noop = () => undefined;
 
 /** Bot Lab's editor with a bot being made: its face, its name, what kind of player it is, and its dials. */
-const SAMPLE_DIALS: LabDials = { hands: 3, aggression: 8, bluffing: 7, calling: 4, skill: 9, temper: 2, speed: 6, chat: 7, tone: 'trash' };
+const SAMPLE_DIALS: LabDials = { hands: 3, aggression: 8, bluffing: 7, calling: 4, skill: 9 };
 function BotLabScreen() {
   return (
     <Page title="New bot">
