@@ -85,8 +85,8 @@ export const L6: Record<string, Lesson> = {
     why: 'Check-raise all in: their range is overpairs, A-Q and K-Q, and you beat everything but Q-Q. A tight, passive player won’t bet three streets for you, so the money has to go in while they’re still putting chips in. Their overpairs and top pairs call the last 15 big blinds; calling and hoping for a river bet risks a check behind.',
     streets: [
       { street: 'preflop', text: 'Three players limp, a tight, passive player raises over them, and six of you call, you with T♠T♣ in the big blind. A tight raise over limpers is narrow.', range: 'Big pairs J-J to A-A, and A-K, A-Q and K-Q.' },
-      { street: 'flop', text: 'You flop top set on a dry T♥6♠4♣. It checks to the raiser, who bets, and only you call.', range: 'Overpairs, A-K and A-Q betting, smaller sets.' },
-      { street: 'turn', text: 'The Q♦ gives A-Q and K-Q top pair and Q-Q a set. They bet again, and a passive player often checks the river with one pair.', range: 'J-J, K-K, A-A, A-Q, K-Q, Q-Q, smaller sets.' },
+      { street: 'flop', text: 'You flop top set on a dry T♥6♠4♣. It checks to the raiser, who bets, and only you call.', range: 'Overpairs, and A-K and A-Q betting.' },
+      { street: 'turn', text: 'The Q♦ gives A-Q and K-Q top pair and Q-Q a set. They bet again, and a passive player often checks the river with one pair.', range: 'J-J, K-K, A-A, A-Q, K-Q and Q-Q.' },
     ],
     takeaway: 'Against a passive player who won’t keep betting, get your value in while they’re still putting chips in.',
   },
