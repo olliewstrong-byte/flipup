@@ -21,15 +21,6 @@ export const L4: Record<string, Lesson> = {
     ],
     takeaway: 'When a capped range checks to you and you’re ahead of most of it, a small bet gets paid by weaker pairs.',
   },
-  'two-pair-turn-shove': {
-    why: 'Call: you need only 23%, and your hand is near the top of your range. They shove K-J, J-J and A-3 for value, but also worse kings like K-Q and K-T and every club and straight draw. Against all of that you win more than enough. Betting small and then folding to a shove would be the real mistake.',
-    streets: [
-      { street: 'preflop', text: 'You open A♦K♠ under the gun, 52 big blinds deep; the hijack and both blinds call. The hijack’s best hands would 3-bet.', range: 'Pairs, suited aces, broadways like K-Q, K-J and Q-T, suited connectors.' },
-      { street: 'flop', text: 'You flop top pair, top kicker on K♣J♥3♣. You bet 10 into 16 and only the hijack calls, which keeps kings, jacks, two pairs and draws.', range: 'Kings, jacks, K-J and sets, club draws, straight draws like Q-T.' },
-      { street: 'turn', text: 'The 3♦ gives A-3 trips and J-J a full house. You bet 12 into 36 and the hijack shoves for 38. With most of your stack already in, you only need to call 26 more.', range: 'Value: K-J, J-J and A-3. Also shoving: K-Q, K-T, club draws and Q-T.' },
-    ],
-    takeaway: 'When your stack is short and the price is good, don’t bet small and fold: a strong hand calls the shove.',
-  },
   'big-draw-multiway-turn': {
     why: 'Call: you’re getting about 8.5 to 1 with around 15 outs, and a raise is unlikely to fold three players. Some outs aren’t clean: the T♣ and 5♣ also make club flushes, and a higher heart draw can beat yours. Even counting fewer, the price is easily good enough, and calling keeps everyone in to pay you when you hit.',
     streets: [
