@@ -21,15 +21,6 @@ export const L4: Record<string, Lesson> = {
     ],
     takeaway: 'When a capped range checks to you and you’re ahead of most of it, a small bet gets paid by weaker pairs.',
   },
-  'big-draw-multiway-turn': {
-    why: 'Call: you’re getting about 8.5 to 1 with around 15 outs, and a raise is unlikely to fold three players. Some outs aren’t clean: the T♣ and 5♣ also make club flushes, and a higher heart draw can beat yours. Even counting fewer, the price is easily good enough, and calling keeps everyone in to pay you when you hit.',
-    streets: [
-      { street: 'preflop', text: 'Four players limp, you with 9♥6♥; the button raises and three of you call. Everyone is wide and full of suited, connected hands.', range: 'Wide: suited hands, connectors, pairs and broadways.' },
-      { street: 'flop', text: 'On K♥8♣7♣ the button bets and everyone calls. You have an open-ended draw, a five or a ten. With four players, the calls come from kings, pairs and draws.', range: 'Kings, eights and sevens, club draws, straight draws, and pairs.' },
-      { street: 'turn', text: 'The 3♥ adds a heart draw to your open-ender. The button bets small, 14.5, and two players call before you. A small bet multiway is perfect for a big draw: great price, and someone usually has a made hand that won’t fold.', range: 'Kings, eights and sevens, sets and overpairs, club draws, some higher heart draws.' },
-    ],
-    takeaway: 'In a multiway pot, call with a big draw at a good price; a raise rarely makes everyone fold.',
-  },
   'top-pair-ace-river': {
     why: 'Fold: the ace hit exactly the hands they were betting with. Their aces, overpairs, sets, two pair and K-Q all beat you, and many of their draws now have a pair of aces, so few missed draws are left to bluff. You need 29%, and you win far less often.',
     streets: [
