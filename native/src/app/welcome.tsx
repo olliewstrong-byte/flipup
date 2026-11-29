@@ -198,7 +198,7 @@ function Welcome() {
           <Button variant="party" tint="blue" size="lg" title={host ? `Sit down at ${host}'s table` : 'Continue'} disabled={!ok} onPress={go} />
           {!typing && (
             <Text maxFontSizeMultiplier={1.6} style={{ fontSize: 13, lineHeight: 18, color: QUIET, textAlign: 'center' }}>
-              You can change both on your profile.
+              You can change both in the You tab.
             </Text>
           )}
         </View>

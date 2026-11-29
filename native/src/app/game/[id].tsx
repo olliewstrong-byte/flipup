@@ -34,7 +34,6 @@ export default function GameSheet() {
     router.back();
     unlockToHost([variant], premium);
   };
-  const look = gameLook(variant);
   const go = (mode: 'friends' | 'bots') => {
     router.back();
     router.push({ pathname: mode === 'friends' ? '/play-friends' : '/play-bots', params: { variant } });

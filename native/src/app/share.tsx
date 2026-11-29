@@ -61,7 +61,7 @@ function Hub() {
             moments.map((m) => <MomentRow key={`${m.kind}:${m.replay.id}`} m={m} />)
           ) : (
             <Empty
-              line="Tap Save hand at the table after a hand you want to keep. It lands here."
+              line="After a hand you want to keep, tap the bookmark in the table bar. It lands here."
             />
           )}
           {replays.length > 0 && (

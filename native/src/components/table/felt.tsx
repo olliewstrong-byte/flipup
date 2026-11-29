@@ -138,12 +138,13 @@ export function FeltOval({ game, me, heightLimit }: { game: Game; me: Player | u
   const [recapHand, setRecapHand] = useState<string | null>(null);
   const recap = !!recapKey && recapHand === recapKey;
   // The table screen never scrolls: a board that needs more room than the phone has left (the cross or the clock on
-  // a small phone) keeps its layout and shrinks to fit, from the top.
+  // a small phone) keeps its layout and shrinks to fit, from the top: down to half size, so on an iPhone SE the
+  // cross's and the clock's bottom cards aren't cut off by the seat area's edge (at 60% they were).
   // At 320pt wide (an SE with Display Zoom) the stadium may get shorter, down to 160pt, before anything is scaled,
   // so the board keeps its full-size cards instead of the whole oval shrinking to half.
   const floor = width < 350 && feltHeight(variant, 0) < 300 ? 160 : feltHeight(variant, 0);
   const natural = Math.min(feltHeight(variant, height), Math.max(floor, heightLimit ?? Infinity));
-  const fit = heightLimit && heightLimit > 0 && heightLimit < natural ? Math.max(0.6, heightLimit / natural) : 1;
+  const fit = heightLimit && heightLimit > 0 && heightLimit < natural ? Math.max(0.5, heightLimit / natural) : 1;
 
   // The clock puts the game, the pot and the hand in its middle, so its twelve cards get the whole felt.
   const clock = variant === 'circle' && !game.memory;
