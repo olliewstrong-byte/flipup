@@ -10,12 +10,11 @@ import { GrainBackground } from '@/components/grain-background';
 import { PANEL_RADIUS, usePanel } from '@/components/grouped-list';
 import { haptic } from '@/components/haptics';
 import { Icon } from '@/components/icon';
-import { SegmentedControl } from '@/components/segmented-control';
 import { OPEN_BUTTON_ROOM, OpenTableButton } from '@/components/setup/open-table-button';
 import { NavRow } from '@/components/setup/setup-header';
 import { Swap } from '@/components/swap';
 import { ThemedText } from '@/components/themed-text';
-import { DIAL_IDS, isNameBlocked, LAB_DIALS, LAB_FACES, LAB_NAME_MAX, labName, labPersona, MAX_LAB_BOTS, type LabDials, type LabTone } from '@/engine';
+import { DIAL_IDS, isNameBlocked, LAB_DIALS, LAB_FACES, LAB_NAME_MAX, labName, labPersona, MAX_LAB_BOTS, type LabDials } from '@/engine';
 import { enter, exit } from '@/motion/presets';
 import { useReduceMotion } from '@/motion/use-reduce-motion';
 import { usePremium } from '@/state/premium';
@@ -23,14 +22,9 @@ import { deleteLabBot, labBot, labBots, newLabBot, restoreLabBot, saveLabBot, ty
 import { offerUndo } from '@/state/undo';
 import { brand, ForceScheme, ROUNDED, spacing } from '@/theme';
 
-const TONES: { value: LabTone; label: string }[] = [
-  { value: 'friendly', label: 'Friendly' },
-  { value: 'trash', label: 'Trash talk' },
-];
-
 /**
  * Making or changing a Bot Lab bot (`?id=` for one you have): its face (a tap opens the faces under it), its name
- * typed straight into the big title, then the eight dials two to a row on one panel, and how it talks. Save is
+ * typed straight into the big title, then the five dials, one a row on one panel (how it plays; it talks like every other bot). Save is
  * pinned at the bottom; a bot you have also has Delete, which can be undone. Always dark, like the lobby.
  */
 export default function BotLabEditScreen() {
@@ -185,16 +179,6 @@ function Editor() {
               </View>
             ))}
           </View>
-        </View>
-
-        <View style={{ gap: spacing.sm }}>
-          <ThemedText variant="title2" accessibilityRole="header" style={{ fontFamily: ROUNDED, fontWeight: '800' }}>
-            Table talk
-          </ThemedText>
-          <SegmentedControl label="Table talk" options={TONES} value={bot.dials.tone} onChange={(tone) => dial({ tone })} />
-          <ThemedText variant="footnote" tone="secondaryLabel" style={{ paddingHorizontal: spacing.xxs }}>
-            How much it says is the Chat dial. Bots only ever use FlipUp’s own lines.
-          </ThemedText>
         </View>
 
         {editing && (

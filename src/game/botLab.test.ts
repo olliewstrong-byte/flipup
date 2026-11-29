@@ -40,7 +40,8 @@ describe('Bot Lab', () => {
     expect(parseLabBot(spec())).toEqual(spec());
     expect(parseLabBot(spec({ hands: 11 }))).toBeNull();
     expect(parseLabBot(spec({ hands: 2.5 }))).toBeNull();
-    expect(parseLabBot({ ...spec(), dials: { ...DEFAULT_DIALS, tone: 'rude' } })).toBeNull();
+    // Bots saved before Temper, Speed, Chat and the talk tone went still load, without them.
+    expect(parseLabBot({ ...spec(), dials: { ...DEFAULT_DIALS, temper: 9, speed: 2, chat: 7, tone: 'trash' } })).toEqual(spec());
     // A picker face would let a bot pass for a friend.
     expect(parseLabBot(spec({}, 'Robo', '😎'))).toBeNull();
     expect(parseLabBot(spec({}, '   '))).toBeNull();
@@ -69,7 +70,7 @@ describe('Bot Lab', () => {
   });
 
   it('turns every setting into a style the brain can use', () => {
-    const corners: LabDials[] = [0, 10].flatMap((v) => (['friendly', 'trash'] as const).map((tone) => ({ ...Object.fromEntries(DIAL_IDS.map((id) => [id, v])), tone }) as LabDials));
+    const corners: LabDials[] = [0, 10].map((v) => Object.fromEntries(DIAL_IDS.map((id) => [id, v])) as LabDials);
     for (const d of [...corners, DEFAULT_DIALS]) {
       const s = labStyle(d);
       const nums = [...Object.values(s.pre), ...Object.values(s.post).flat(), s.adapt, ...Object.values(s.mind), ...Object.values(s.tempo), ...Object.values(s.show), s.talk.chatty];
@@ -77,7 +78,9 @@ describe('Bot Lab', () => {
       expect(s.post.sizes.length).toBeGreaterThan(0);
       expect(s.tempo.speed).toBeGreaterThan(0);
       expect(s.post.wobble).toBeGreaterThan(0);
-      expect(s.talk.tone).toBe(d.tone);
+      // Every lab bot talks like a regular, about what happens in the hand.
+      expect(s.talk).toEqual(labStyle(DEFAULT_DIALS).talk);
+      expect(s.talk.chatty).toBeGreaterThan(0);
     }
     // Each dial moves what it says.
     const at = (id: keyof LabDials, v: number) => labStyle({ ...DEFAULT_DIALS, [id]: v });
@@ -87,15 +90,12 @@ describe('Bot Lab', () => {
     expect(at('bluffing', 10).post.bluff).toBeGreaterThan(at('bluffing', 0).post.bluff);
     expect(at('calling', 10).post.sticky).toBeGreaterThan(at('calling', 0).post.sticky);
     expect(at('skill', 10).post.sense).toBeGreaterThan(at('skill', 0).post.sense);
-    expect(at('temper', 10).mind.tilt).toBeGreaterThan(at('temper', 0).mind.tilt);
-    expect(at('speed', 10).tempo.speed).toBeLessThan(at('speed', 0).tempo.speed);
-    expect(at('chat', 10).talk.chatty).toBeGreaterThan(at('chat', 0).talk.chatty);
     expect(LAB_DIALS.map((d) => d.id)).toEqual(DIAL_IDS);
   });
 
   it('plays hands at a table with lab bots and named bots, keeping every chip', () => {
     let game = createTable({ hostDeviceId: HOST, name: 'Host', emoji: '😎', settings: { ...DEFAULT_SETTINGS, turnSeconds: 5 }, bots: 2, code: null, now: 1000 });
-    for (const d of [{ hands: 10, aggression: 10, bluffing: 10 }, { hands: 0, calling: 0, skill: 0 }, { calling: 10, skill: 10, speed: 10 }]) {
+    for (const d of [{ hands: 10, aggression: 10, bluffing: 10 }, { hands: 0, calling: 0, skill: 0 }, { calling: 10, skill: 10 }]) {
       const r = applyAction(game, { type: 'addBot', lab: spec(d, 'Lab') }, ctx());
       if (!r.ok) throw new Error(r.error);
       game = r.game;

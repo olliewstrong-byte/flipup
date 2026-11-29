@@ -1,6 +1,8 @@
 // Bot Lab: bots people make themselves on their phone (Settings > Bot Lab) and seat at their own tables.
 //
-// A lab bot is a name, a face and eight dials from 0 to 10, plus how it talks. The dials are turned into a full
+// A lab bot is a name, a face and five dials from 0 to 10, all about how it plays (the owner, 29 Nov 2026: Temper,
+// Speed, Chat and the Friendly/Trash talk choice went; a lab bot talks like every other bot, about what happens in
+// the hand). The dials are turned into a full
 // `Style` (botStyles.ts) here, so a lab bot plays through the same brain as the named bots (`decide()` in
 // botPlay.ts, or the game's own in botVariants.ts); the everyday Hold'em engine leaves it alone. The dials stay on
 // the server (or the bots-only phone): `redactForDevice()` strips them like any bot's style. Bot Lab is Premium (the
@@ -14,11 +16,10 @@ export const MAX_LAB_BOTS = 25;
 /** The same as `LIMITS.maxNameLength` (reducer.ts imports this file, so it can't be read from there). */
 export const LAB_NAME_MAX = 10;
 
-export type DialId = 'hands' | 'aggression' | 'bluffing' | 'calling' | 'skill' | 'temper' | 'speed' | 'chat';
-export type LabTone = 'friendly' | 'trash';
+export type DialId = 'hands' | 'aggression' | 'bluffing' | 'calling' | 'skill';
 
 /** Every dial is a whole number from 0 to 10. */
-export type LabDials = Record<DialId, number> & { tone: LabTone };
+export type LabDials = Record<DialId, number>;
 
 export interface LabDial {
   id: DialId;
@@ -36,15 +37,12 @@ export const LAB_DIALS: LabDial[] = [
   { id: 'bluffing', name: 'Bluffing', low: 'Honest', high: 'Bluffer', words: ['Never bluffs', 'Rarely', 'Sometimes', 'Often', 'Always at it'] },
   { id: 'calling', name: 'Calling', low: 'Folds', high: 'Calls', words: ['Folds to anything', 'Cautious', 'Fair', 'Sticky', 'Calls it all'] },
   { id: 'skill', name: 'Skill', low: 'Beginner', high: 'Expert', words: ['First night', 'Learning', 'Solid', 'Sharp', 'Pro'] },
-  { id: 'temper', name: 'Temper', low: 'Calm', high: 'Hothead', words: ['Ice cold', 'Steady', 'Human', 'Touchy', 'Tilts hard'] },
-  { id: 'speed', name: 'Speed', low: 'Thinker', high: 'Quick', words: ['Takes ages', 'Thoughtful', 'Normal', 'Quick', 'Instant'] },
-  { id: 'chat', name: 'Chat', low: 'Quiet', high: 'Chatty', words: ['Silent', 'Quiet', 'Says a bit', 'Talkative', 'Never stops'] },
 ];
 
 export const DIAL_IDS = LAB_DIALS.map((d) => d.id);
 
-/** A new bot's dials: the middle of everything, friendly. */
-export const DEFAULT_DIALS: LabDials = { hands: 5, aggression: 5, bluffing: 5, calling: 5, skill: 5, temper: 5, speed: 5, chat: 5, tone: 'friendly' };
+/** A new bot's dials: the middle of everything. */
+export const DEFAULT_DIALS: LabDials = { hands: 5, aggression: 5, bluffing: 5, calling: 5, skill: 5 };
 
 /** A word for where a dial sits. */
 export const dialWord = (d: LabDial, v: number): string => d.words[v <= 1 ? 0 : v <= 3 ? 1 : v <= 6 ? 2 : v <= 8 ? 3 : 4];
@@ -72,12 +70,14 @@ export interface LabBotSpec {
 
 const isDial = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 10;
 
-/** Dials with every key a whole number from 0 to 10 and a known tone, or null. Unknown keys are dropped. */
+/**
+ * Dials with every key a whole number from 0 to 10, or null. Unknown keys are dropped, so bots saved before Temper,
+ * Speed, Chat and the talk tone went (and older apps that still send them) keep working.
+ */
 export function parseDials(raw: unknown): LabDials | null {
   if (typeof raw !== 'object' || raw === null) return null;
   const r = raw as Record<string, unknown>;
-  if (r.tone !== 'friendly' && r.tone !== 'trash') return null;
-  const out = { tone: r.tone } as LabDials;
+  const out = {} as LabDials;
   for (const id of DIAL_IDS) {
     if (!isDial(r[id])) return null;
     out[id] = r[id];
@@ -101,7 +101,7 @@ export function parseLabBot(raw: unknown): LabBotSpec | null {
 }
 
 const STYLE_CACHE = new Map<string, Style>();
-const keyOf = (d: LabDials) => `${DIAL_IDS.map((id) => d[id]).join(',')}:${d.tone}`;
+const keyOf = (d: LabDials) => DIAL_IDS.map((id) => d[id]).join(',');
 const clamp = (x: number, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, x));
 
 /**
@@ -118,10 +118,7 @@ export function labStyle(d: LabDials): Style {
     aggro = v('aggression'),
     bluff = v('bluffing'),
     call = v('calling'),
-    skill = v('skill'),
-    temper = v('temper'),
-    speed = v('speed'),
-    chat = v('chat');
+    skill = v('skill');
   const c = (x: number) => x - 0.5;
   const base = STYLES.pro;
   const loose = hands > 0.5 ? (hands - 0.5) * 2 * 0.6 : 0;
@@ -139,7 +136,7 @@ export function labStyle(d: LabDials): Style {
       iso: aggro * 0.8,
       shove: 0.6 + aggro * 0.4 + loose * 0.5,
       callShove: c(call) * 0.08,
-      survival: clamp(0.9 - temper * 0.7 - aggro * 0.2),
+      survival: clamp(0.55 - aggro * 0.2),
     },
     post: {
       sense: 0.2 + skill * 0.8,
@@ -176,10 +173,11 @@ export function labStyle(d: LabDials): Style {
       texture: skill * 0.4,
       exploit: skill,
     },
-    mind: { tilt: 0.05 + temper * 0.6, grudge: temper * 0.6 },
-    tempo: { speed: 1.4 - speed * 0.8, tank: 1.5 - speed, snap: 0.03 + speed * 0.4, hollywood: 0.1 },
+    // Temper and speed are a regular's (what the middle of the old dials gave), and it talks like one.
+    mind: { tilt: 0.35, grudge: 0.3 },
+    tempo: { speed: 1, tank: 1, snap: 0.23, hollywood: 0.1 },
     show: { bluffs: bluff * 0.3, strong: 0.05 + (1 - skill) * 0.1, folds: (1 - call) * 0.12 },
-    talk: { tone: d.tone, chatty: 0.03 + chat * 0.87 },
+    talk: base.talk,
   };
   STYLE_CACHE.set(key, style);
   return style;
