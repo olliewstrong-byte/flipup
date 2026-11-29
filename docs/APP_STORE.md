@@ -79,8 +79,8 @@ purchase. Apps may not use their own mechanisms to unlock content or functionali
 you have a restore mechanism for any restorable in-app purchases."
 
 **Subscriptions (November 2026, the owner's call): Premium is now sold as auto-renewing subscriptions.**
-- One subscription group, "FlipUp Premium", with two products: `flipup.premium.monthly` at $7.00 a month and
-  `flipup.premium.yearly` at $50.00 a year (`native/appInfo.ts`). Each has an introductory offer, **pay up front,
+- One subscription group, "FlipUp Premium", with two products: `flipup.premium.monthly` at $6.99 a month and
+  `flipup.premium.yearly` at $49.99 a year (`native/appInfo.ts`). Each has an introductory offer, **pay up front,
   $1.00 for the first month** (set it per product in App Store Connect > Subscriptions > Subscription Prices >
   Introductory Offers). The plan was $1 for 14 days, but Apple's shortest pay-up-front offer is one month (free
   trials can be 3 days, 1 or 2 weeks, or longer; checked 15 November 2026), so the owner picked a month. The app

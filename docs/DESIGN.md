@@ -18,7 +18,7 @@
 > Send the code, Friends sit down on their phones) and a name counter. The **You tab** has Your look (card backs, gold
 > name, table felt as tiles showing what you wear). **Card packs** open on the pack you wear, fanned big, and a crowned
 > pack is tried on there with Unlock with Premium before the offer. **Premium**'s buttons say the deal ("Subscribe
-> for $50.00 a year", or the intro offer) and yearly says what it works out to a month.
+> for $49.99 a year", or the intro offer) and yearly says what it works out to a month.
 
 > **21 Nov 2026 (owner): the Demo replaces How to Play.** Every game's Demo button (Home under the game's name, the
 > game sheet's picture, the lobby's game card, the games shelf, the profile's Demos, the Premium games list) opens one

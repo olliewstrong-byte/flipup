@@ -30,7 +30,7 @@ You've made the subscriptions. Run Actions > **App Store Connect check** (no inp
 App Store Connect key the iOS build uses and prints `ok` or `FIX` for each thing the app and server rely on:
 
 - Both product IDs exactly `flipup.premium.monthly` and `flipup.premium.yearly`, in one group, 1 month and 1 year.
-- US prices $7.00 and $50.00 (a different price is fine if you chose it; the app shows whatever the App Store says).
+- US prices $6.99 and $49.99 (a different price is fine if you chose it; the app shows whatever the App Store says).
 - An introductory offer on each (the plan was pay up front, 1 month, $1.00; the app words whatever is set).
 - A localization (display name and description) and a review screenshot on each.
 - Family Sharing off (the server ties Premium to one purchase).

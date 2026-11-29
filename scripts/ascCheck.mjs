@@ -8,8 +8,8 @@ import { readFileSync } from 'node:fs';
 const APP_ID = '6829639428'; // native/appInfo.ts appStoreId
 const NOTIFY_URL = 'https://playflipup.com/api/apple/notifications';
 const WANT = [
-  { id: 'flipup.premium.monthly', period: 'ONE_MONTH', usd: 7 },
-  { id: 'flipup.premium.yearly', period: 'ONE_YEAR', usd: 50 },
+  { id: 'flipup.premium.monthly', period: 'ONE_MONTH', usd: 6.99 },
+  { id: 'flipup.premium.yearly', period: 'ONE_YEAR', usd: 49.99 },
 ];
 
 const { ASC_KEY_PATH, ASC_KEY_ID, ASC_ISSUER_ID } = process.env;
