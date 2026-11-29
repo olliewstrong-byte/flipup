@@ -313,8 +313,8 @@ function FriendsSetupPage({ settings: s }: { settings: Settings }) {
               <Players rows={partyRows} />
               <ThemedText variant="footnote" tone="secondaryLabel" style={{ paddingHorizontal: spacing.xxs }}>
                 {partyDraft.fill
-                  ? `Friends join from Join on the Play tab with the game code. Bots fill the empty seats up to ${partyDraft.fill}.`
-                  : 'Friends join from Join on the Play tab with the game code. No bots in this party.'}
+                  ? `Bots fill the empty seats up to ${partyDraft.fill}.`
+                  : 'No bots in this party: only people play.'}
               </ThemedText>
             </View>
             <PartyRules
@@ -335,7 +335,7 @@ function FriendsSetupPage({ settings: s }: { settings: Settings }) {
                     }
                   : undefined
               }
-              hint={others.length ? undefined : 'Friends join from Join on the Play tab with this code. Bots fill in until they do.'}
+              hint={others.length ? undefined : 'Friends tap Join a game in FlipUp and type it in. Or add bots to play now.'}
             />
 
             {/* Who's here first (the host's main question), then the game, the rules, and a party last: another way to play. */}

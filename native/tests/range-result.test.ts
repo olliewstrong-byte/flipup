@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { analyse, replay, type OptionId } from '@train/ranges/model';
 import { SCENARIOS } from '@train/ranges/scenarios';
 
-import { cheersRun, pileBet, pilesOf } from '../src/state/range-result';
+import { cheersRun, madeHandWords, pileBet, pilesOf } from '../src/state/range-result';
 
 // The result card's three piles (src/state/range-result.ts): every opponent's range folded into a few parts that add
 // up to the whole, from the same numbers the breakdown shows.
@@ -47,5 +47,18 @@ describe('Range training sets', async () => {
   it('are five hands, with a word for each result', () => {
     expect(SET_SIZE).toBe(5);
     expect([5, 4, 3, 2, 1, 0].map((n) => setVerdict(n))).toEqual(['Perfect set', 'Strong set', 'Good set', 'Keep at it', 'Keep at it', 'Keep at it']);
+  });
+});
+
+describe('your hand in words', () => {
+  it('says when the pair is all on the board', () => {
+    expect(madeHandWords(['Ad', 'Qs'], ['9h', '6c', '6d', 'Jh', 'Ts'])).toBe('a pair of sixes on the board, ace high');
+    expect(madeHandWords(['3d', '2s'], ['9h', '6c', '6d', 'Jh', 'Ts'])).toBe('a pair of sixes on the board');
+  });
+
+  it('names a hand you made yourself as before', () => {
+    expect(madeHandWords(['Jd', 'Qs'], ['9h', '6c', '6d', 'Jh', 'Ts'])).toBe('two pair, jacks and sixes');
+    expect(madeHandWords(['Ad', 'Qs'], ['9h', '6c', '2d', 'Jh', 'Ts'])).toBe('ace high');
+    expect(madeHandWords(['Ad', 'As'], ['9h', '6c', '2d'])).toBe('a pair of aces');
   });
 });
