@@ -154,9 +154,13 @@ function classCombos(hi: number, lo: number, kind: string, suit?: string): [Card
 
 /**
  * Every combo a hand string stands for: AhKh (one combo), AKs@d (the diamond one), AKs, AKo, AK, QQ, and the usual
- * shorthand 22+ (every pair from 22 up), ATs+ (ATs to AKs), A2s-A5s, 66-99.
+ * shorthand 22+ (every pair from 22 up), ATs+ (ATs to AKs), A2s-A5s, 66-99, and 99!c (no club among them).
  */
 export function expandHand(token: string): [Card, Card][] {
+  // A "!" leaves out every combo holding a card of that suit: 99!c is the three nines without a club, AKs!d the suited
+  // A-K but the diamonds (for the hands that made a flush and so aren't the missed draws a group names).
+  const [main, ...without] = token.trim().split('!');
+  if (without.length) return expandHand(main).filter((c) => !without.some((x) => c.some((card) => card[1] === x)));
   const t = token.trim();
   if (/^[2-9TJQKA][shdc][2-9TJQKA][shdc]$/.test(t)) return [[t.slice(0, 2), t.slice(2, 4)]];
   const [body, suit] = t.split('@');

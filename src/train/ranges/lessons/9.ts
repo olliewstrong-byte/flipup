@@ -52,7 +52,7 @@ export const L9: Record<string, Lesson> = {
     takeaway: 'Find the hands that will pay, here worse aces, and bet the most they’ll call.',
   },
   'aces-river-shove-one-to-one': {
-    why: 'Shove: the draws missed and fold anyway, so size for the one-pair hands that call. A queen, a nine, or K-K to T-T won’t fold often enough to make a smaller bet better, and only sets beat you. With about a pot behind, go all in.',
+    why: 'Shove: the draws missed and fold anyway, so size for the one-pair hands that call. A queen, a nine, or K-K to T-T won’t fold often enough to make a smaller bet better, and only sets and the A♣3♣ wheel beat you. With about a pot behind, go all in.',
     streets: [
       { street: 'preflop', text: 'Under the gun opens and calls your 3-bet on the button with A♦A♥. An early opener that flats a 3-bet has a strong, capped range: pairs, A-Q, A-J, K-Q and suited broadways; A-K and the biggest pairs would often 4-bet.', range: 'Pairs, big aces and suited broadways.' },
       { street: 'flop', text: 'On Q♦9♦2♣ you bet 10 into 17.5 and they call. The board favours your 3-bet range, and their call is queens, nines, diamond draws and pairs. Your A♦ blocks the best diamond draws.', range: 'Queens, nines, pairs, diamond and straight draws.' },

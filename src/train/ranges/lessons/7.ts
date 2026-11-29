@@ -16,12 +16,12 @@ export const L7: Record<string, Lesson> = {
     streets: [
       { street: 'preflop', text: 'A weak player limps, you raise K♣K♦ to 4, and three players call, including the limper. A limp-call from a weak player is wide and capped: suited cards, small pairs and broadways that didn’t want to raise.', range: 'The limper: pairs, suited cards and connectors.' },
       { street: 'flop', text: 'On 9♦7♣3♣ you bet small, 6 into 18.5, and only the limper calls. A small bet multiway still asks something; calling a raiser with two players behind is usually a pair, a draw like 8-6, a club draw, or sometimes a set. Their check was natural: limpers rarely lead into the raiser.', range: 'Pairs, nines and sevens, club and straight draws, sets.' },
-      { street: 'turn', text: 'The 5♦ adds a second flush draw and makes straights for 8-6 and 6-4, and the limper leads all in, 23.33 into 30.5. Weak players love to shove draws: an all-in feels like a way to win now. Two pair and sets would more often check-call or check-raise, so this lead is weighted toward draws and pairs.', range: 'Value: sets 9-9, 7-7 and 3-3. Shoving with outs: diamond and club draws.' },
+      { street: 'turn', text: 'The 5♦ adds a second flush draw and makes straights for 8-6 and 6-4, and the limper leads all in, 23.33 into 30.5. Weak players love to shove draws: an all-in feels like a way to win now. Two pair and sets would more often check-call or check-raise, so this lead is weighted toward draws and pairs.', range: 'Value: sets 9-9, 7-7 and 3-3, and the odd 8-6 or 6-4 that got there. Shoving with outs: diamond and club draws.' },
     ],
     takeaway: 'Count combos: a few sets can’t outweigh two whole flush draws.',
   },
   'aces-up-raise-small-river-bet': {
-    why: 'Raise: you beat almost everything that bets this small. Every weaker ace, pocket pair and bluff loses to aces up; only a full house beats you. Their aces find it hard to fold even to a big raise, so calling leaves chips behind.',
+    why: 'Raise: you beat almost everything that bets this small. Every weaker ace, pocket pair and bluff loses to aces up; only trip deuces or a full house beat you. Their aces find it hard to fold even to a big raise, so calling leaves chips behind.',
     streets: [
       { street: 'preflop', text: 'Under the gun limps, the next player raises to 3.75, and you call on the button with A♦T♦, 200 big blinds deep. Raising over a limper takes a strong range, and calling in position with a suited ace is fine at this depth.', range: 'Big pairs, A-K to A-J, suited aces and suited broadways.' },
       { street: 'flop', text: 'On a dry 5♦2♥2♠ they c-bet 6.25 into 11. This board misses both ranges, but the raiser has more overpairs, so it bets with almost everything. You call with two overcards and a backdoor flush draw: ahead of their missed A-K and K-Q, behind their pairs.', range: 'Overpairs, big cards that missed, fives, a deuce now and then.' },

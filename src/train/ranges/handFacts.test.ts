@@ -350,6 +350,32 @@ describe('what the lessons say about your hand', () => {
     if (wrong.length) throw new Error(`${wrong.length} wrong:\n${wrong.join('\n')}`);
   });
 
+  it('never puts a made straight or flush in a missed, junk or bluff group', () => {
+    // A "Missed club draws" group holding the flush, or a bluff group holding a straight that got there: those hands
+    // call or bet for value, so the group's numbers and words would both be wrong.
+    const MISSED = /miss|bust|junk|gave up|\bair\b|nothing|bluff/i;
+    const wrong: string[] = [];
+    for (const s of SCENARIOS) {
+      const br = s.board.map(rankOf);
+      for (const o of s.opponents)
+        for (const g of o.range) {
+          if (!MISSED.test(g.label) && g.role !== 'bluff') continue;
+          for (const cards of combosOf(g, [...s.hero.cards, ...s.board])) {
+            const r = cards.map(rankOf);
+            const high = straightHigh(withLowAce([...r, ...br]));
+            const straight = high !== 0 && high !== straightHigh(withLowAce(br));
+            const flushSuit = 'shdc'.split('').find((x) => [...cards, ...s.board].filter((c) => suitOf(c) === x).length >= 5);
+            const flush = !!flushSuit && cards.some((c) => suitOf(c) === flushSuit);
+            if (straight || flush) {
+              wrong.push(`${s.id} [${o.pos}] “${g.label}” (${g.role}) holds ${pretty(cards)}, a made ${flush ? 'flush' : 'straight'} on ${pretty(s.board)}`);
+              break;
+            }
+          }
+        }
+    }
+    if (wrong.length) throw new Error(`${wrong.length} wrong:\n${wrong.join('\n')}`);
+  });
+
   it('reads the cards the way a player would', () => {
     // A few known hands, so the checker itself stays honest.
     const f = (hero: string[], board: string[], st: Street) => factsAt(hero, board, st);

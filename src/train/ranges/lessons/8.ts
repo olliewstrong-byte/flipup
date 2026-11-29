@@ -2,7 +2,7 @@ import type { Lesson } from '../model';
 
 export const L8: Record<string, Lesson> = {
   'straight-never-fold-to-river-shove': {
-    why: 'Call: they shove full houses, but they also shove A-Q and their overpairs, and there are far more of those. The paired river looks scary, yet only Q-Q, 7-7, 5-5 and quad sixes beat you. You need about 35% and you’re ahead most of the time.',
+    why: 'Call: they shove full houses, but they also shove A-Q and their overpairs, and there are far more of those. The paired river looks scary, yet of what they shove, only Q-Q, 7-7, 5-5 and quad sixes beat you. You need about 35% and you’re ahead most of the time.',
     streets: [
       { street: 'preflop', text: 'You open 9♦8♥ from second position, the button 3-bets to 7.5, and you call. A button 3-bet against an early open is strong but has bluffs: big pairs, A-K, A-Q, and suited hands it can’t profitably flat. Calling with a suited connector out of position works because it can flop strong hands that beat overpairs.', range: 'Big pairs, A-K, A-Q, suited broadways, some light 3-bets.' },
       { street: 'flop', text: 'On Q♥7♠5♦ you check and they bet small, 3.5 into 17.5. A queen-high board favours the 3-bettor’s big pairs and A-Q, so a small c-bet here is most of their range. At that price you call with a gutshot (a six) and two cards that can make you more.', range: 'Overpairs, A-Q and K-Q, sets, and big cards.' },
@@ -12,7 +12,7 @@ export const L8: Record<string, Lesson> = {
     takeaway: 'A straight on a paired board is still strong when their shove includes many one-pair hands.',
   },
   'aces-full-call-quads-shove': {
-    why: 'Call: you have the second nuts. Their kings full and sixes full lose to aces full, and only the two hands holding the 6♥ make quads. You need about 30%, and you win nearly every time.',
+    why: 'Call: you have the second nuts. Their kings full and sixes full lose to aces full, and only 7♥6♥ and 6♥5♥, the two hands holding the 6♥, make quads. You need about 30%, and you win nearly every time.',
     streets: [
       { street: 'preflop', text: 'You open A♠A♥ from the cutoff, the small blind 3-bets to 11.5, you 4-bet to 24 and they call. A small blind that calls a 4-bet has a strong but capped range: Q-Q, J-J, A-K and suited broadways; A-A is rare with your two aces, and K-K would often 5-bet.', range: 'Pairs, A-K, A-Q, K-Q and suited connectors.' },
       { street: 'flop', text: 'You flop top set on A♣K♠6♦. You bet tiny, 4.9 into 49: in a 4-bet pot the stacks are short compared to the pot, so a small bet keeps every king, A-K and pocket pair in. They call; they rarely fold top pair here.', range: 'Kings like A-K and K-Q, pairs, and 6-x.' },
