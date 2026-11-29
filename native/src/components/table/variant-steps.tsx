@@ -84,7 +84,7 @@ export function SeatBadge({ game, playerId }: { game: Game; playerId: string }) 
     if (hand.busted?.includes(playerId)) {
       text = 'BUST';
       hot = true;
-    } else if (hand.result?.blackjack && playerId in hand.result.blackjack.counts) text = `21:${hand.result.blackjack.counts[playerId]}`;
+    } else if (hand.result?.blackjack && playerId in hand.result.blackjack.counts) text = `${hand.result.blackjack.counts[playerId]}/21`; // "21:19" read as a time of day
   }
   if (!text) return null;
   return (

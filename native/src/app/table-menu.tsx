@@ -95,7 +95,7 @@ export default function TableMenu() {
       id: 'hand',
       header: 'This hand',
       items: [
-        { kind: 'link', id: 'rankings', title: 'Hand rankings', symbol: 'trophy.fill', detail: mine ? `You: ${mine.name.toLowerCase()}` : 'Cheat sheet', onPress: () => router.push('/hand-rankings') },
+        { kind: 'link', id: 'rankings', title: 'Hand rankings', symbol: 'trophy.fill', detail: mine ? `You: ${withArticle(mine.name.toLowerCase())}` : 'Cheat sheet', onPress: () => router.push('/hand-rankings') },
         started && {
           kind: 'link',
           id: 'log',
@@ -129,3 +129,6 @@ export default function TableMenu() {
     </>
   );
 }
+
+/** "pair" reads as "a pair", "straight" as "a straight"; "two pair" and "high card" stay as they are. */
+const withArticle = (name: string) => (/^(pair|straight|flush|full house|royal)/.test(name) ? `a ${name}` : name);

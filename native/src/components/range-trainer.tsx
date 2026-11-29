@@ -17,12 +17,12 @@ import { ResultCard, ResultDetails } from '@/components/range/result-card';
 import { exampleOf, topGroups } from '@/components/range/their-hands';
 import { PressableScale } from '@/components/pressable-scale';
 import { Swap } from '@/components/swap';
-import { cardName, describeHand, rankLabel, suitOf } from '@/engine';
+import { cardName, rankLabel, suitOf } from '@/engine';
 import { playSound } from '@/components/table/sounds';
 import { useTabFooter } from '@/components/tab-screen';
 import { ThemedText } from '@/components/themed-text';
 import { readRangeHistory, runOf } from '@/state/range-history';
-import { cheersRun, pileBet, pilesOf } from '@/state/range-result';
+import { cheersRun, madeHandWords, pileBet, pilesOf } from '@/state/range-result';
 import { answerHand, nextHand, numbersFor } from '@/state/ranges';
 import { eventsOf, firstSentence, viewAt } from '@/state/range-view';
 import { radius, spacing, useColors } from '@/theme';
@@ -175,9 +175,7 @@ export function RangeTrainer({
               .join(' ')}`
           : `${lastEvent.text} · pot ${bb(view.pot)}`;
   // What you're holding, in words: "a pair of tens", "two pair, kings and sixes", "ace high".
-  const detailText = describeHand([...scenario.hero.cards, ...scenario.board]).detail;
-  const lower = detailText.charAt(0).toLowerCase() + detailText.slice(1);
-  const made = /^(pair|flush|straight|full house|royal)/.test(lower) ? `a ${lower}` : lower;
+  const made = madeHandWords(scenario.hero.cards, scenario.board);
   // The table as one sentence for VoiceOver.
   const summary = `The table. You're ${scenario.hero.pos}, holding ${scenario.hero.cards.map(cardName).join(' and ')}. Board: ${view.board.map(cardName).join(', ') || 'not dealt yet'}. Pot ${bb(view.pot)}. ${facing ? `${bb(r.toCall)} to call` : 'Checked to you'}. ${inPot.map((o) => `${o.pos} is ${o.type.toLowerCase()}`).join('. ')}.`;
   const tint = (o: { id: OptionId; label: string }) =>

@@ -123,7 +123,7 @@ export default function JoinSheet() {
         </ThemedText>
         {!found && !scanning && (
           <ThemedText tone="tertiaryLabel" style={{ textAlign: 'center' }}>
-            Type the game code from whoever&apos;s hosting. A party code works too: type it and press Go.
+            Type the game code from whoever&apos;s hosting. A party code works the same way.
           </ThemedText>
         )}
       </View>

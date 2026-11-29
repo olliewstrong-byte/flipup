@@ -29,7 +29,7 @@ export const HELP: HelpSection[] = [
       },
       {
         q: 'How do I play with friends?',
-        a: 'Swipe to the game you want on the Play screen, tap Host a game and share the game code, the QR code or the link at the top of the page. Your friends open FlipUp, tap Join a game, and type the code or scan the QR code. Add bots to fill any empty seats, then tap Start game.',
+        a: 'Swipe to the game you want on the Play screen, tap Play with friends and share the game code, the QR code or the link at the top of the page. Your friends open FlipUp, tap Join a game, and type the code or scan the QR code. Add bots to fill any empty seats, then tap Start game.',
       },
       {
         q: 'How do I join a friend’s game?',
@@ -91,11 +91,11 @@ export const HELP: HelpSection[] = [
       },
       {
         q: 'How do I cancel Premium?',
-        a: 'Open your profile, then Settings, then Manage subscription, or open the iPhone’s Settings app, tap your name, then Subscriptions. Cancel at least a day before it renews. You keep Premium until the end of the time you’ve paid for.',
+        a: 'Open the You tab, then Settings, then Manage subscription, or open the iPhone’s Settings app, tap your name, then Subscriptions. Cancel at least a day before it renews. You keep Premium until the end of the time you’ve paid for.',
       },
       {
         q: 'I bought Premium. How do I get it back?',
-        a: 'Open your profile, then Settings, then Restore Purchases, signed in with the same Apple Account you bought it with. It also works on a new iPhone.',
+        a: 'Open the You tab, then Settings, then Restore Purchases, signed in with the same Apple Account you bought it with. It also works on a new iPhone.',
       },
       {
         q: 'Can I top up when I run out of chips?',
@@ -145,7 +145,7 @@ export const HELP: HelpSection[] = [
       },
       {
         q: 'How do I delete my data?',
-        a: 'Open your profile, then Settings, then Delete my data. It clears what our server keeps about your phone and everything FlipUp keeps on it. It also turns Premium off on your phone. Your subscription stays with your Apple Account and Restore Purchases brings it back.',
+        a: 'Open the You tab, then Settings, then Delete my data. It clears what our server keeps about your phone and everything FlipUp keeps on it. It also turns Premium off on your phone. Your subscription stays with your Apple Account and Restore Purchases brings it back.',
       },
       {
         q: 'What does FlipUp keep about me?',

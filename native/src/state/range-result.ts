@@ -1,6 +1,7 @@
 // What the result card under a Range training answer shows, worked out without drawing anything: the verdict's
 // words, and every opponent's range folded into three piles you can take in at a glance, each named by the kinds of
 // hand in it. The full breakdown is the `range-breakdown` sheet; this is the short version.
+import { describeHand, rankName, rankOf, type Card } from '@/engine';
 import { callShare, type Grade, type OptionId, type RangeGroup, type Scenario } from '@train/ranges/model';
 
 export const VERDICT: Record<Grade, string> = { best: 'Best play', ok: 'Also good', mistake: 'Missed it' };
@@ -94,4 +95,24 @@ export function setVerdict(best: number, total = SET_SIZE): string {
   if (best >= total - 1) return 'Strong set';
   if (best >= Math.ceil(total / 2)) return 'Good set';
   return 'Keep at it';
+}
+
+/**
+ * What you're holding, in words: "a pair of tens", "two pair, kings and sixes", "ace high". When the pair, two pair or
+ * trips is all on the board, it says so with your high card ("a pair of sixes on the board, ace high"): A-Q on
+ * 9-6-6-J-10 read "a pair of sixes", as if you held one.
+ */
+export function madeHandWords(hero: Card[], board: Card[]): string {
+  const mine = describeHand([...hero, ...board]);
+  const lower = mine.detail.charAt(0).toLowerCase() + mine.detail.slice(1);
+  const made = /^(pair|flush|straight|full house|royal)/.test(lower) ? `a ${lower}` : lower;
+  if (board.length < 2 || mine.category < 1 || mine.category > 3) return made;
+  const boardOnly = describeHand(board);
+  if (boardOnly.category !== mine.category || boardOnly.detail !== mine.detail) return made;
+  // Your high card, when it beats the board's best loose card (otherwise the board plays and it adds nothing).
+  const high = Math.max(...hero.map(rankOf));
+  const counts = new Map<number, number>();
+  for (const c of board) counts.set(rankOf(c), (counts.get(rankOf(c)) ?? 0) + 1);
+  const loose = Math.max(0, ...[...counts].filter(([, n]) => n === 1).map(([r]) => r));
+  return high > loose ? `${made} on the board, ${rankName(high)} high` : `${made} on the board`;
 }

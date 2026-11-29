@@ -225,10 +225,16 @@ export function momentOf(r: Replay, opts: { odds?: boolean } = {}): HandMoment |
   return null;
 }
 
-/** The opponent a share card faces you with: one who showed, the one who put the most in. */
+/**
+ * The opponent a share card faces you with: one who showed, the one who put the most in. A bots-only table records
+ * every bot's cards, folded ones too, so there it's only someone still in at a showdown: a "Showdown" card for a hand
+ * you folded preflop read as if one had happened.
+ */
 export function mainOpponent(r: Replay): string | null {
   const put = putIn(r);
-  const shown = Object.keys(r.holes).filter((id) => id !== r.me);
+  if (r.allCards && !r.showdown) return null;
+  const folded = new Set(r.allCards ? r.actions.filter((a) => a.move === 'fold').map((a) => a.playerId) : []);
+  const shown = Object.keys(r.holes).filter((id) => id !== r.me && !folded.has(id));
   if (!shown.length) return null;
   return shown.sort((a, b) => (put[b] ?? 0) - (put[a] ?? 0))[0];
 }

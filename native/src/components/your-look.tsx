@@ -40,7 +40,7 @@ export function YourLook() {
         </ThemedText>
       </View>
       <View style={{ flexDirection: 'row', gap: spacing.sm }}>
-        <Tile title="Card backs" value={pack?.name ?? 'Classic'} onPress={() => router.push('/card-packs')}>
+        <Tile title="Cards" value={pack?.name ?? 'Classic'} onPress={() => router.push('/card-packs')}>
           <View style={{ flexDirection: 'row' }}>
             <View style={{ transform: [{ rotate: '-8deg' }, { translateX: 6 }] }}>
               <PlayingCard back size="sm" pack={worn.cardPack} />
