@@ -52,9 +52,6 @@ const HANDS: Hand[] = [
         pre: 'Live cold call',
         range: [
           { label: 'Two pair you beat: A-J, A-8, A-6, A-2', hands: 'AJ, A8s, A6s, A2s', role: 'value' },
-          { label: 'Higher sets: 6-6, 8-8', hands: '66, 88', role: 'value' },
-          { label: 'Heart flushes', hands: 'AhKh, AhQh, AhTh, KhQh', role: 'value' },
-          { label: 'Top sets they slow-played', hands: 'AA, JJ', role: 'value', weight: 0.2 },
           { label: 'Missed spade draws', hands: 'KsQs, KsTs, QsTs, Ts9s, 9s8s, 8s7s, 7s6s, 5s4s', role: 'bluff', weight: 0.7 },
           { label: 'Missed wheel draws', hands: '5c4c, 5d4d', role: 'bluff', weight: 0.7 },
         ],
@@ -144,7 +141,7 @@ const HANDS: Hand[] = [
         range: [
           { label: 'Queens: A-Q, K-Q, Q-T, Q-9', hands: 'AQ, KQ, QTs, QTo, Q9s', role: 'value' },
           { label: 'Jacks: A-J, K-J, J-T, J-9', hands: 'AJ, KJ, JTs, JTo, J9s', role: 'value' },
-          { label: 'Full houses: Q-J, 2-2', hands: 'QJs, QJo, 22', role: 'value' },
+          { label: 'Full house: Q-J', hands: 'QJs, QJo', role: 'value' },
           { label: 'Missed straight draws: T-9, K-T', hands: 'T9s, KhTh, KdTd', role: 'bluff' },
         ],
       },
