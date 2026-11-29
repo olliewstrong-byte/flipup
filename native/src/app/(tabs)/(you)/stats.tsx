@@ -126,7 +126,7 @@ function ChipsSection({ more }: { more: MoreStats }) {
       </Pair>
       <Pair>
         <Tile icon="arrow.down.right" tint="grey" label="Biggest pot lost" value={more.biggestLoss ? bbLabel(more.biggestLoss) : more.tracked ? '0 BB' : null} note="The most you lost in one hand" />
-        <Tile icon="arrow.uturn.up" tint="gold" label="Biggest comeback" value={c ? pct(c.low / c.start) : null} note={c ? `Won a table after dropping to ${pct(c.low / c.start)} of your starting stack` : 'Win a table after being way down'} />
+        <Tile icon="arrow.uturn.up" tint="gold" label="Best comeback" value={c ? pct(c.low / c.start) : null} note={c ? `Won a table after dropping to ${pct(c.low / c.start)} of your starting stack` : 'Win a table after being way down'} />
       </Pair>
     </>
   );

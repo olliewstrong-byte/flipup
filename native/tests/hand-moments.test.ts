@@ -6,7 +6,7 @@ vi.mock('react-native', () => ({ Platform: { OS: 'ios' } }));
 import { DEFAULT_SETTINGS, applyAction, createTable, redactForDevice, type Game, type HandAction } from '@game/index';
 
 import { handData } from '../src/components/share/data';
-import { cardsLabel, chenScore, isJunk, momentOf, oddsByStreet } from '../src/state/hand-moments';
+import { cardsLabel, chenScore, isJunk, mainOpponent, momentOf, oddsByStreet } from '../src/state/hand-moments';
 import { allReplays, lastHand, noteReplay, saveLastHand, type Replay } from '../src/state/replays';
 
 beforeEach(() => {
@@ -212,6 +212,19 @@ function finishedHand(): Game {
   }
   return game;
 }
+
+describe('the share card opponent', () => {
+  it('is whoever showed online', () => {
+    expect(mainOpponent(sevenTwo())).toBe('p2');
+  });
+
+  it('is never a bot that folded, at a bots-only table that records every card', () => {
+    const all = sevenTwo({ mode: 'bots', allCards: true, holes: { p1: ['7c', '2d'], p2: ['Ad', 'Kd'], p3: ['Qs', 'Qh'] } });
+    expect(mainOpponent(all)).toBe('p2');
+    // You folded preflop and nobody showed down: no Showdown card.
+    expect(mainOpponent({ ...all, showdown: false, actions: [act('preflop', 'p2', 'raise', 60), act('preflop', 'p3', 'fold', 10), act('preflop', 'p1', 'fold', 20)] })).toBeNull();
+  });
+});
 
 describe('cards shown after the hand', () => {
   it('join the last hand and the saved copy', () => {
