@@ -154,9 +154,13 @@ function classCombos(hi: number, lo: number, kind: string, suit?: string): [Card
 
 /**
  * Every combo a hand string stands for: AhKh (one combo), AKs@d (the diamond one), AKs, AKo, AK, QQ, and the usual
- * shorthand 22+ (every pair from 22 up), ATs+ (ATs to AKs), A2s-A5s, 66-99.
+ * shorthand 22+ (every pair from 22 up), ATs+ (ATs to AKs), A2s-A5s, 66-99, and 99!c (no club among them).
  */
 export function expandHand(token: string): [Card, Card][] {
+  // A "!" leaves out every combo holding a card of that suit: 99!c is the three nines without a club, AKs!d the suited
+  // A-K but the diamonds (for the hands that made a flush and so aren't the missed draws a group names).
+  const [main, ...without] = token.trim().split('!');
+  if (without.length) return expandHand(main).filter((c) => !without.some((x) => c.some((card) => card[1] === x)));
   const t = token.trim();
   if (/^[2-9TJQKA][shdc][2-9TJQKA][shdc]$/.test(t)) return [[t.slice(0, 2), t.slice(2, 4)]];
   const [body, suit] = t.split('@');
@@ -403,6 +407,18 @@ export interface Option {
 }
 
 /** The choices at the decision: fold, call or raise facing a bet; otherwise check or one of three bet sizes. */
+const BET_FRACTION: Record<string, number> = { bet33: 0.33, bet75: 0.75, bet125: 1.25 };
+
+/** A bet's chips: the fraction of the pot, capped at your stack and at the biggest stack still against you. */
+function sizeOf(s: Scenario, r: Replay, f: number): number {
+  const mine = r.stacks[s.hero.pos] ?? 0;
+  const cover = Math.max(0, ...r.live.map((p) => r.stacks[p] ?? 0));
+  return Math.min(mine, cover, Math.round(r.pot * f * 2) / 2);
+}
+
+/** What a bet option puts in, even when the buttons merged it with a smaller one that comes to the same chips. */
+export const betAmount = (s: Scenario, r: Replay, id: OptionId): number => sizeOf(s, r, BET_FRACTION[id] ?? 0.75);
+
 export function optionsFor(s: Scenario, r: Replay = replay(s)): Option[] {
   const mine = r.stacks[s.hero.pos] ?? 0;
   if (r.toCall > 0) {
@@ -410,29 +426,30 @@ export function optionsFor(s: Scenario, r: Replay = replay(s)): Option[] {
     const already = r.bets[s.hero.pos] ?? 0;
     // A raise to three times the bet, or all in if that's most of the stack.
     const allIn = already + mine;
-    const call = Math.min(r.toCall, mine);
+    // Stacks are sums of decimals, so "the same" means within a tenth of a big blind.
+    const call = r.toCall >= mine - 0.05 ? mine : r.toCall;
     const options: Option[] = [
       { id: 'fold', label: 'Fold', amount: 0 },
       { id: 'call', label: `Call ${bb(call)}${call >= mine ? ' (all in)' : ''}`, amount: call },
     ];
     // A raise only makes sense if someone still has chips to put in, and you have more than the call.
-    const canAnswer = r.live.some((p) => (r.stacks[p] ?? 0) > 0);
-    if (!canAnswer || mine <= r.toCall) return options;
+    const canAnswer = r.live.some((p) => (r.stacks[p] ?? 0) > 0.05);
+    if (!canAnswer || mine <= r.toCall + 0.05) return options;
     const cover = Math.max(...r.live.map((p) => (r.stacks[p] ?? 0) + (r.bets[p] ?? 0)));
     const most = Math.min(allIn, cover);
     const raiseTo = facing * 3 > most * 0.6 ? most : facing * 3;
     options.push({ id: 'raise', label: raiseTo === allIn ? `All in (${bb(allIn)})` : `Raise to ${bb(raiseTo)}`, amount: raiseTo - already });
     return options;
   }
-  // Nobody can be made to put in more than they have: a bet is capped at the biggest stack still against you.
-  const cover = Math.max(0, ...r.live.map((p) => r.stacks[p] ?? 0));
-  const size = (f: number) => Math.min(mine, cover, Math.round(r.pot * f * 2) / 2);
-  return [
-    { id: 'check', label: 'Check', amount: 0 },
-    { id: 'bet33', label: `Bet ⅓ pot (${bb(size(0.33))})`, amount: size(0.33) },
-    { id: 'bet75', label: `Bet ¾ pot (${bb(size(0.75))})`, amount: size(0.75) },
-    { id: 'bet125', label: `Overbet (${bb(size(1.25))})`, amount: size(1.25) },
-  ];
+  const size = (f: number) => sizeOf(s, r, f);
+  // A size that reaches your whole stack is called what it is, "All in", and two sizes that come to the same chips
+  // are one button (the smaller one keeps its id, so the answer key still finds it).
+  const bet = (id: OptionId, name: string, f: number): Option => {
+    const amount = size(f);
+    return { id, label: amount >= mine - 0.05 ? `All in (${bb(mine)})` : `${name} (${bb(amount)})`, amount };
+  };
+  const bets = [bet('bet33', 'Bet ⅓ pot', 0.33), bet('bet75', 'Bet ¾ pot', 0.75), bet('bet125', 'Overbet', 1.25)];
+  return [{ id: 'check', label: 'Check', amount: 0 }, ...bets.filter((o, i) => !bets.slice(0, i).some((p) => Math.abs(p.amount - o.amount) < 0.05))];
 }
 
 export type Grade = 'best' | 'ok' | 'mistake';
@@ -636,7 +653,7 @@ export function spotOf(s: Scenario, r: Replay = replay(s), betId?: OptionId): Sp
     return { equity, price: call / (pot + call), evCall: equity * (pot + call) - call };
   }
   const id = betId ?? (s.best.startsWith('bet') ? s.best : (s.compare ?? 'bet75'));
-  const b = options.find((o) => o.id === id)!.amount;
+  const b = betAmount(s, r, id);
   let folds = 0;
   let calledW = 0;
   let calledEq = 0;

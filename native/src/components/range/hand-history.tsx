@@ -2,7 +2,6 @@
 // everyone's moves as one sentence, folds in a row together. It opens on the street you're deciding on, with the rest
 // a tap away, so the story never pushes your decision down the page. Replay (a small text button by its heading) steps
 // through it on the table above, but only when you ask; otherwise the table shows the hand as it stands now.
-import { useState } from 'react';
 import { View } from 'react-native';
 
 import { haptic } from '@/components/haptics';
@@ -150,9 +149,8 @@ export function HandStory({
   const colors = useColors();
   const hero = scenario.hero.pos;
   const streets = streetsOf(scenario);
-  const [all, setAll] = useState(false);
-  const open = all || replaying || streets.length <= 1;
-  const shown = open ? streets : streets.slice(-1);
+  // Every street shows, preflop to your decision (the owner, 29 Nov 2026: the whole action, no "All streets" button).
+  const shown = streets;
   return (
     <View accessibilityLabel="How the hand went" style={{ gap: spacing.xs }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: spacing.xxs }}>
@@ -160,9 +158,6 @@ export function HandStory({
           How it went
         </ThemedText>
         <View style={{ flexDirection: 'row', gap: spacing.md }}>
-          {streets.length > 1 && !replaying && (
-            <TextLink label={all ? 'Less' : `All ${streets.length} streets`} onPress={() => setAll(!all)} />
-          )}
           {!replaying && <TextLink label="Replay" onPress={onReplay} />}
         </View>
       </View>

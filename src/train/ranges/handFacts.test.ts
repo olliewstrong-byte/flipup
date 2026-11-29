@@ -159,9 +159,9 @@ const CLAIMS: Claim[] = [
   { name: 'gutshot', words: /(?<!double |wheel )\bgutshot\b/, holds: (f) => f.outs.length === 1 },
   { name: 'backdoor wheel draw', words: /\bbackdoor wheel draw\b/, holds: (f) => f.backdoorWheel },
   { name: 'backdoor straight draw', words: /\bbackdoor straight draws?\b/, holds: (f) => f.backdoorStraight },
-  { name: 'backdoor flush draw', words: /\bbackdoor (?:flush|spade|heart|diamond|club) draws?\b/, holds: (f) => f.backdoorFlush },
+  { name: 'backdoor flush draw', words: /\bbackdoor (?:nut )?(?:flush|spade|heart|diamond|club) draws?\b/, holds: (f) => f.backdoorFlush },
   { name: 'backdoor draws', words: /\bbackdoor draws?\b(?! like)/, holds: (f) => f.backdoorFlush || f.backdoorStraight },
-  { name: 'nut flush draw', words: /\bnut flush draw\b/, holds: (f) => f.nutFlushDraw },
+  { name: 'nut flush draw', words: /(?<!backdoor )\bnut flush draw\b/, holds: (f) => f.nutFlushDraw },
   { name: 'flush draw', words: /(?<!backdoor |nut |straight-)\bflush draw\b/, holds: (f) => f.flushDraw },
   { name: 'straight draw', words: /(?<!backdoor |open-ended |straight-flush )\bstraight draw\b/, holds: (f) => f.outs.length >= 1 },
   { name: 'two overcards', words: /\btwo overcards\b/, holds: (f) => f.overcards === 2 },
@@ -342,6 +342,32 @@ describe('what the lessons say about your hand', () => {
             };
             if (!kinds.some((k) => k!(h))) {
               wrong.push(`${s.id} [${o.pos}] “${g.label}” holds ${pretty(cards)}, which isn’t that on ${pretty(s.board)}`);
+              break;
+            }
+          }
+        }
+    }
+    if (wrong.length) throw new Error(`${wrong.length} wrong:\n${wrong.join('\n')}`);
+  });
+
+  it('never puts a made straight or flush in a missed, junk or bluff group', () => {
+    // A "Missed club draws" group holding the flush, or a bluff group holding a straight that got there: those hands
+    // call or bet for value, so the group's numbers and words would both be wrong.
+    const MISSED = /miss|bust|junk|gave up|\bair\b|nothing|bluff/i;
+    const wrong: string[] = [];
+    for (const s of SCENARIOS) {
+      const br = s.board.map(rankOf);
+      for (const o of s.opponents)
+        for (const g of o.range) {
+          if (!MISSED.test(g.label) && g.role !== 'bluff') continue;
+          for (const cards of combosOf(g, [...s.hero.cards, ...s.board])) {
+            const r = cards.map(rankOf);
+            const high = straightHigh(withLowAce([...r, ...br]));
+            const straight = high !== 0 && high !== straightHigh(withLowAce(br));
+            const flushSuit = 'shdc'.split('').find((x) => [...cards, ...s.board].filter((c) => suitOf(c) === x).length >= 5);
+            const flush = !!flushSuit && cards.some((c) => suitOf(c) === flushSuit);
+            if (straight || flush) {
+              wrong.push(`${s.id} [${o.pos}] “${g.label}” (${g.role}) holds ${pretty(cards)}, a made ${flush ? 'flush' : 'straight'} on ${pretty(s.board)}`);
               break;
             }
           }
