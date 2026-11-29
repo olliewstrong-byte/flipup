@@ -62,7 +62,7 @@ export const L8: Record<string, Lesson> = {
     takeaway: 'When every hand you beat folds and every hand that calls beats you, check.',
   },
   'ace-high-river-bluff-vs-tight-3bet': {
-    why: 'Bet about ⅔ pot as a bluff: their checks say they have less than top pair. A-K, 8-8 and 7-7 beat your ace high at showdown but fold to a real bet, while a small bet lets them call. Only tens and K-Q got there, so against a tight player this works most of the time.',
+    why: 'Bet about ¾ pot as a bluff: their checks say they have less than top pair. A-K, 8-8 and 7-7 beat your ace high at showdown but fold to a real bet, while a small bet lets them call. Only tens and K-Q got there, so against a tight player this works most of the time.',
     streets: [
       { street: 'preflop', text: 'You open A♦Q♣ from the lojack and a very tight player 3-bets from the cutoff; you call. A very tight 3-bettor has big pairs and A-K, A-Q, with few bluffs.', range: 'Big pairs, A-K, A-Q, A-T, some suited broadways.' },
       { street: 'flop', text: 'On 9♥6♣6♦ you check and they bet small, 3.4 into 14.5. A very tight 3-bettor c-bets a low board like this with everything, since its overpairs and big cards all do well, so many of their hands are ace high and king high that missed. You call with two overcards.', range: 'Overpairs, A-K, A-Q, 8-8, 7-7, big cards.' },

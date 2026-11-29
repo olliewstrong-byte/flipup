@@ -2,7 +2,7 @@ import type { Lesson } from '../model';
 
 export const L4: Record<string, Lesson> = {
   'two-pair-vs-maniac': {
-    why: 'Call: you beat almost everything a maniac bets for value here. Only K-Q, 8-7 and A-J are ahead; A-9, T-9, A-6 and one-pair aces all lose to you, and a range this wide still holds odd bluffs. A half-pot bet asks you to be right one time in four, and you’re right far more often. Raising earlier would have been even better, because he pays with worse.',
+    why: 'Call: you beat almost everything a maniac bets for value here. Of the hands he bets, only K-Q, 8-7 and A-J are ahead; A-9, T-9, A-6 and one-pair aces all lose to you, and a range this wide still holds odd bluffs. A half-pot bet asks you to be right one time in four, and you’re right far more often. Raising earlier would have been even better, because he pays with worse.',
     streets: [
       { street: 'preflop', text: 'The cutoff opens, a maniac who plays about 80% of hands calls on the button, and you defend A♥T♦ from the big blind. Against a player who plays nearly any two cards, the value of a solid hand goes up: his range is full of weaker aces, broadways and junk that will pay you off.', range: 'The maniac: nearly any two cards.' },
       { street: 'flop', text: 'You flop top two pair on A♠T♥9♣. The cutoff bets half the pot, the maniac calls, and you call. Raising was better: on a wet board top two pair wants money in now, and the maniac’s wide calling range has plenty of worse aces, two pairs and draws that would pay. Just calling lets cheap cards change the board.', range: 'Any ace, any ten or nine, two pairs, straight draws like K-Q, Q-J, J-8 and 8-7, and floats.' },
@@ -12,7 +12,7 @@ export const L4: Record<string, Lesson> = {
     takeaway: 'Against a maniac, widen what you call with: two pair is an easy call when they bet so many worse hands.',
   },
   'middle-pair-thin-value': {
-    why: 'Bet small: your sixes are ahead of nearly everything that checks here. They’d have bet every ten and most nines, so the check leaves sixes, fours, small pairs and overcards. A third-pot bet gets called by the sixes, fours and some small pairs, and only 7-7 and 8-8 beat you. Checking wins nothing more.',
+    why: 'Bet small: your sixes are ahead of nearly everything that checks here. They’d have bet every ten and most nines, so the check leaves sixes, fours, small pairs and overcards. A third-pot bet gets called by the sixes, fours and some small pairs, and of what checks, only 7-7 and 8-8 beat you. Checking wins nothing more.',
     streets: [
       { street: 'preflop', text: 'You open A♣6♣ from the cutoff and the small blind flats. Its best hands would usually 3-bet, so the flat is a middling, capped range, and you have position for the whole hand.', range: 'Pairs, suited aces, broadways and suited connectors.' },
       { street: 'flop', text: 'On 4♦T♣6♠ you c-bet small, 2.2 into 7, with middle pair and a backdoor flush draw. A small bet works because your range has more big pairs here; it gets called by worse sixes, fours and draws and folds out the hands with nothing. Their call is a ten, a six, a four or a draw.', range: 'Tens, sixes and fours, small pairs, straight draws like 8-7 and 5-3, overcards.' },

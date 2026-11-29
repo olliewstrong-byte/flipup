@@ -2,7 +2,7 @@ import type { Lesson } from '../model';
 
 export const L5: Record<string, Lesson> = {
   'nut-flush-river-size-wsop': {
-    why: 'Bet about ⅔ pot: you have the nuts, and checking only hopes for a bluff that rarely comes from a player who called twice. Choose a size that could also be a bluff from a loose 3-bettor: K-Q and Q-Q call it, and so does a suspicious A-K. A smaller bet is fine too; an overbet only gets called by the same hands, so it gains nothing.',
+    why: 'Bet about ¾ pot: you have the nuts, and checking only hopes for a bluff that rarely comes from a player who called twice. Choose a size that could also be a bluff from a loose 3-bettor: K-Q and Q-Q call it, and so does a suspicious A-K. A smaller bet is fine too; an overbet only gets called by the same hands, so it gains nothing.',
     streets: [
       { street: 'preflop', text: 'Middle position opens, you 3-bet A♦K♦ from the hijack, a strong button cold-calls and the opener calls too. A cold-caller of a 3-bet rarely has the very top, which would 4-bet, so the button holds pairs, A-Q, K-Q and suited broadways; the opener’s call is wide and capped as well.', range: 'The button: 9-9 to Q-Q, A-Q, K-Q suited, some A-K and suited broadways.' },
       { street: 'flop', text: 'K♣4♠2♦ is a dry, king-high board that favours you: as the 3-bettor you hold more A-K, K-K and A-A than either caller. With that range advantage you c-bet small, 6.25 into 19.8, with much of your range. The button calls with kings, pairs and the odd backdoor draw; the opener folds.', range: 'Kings like K-Q and K-J, pairs like Q-Q and J-J, A-Q floating.' },
@@ -12,7 +12,7 @@ export const L5: Record<string, Lesson> = {
     takeaway: 'With the nuts against one-pair and two-pair hands, choose a size they can call, not the biggest one.',
   },
   'two-pair-river-size-wsop': {
-    why: 'Bet about ⅔ pot: that’s the most a king will surely call. Their missed draws fold to any bet, so your value comes from A-K, K-Q and K-J, and a recreational player calls a normal bet with those because the draws missed. A pot-size bet might fold some of them, and getting the call matters more.',
+    why: 'Bet about ¾ pot: that’s the most a king will surely call. Their missed draws fold to any bet, so your value comes from A-K, K-Q and K-J, and a recreational player calls a normal bet with those because the draws missed. A pot-size bet might fold some of them, and getting the call matters more.',
     streets: [
       { street: 'preflop', text: 'You open K♣5♣ from the hijack at a passive table; two recreational players call from the cutoff and the small blind. Recreational players call wide and rarely 3-bet, so both ranges are wide and full of kings, suited cards and pairs.', range: 'Wide: kings, pairs, suited hands and connectors.' },
       { street: 'flop', text: 'You flop two pair on K♠6♦5♠, with a spade draw and straight draws out. You bet big, 6.25 into 8.8: on a wet board a vulnerable two pair wants to charge the draws, and recreational players call big bets with kings and draws. The cutoff folds and the small blind calls with a king, a pair or a draw.', range: 'Kings, sixes, pairs, spade draws and straight draws like 8-7 and 4-3.' },
@@ -51,7 +51,7 @@ export const L5: Record<string, Lesson> = {
     takeaway: 'Facing a tiny bet you need to be right very rarely: call unless you’re sure they only bet the nuts.',
   },
   'set-of-queens-river-size': {
-    why: 'Bet about ⅔ pot: jacks, overpairs and sets can all call that, and you beat every one. A third gets more calls but less money; an overbet folds the jacks you want paying you. Only A-K and 9-8 beat you, and they’d raise anyway.',
+    why: 'Bet about ¾ pot: jacks, overpairs and sets can all call that, and you beat every one. A third gets more calls but less money; an overbet folds the jacks you want paying you. Only A-K and 9-8 beat you, and they’d raise anyway.',
     streets: [
       { street: 'preflop', text: 'An early raiser opens, you 3-bet Q♠Q♦, and they call. An early-position flat of a 3-bet is strong: J-J, T-T, A-K, A-Q and suited broadways, sometimes A-A or K-K trapping.', range: 'Strong pairs, A-K, A-Q, suited broadways, sometimes A-A or K-K.' },
       { street: 'flop', text: 'On a very connected J♣T♥2♣ they check and you check behind. This board hits the caller’s broadways and sets hard, and their range holds every set and straight draw that beats or threatens your queens. Checking keeps the pot small and your range protected.', range: 'Jacks, tens, sets, A-K and K-Q drawing, club draws, overpairs.' },

@@ -74,7 +74,8 @@ function check(s: Scenario) {
   // Check, and every bet size with each hand's response to that size: the best play has the highest EV, and every
   // play that isn't marked as also fine is clearly worse.
   const ev: Partial<Record<OptionId, number>> = { check: spot.evCheck! };
-  for (const id of ['bet33', 'bet75', 'bet125'] as const) ev[id] = spotOf(s, r, id).bet!.ev;
+  // Only the bets the hand offers: a size that comes to the same chips as a smaller one is one button.
+  for (const o of optionsFor(s, r)) if (o.id !== 'check') ev[o.id] = spotOf(s, r, o.id).bet!.ev;
   const text = Object.entries(ev).map(([k, v]) => `${k} ${v!.toFixed(2)}`).join(', ');
   for (const [id, v] of Object.entries(ev) as [OptionId, number][]) {
     if (id === s.best) continue;

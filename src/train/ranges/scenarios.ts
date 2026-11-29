@@ -151,7 +151,7 @@ const HANDS: Hand[] = [
       { street: 'preflop', text: 'The hijack cold-calls your early raise: pairs, suited aces, broadways and suited connectors.' },
       { street: 'flop', text: 'J♣J♦Q♠ hits that range hard: jacks, queens and broadways. Kings are still ahead of a lot of it, so you bet.' },
       { street: 'turn', text: 'The 2♥ is a blank and they call again: queens, jacks, and straight draws like K-T and T-9. Most pairs below jacks fold to a second bet.' },
-      { street: 'river', text: 'The Q♣ double-pairs the board. You check and they bet ¾ pot. Every queen and jack now has trips or a full house; their only bluffs are missed straight draws.' },
+      { street: 'river', text: 'The Q♣ double-pairs the board. You check and they bet ¾ pot. Every queen and every jack is now a full house; their only bluffs are missed straight draws.' },
     ],
   },
   {
@@ -239,7 +239,7 @@ const HANDS: Hand[] = [
         street: 'turn',
         text: 'The T♠ and a check-raise: straights (Q-9, 9-7), sets and two pair, plus draws like K-9, 9-8 and 6-5 that picked up outs. Queens beat the semi-bluffs, so call and keep them in.',
       },
-      { street: 'river', text: 'The A♥ and they shove for more than the pot. The straights and sets are still value. Every missed draw (K-9, 9-8, 7-6, 6-5) is now a pure bluff.' },
+      { street: 'river', text: 'The A♥ and they shove for more than the pot. The straights and sets are still value. Every missed draw (K-9, 9-8, 7-6, 6-5) is now a bluff your queens beat, even the ones holding a small pair.' },
     ],
   },
   {
@@ -276,7 +276,7 @@ const HANDS: Hand[] = [
     best: 'fold',
     clues: [
       { street: 'preflop', text: 'The small blind 3-bets your hijack open: big pairs, A-K, A-Q and suited aces like A-5.' },
-      { street: 'flop', text: 'J♦3♠2♥: a small c-bet. An overpair, a jack, or A-K and suited wheel aces with overcards and a gutshot. Ace-queen is ahead of the bluffs, so calling is fine.' },
+      { street: 'flop', text: 'J♦3♠2♥: a small c-bet. An overpair, a jack, A-K with two overcards, or suited wheel aces like A-5 and A-4 with a gutshot. Ace-queen is ahead of the bluffs, so calling is fine.' },
       { street: 'turn', text: 'The 5♦: A-4 makes the wheel, A-5 pairs, and A-K keeps barrelling with a gutshot. Calling again with ace high is defensible.' },
       { street: 'river', text: 'The 3♦ pairs the board and changes nothing. They shove: overpairs, sets, A-J, A-4 and A-5 for value, and A-K as the main bluff.' },
     ],
@@ -579,7 +579,7 @@ const HANDS: Hand[] = [
     clues: [
       { street: 'preflop', text: 'Two good players call your under-the-gun open: pairs, suited aces, broadways and suited connectors.' },
       { street: 'flop', text: 'Q♠8♠5♥: you c-bet big and one calls with queens, eights, sets and spade draws.' },
-      { street: 'turn', text: 'The A♠ gives you the nut flush. They raise, you re-raise, they call. Calling a 3-bet on a four-flush board means a flush, a set, or two pair that can fill up.' },
+      { street: 'turn', text: 'The A♠ gives you the nut flush. They raise, you re-raise, they call. Calling a 3-bet with three spades on the board means a flush, a set, or two pair that can fill up.' },
       { street: 'river', text: 'The A♦ pairs the board and you’re first. Their range is mostly full houses (A-Q, A-8, sets) plus three small flushes. They have no bluffs.' },
     ],
   },
@@ -765,7 +765,7 @@ const HANDS: Hand[] = [
       { street: 'preflop', text: 'The cutoff and the big blind call your lojack open: pairs, suited broadways, suited aces and connectors.' },
       { street: 'flop', text: 'T♥8♦5♦ checks around. Three players and a wet board: checking top pair keeps the pot small.' },
       { street: 'turn', text: 'The 3♦ completes the flush. Bet about half pot: one-pair hands and single diamonds call. The cutoff calls; most flushes would raise.' },
-      { street: 'river', text: 'The 4♥ changes nothing. The cutoff has tens and eights with a diamond, pairs, and the odd flush that slow-played. There are few bluffs to catch if you check.' },
+      { street: 'river', text: 'The 4♥ completes 7-6, but little else. The cutoff has tens and eights with a diamond, pairs, and the odd flush that slow-played. There are few bluffs to catch if you check.' },
     ],
   },
   {
@@ -1076,7 +1076,7 @@ const HANDS: Hand[] = [
       { street: 'preflop', text: 'Two callers behind your raise at a loose $1/$2: wide ranges full of suited hands, pairs and connectors.' },
       { street: 'flop', text: '9♦8♦3♠: you bet and both call. Lots of draws (flush draws, open-enders, gutshots), plus pairs and the odd set.' },
       { street: 'turn', text: 'The 2♣: you bet big and middle position raises. Sets and two pair, but also big draws and, at a loose table, weaker hands like A-9 or T-T. Going all in beats calling: a call leaves only 70 behind anyway.' },
-      { street: 'river', text: 'The Q♥: you check and they shove 70 into 245. Every draw missed except J-T, which made a straight. Value: sets, two pair, J-T, Q-Q. Bluffs: missed flush and straight draws.' },
+      { street: 'river', text: 'The Q♥: you check and they shove 70 into 245.5. Every draw missed except J-T, which made a straight. Value: sets, two pair, J-T, Q-Q. Bluffs: missed flush and straight draws.' },
     ],
   },
   {
@@ -3407,7 +3407,6 @@ const HANDS: Hand[] = [
       },
     ],
     best: 'bet75',
-    alsoOk: ['bet125'],
     clues: [
       { street: 'preflop', text: 'The chip leader opens early and you defend your big blind with 19bb.' },
       { street: 'flop', text: 'J♠J♣7♣: a flush draw. You check-raise and they 3-bet; with a big stack they may be bullying you. Call.' },
