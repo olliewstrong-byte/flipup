@@ -9,7 +9,7 @@ export const L12: Record<string, Lesson> = {
       { street: 'turn', text: 'The K♥ comes and they check. You check back: bottom pair doesn’t want to face a check-raise, and a free card keeps their floats and draws in the pot, the hands you beat. Your check also tells them you may have given up, which invites a river bluff.', range: 'Queens and kings, fives, club draws, gutshots, ace-high floats.' },
       { street: 'river', text: 'The 2♠ misses every draw and they bet 10 into 20.5. Their missed club draws, gutshots and ace-high floats have no way to win but to bet, and a typical live player bets bigger with queens and kings. Your pair of threes beats every one of those bluffs.', range: 'Value: queens, kings and better, usually bet bigger. Bluffs: missed club draws, J-T, A-J, A-T, 7-6.' },
     ],
-    takeaway: 'Small river bets after a checked turn are where live players’ bluffs show up: bottom pair can catch them.',
+    takeaway: 'Small river bets after a checked turn are where live players’ bluffs show up: a small pair can catch them.',
   },
   'queens-fold-ace-flush-river-3bet-pot': {
     why: 'Fold: in a tight early-position 3-bet pot there are hardly any bluffs left. The flushes and the aces got there, and pairs like 9-9 and T-T would check rather than bet. Their range is nearly all value, you need 29%, and queens are almost never good.',

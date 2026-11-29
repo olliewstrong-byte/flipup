@@ -2,12 +2,12 @@ import type { Lesson } from '../model';
 
 export const L14: Record<string, Lesson> = {
   'nines-call-polarized-river-bet-low-stakes': {
-    why: 'Call: a big river lead from this player is polarised, and your nines block most of their value. The only straight that fits their line is T-9, two nines in your hand leave just a couple of combos of it, and 9-8 is gone entirely. Missed heart draws are far more common, and they all lose to you. You need 26%, and you’re ahead most of the time.',
+    why: 'Call: a big river lead from this player is polarised, and your nines block half of their value. The only straight that fits their line is T-9 suited, and with two nines in your hand just two combos of it are left. Missed heart draws are far more common, and they all lose to you. You need 26%, and you’re ahead most of the time.',
     streets: [
       { street: 'preflop', text: 'A limper calls, you raise 9♣9♠ to 6 from middle position, and the big blind and the limper call. The big blind defends wide at a good price, with suited hands, connectors and pairs.', range: 'The big blind: wide, suited hands, connectors and pairs.' },
       { street: 'flop', text: 'On 8♥6♥6♣ it checks to you and you bet 12.5 into 18.5; only the big blind calls. A paired, two-heart board with connected cards hits a defending range, and against two players a call here is often a heart draw or a straight draw like T-9 or 7-5, along with sixes, eights and pairs.', range: 'Heart draws, sixes, eights, straight draws like T-9 and 7-5, pairs.' },
       { street: 'turn', text: 'The 7♦ makes straights for 9-5 and T-9 and gives you an open-ended straight draw (a five or a ten). They check, you bet 23.25 into 43.5, and they call: heart draws, sixes, eights, the straights and pairs.', range: 'Heart draws, sixes, eights, 9-5 and T-9, pairs.' },
-      { street: 'river', text: 'The 8♦ double-pairs the board and misses the hearts, and they lead 50 into 90. A medium hand like T-T or J-J would bet small or check, so a lead this big is polarised: a strong hand like T-9, which your nines mostly block, or a missed heart draw with no other way to win.', range: 'Value: T-9 suited, mostly blocked by your nines. Bluffs: missed heart draws.' },
+      { street: 'river', text: 'The 8♦ double-pairs the board and misses the hearts, and they lead 50 into 90. A medium hand like T-T or J-J would bet small or check, so a lead this big is polarised: a straight with T-9 suited, half of which your nines block, or a missed heart draw with no other way to win.', range: 'Value: T-9 suited, half of it blocked by your nines. Bluffs: missed heart draws.' },
     ],
     takeaway: 'When your cards block their few value hands, a polarised bet is mostly bluffs: call.',
   },
@@ -72,7 +72,7 @@ export const L14: Record<string, Lesson> = {
     takeaway: 'Holding a card their value hands need makes that value rare: against a loose player, call.',
   },
   'nines-call-down-loose-small-blind': {
-    why: 'Call: this player bets any pair, any gutshot and some pure bluffs, and rarely has two pair or better. Your nines beat every smaller pair and every miss and lose only to the occasional king. You need about 30%, and you’re ahead most of the time.',
+    why: 'Call: this player bets any pair, any gutshot and some pure bluffs, and rarely has two pair or better. Your nines beat every smaller pair and every miss and lose only to the occasional king, two pair or straight. You need about 30%, and you’re ahead most of the time.',
     streets: [
       { street: 'preflop', text: 'A loose, aggressive small blind who tries to win every pot calls your cutoff open with 9♦9♥ in your hand. Their range is almost any suited hand, pairs, broadways and connectors.', range: 'Almost any suited hand, pairs, broadways and connectors.' },
       { street: 'flop', text: 'On K♥6♠2♦ they lead small, 5 into 7, and you call. This player leads any king, any pair, gutshots and plenty of misses, so the lead tells you little.', range: 'Kings, any pair, gutshots, air.' },
@@ -82,13 +82,13 @@ export const L14: Record<string, Lesson> = {
     takeaway: 'Against a player who bets every pot, call down with medium pairs.',
   },
   'sevens-call-turn-shove-three-bet-pot': {
-    why: 'Call: you need to win only about a quarter of the time. Their value is big pairs and top pair, but a world-class player also shoves aces and suited connectors that picked up draws, and you’re ahead of all of those for now, with your own straight draw to a five.',
+    why: 'Call: you need to win only about a quarter of the time. Their value is big pairs and top pair, but a world-class player also shoves A-K, A-5, A-2 and suited connectors that picked up draws, and you’re ahead of all of those for now, with your own straight draw to a five.',
     streets: [
       { street: 'preflop', text: 'You open 7♣7♥ from first position with 25 big blinds, and a world-class player 3-bets from the small blind; you call. Their 3-bet is big pairs, big aces, suited aces and suited connectors.', range: 'Big pairs, big aces, suited aces and suited connectors.' },
       { street: 'flop', text: 'On Q♥4♠3♦ they bet small, 4.33 into 16, with their whole range. A small c-bet with range advantage asks you to defend wide; your sevens are ahead of their unpaired aces and suited connectors.', range: 'Overpairs, queens, aces and suited connectors with backdoors.' },
-      { street: 'turn', text: 'The 6♦ gives you a gutshot (a five) and they move all in, 13.67 into 24.7. The range is strong, overpairs and queens, but a world-class player shoves draws like A-5, A-2, 5-4 and diamond draws here too, and the price is good.', range: 'Value: A-A, K-K, Q-Q, A-Q, K-Q. Draws: A-5, A-2, 5-4 and suited hands with draws.' },
+      { street: 'turn', text: 'The 6♦ gives you a gutshot (a five) and they move all in, 13.67 into 24.7. The range is strong, overpairs and queens, but a world-class player shoves A-K and draws like A-5, A-2, 5-4 and diamond draws here too, and the price is good.', range: 'Value: A-A, K-K, Q-Q, A-Q, K-Q. Overcards and draws: A-K, A-5, A-2, 5-4 and suited hands with draws.' },
     ],
-    takeaway: 'When the price is a quarter of the pot and you’re ahead of their draws, call a short shove.',
+    takeaway: 'When you need to win only a quarter of the time and you’re ahead of their draws, call a short shove.',
   },
   'queen-jack-call-four-flush-lead': {
     why: 'Call: marginal flushes would rather check, so this lead is strong or a bluff. The value is strong flushes and straights; the bluffs are hands like J-T and small pairs, and a good player bluffs more when the scary card comes. You beat all the bluffs and need only about 27%.',
@@ -96,7 +96,7 @@ export const L14: Record<string, Lesson> = {
       { street: 'preflop', text: 'You open Q♥J♥ from the cutoff; a good young player in the small blind and a tighter big blind call. The small blind’s flat is pairs, suited broadways, suited aces and connectors.', range: 'The small blind: pairs, suited broadways, suited aces, connectors.' },
       { street: 'flop', text: 'K♣T♣4♣ checks round; you have an open-ended straight draw (an ace or a nine) and no club. A monotone board slows everyone down, so the checks keep every range wide: clubs, kings, tens, broadway draws and air.', range: 'Clubs, kings, tens, broadway draws, air.' },
       { street: 'turn', text: 'The Q♠ gives you a pair and keeps your open-ender. You bet 4.5 into 8.5; the small blind calls and the big blind folds. Their call is clubs, kings, queens, tens, A-J and J-9, and pairs.', range: 'Clubs, kings, queens, tens, A-J and J-9, pairs.' },
-      { street: 'river', text: 'The 6♣ puts four clubs out and the small blind leads 10 into 17.5. Most players won’t lead a marginal flush into a four-flush board, so the lead is polarised: strong flushes and straights for value, or a pair or ace high with no club trying to represent one.', range: 'Value: strong flushes, A-J, J-9. Bluffs: J-T, T-9, small pairs, ace high with no club.' },
+      { street: 'river', text: 'The 6♣ puts four clubs out and the small blind leads 10 into 17.5. Most players won’t lead a marginal flush into a four-flush board, so the lead is polarised: strong flushes and straights for value, or a pair with no club trying to represent one.', range: 'Value: strong flushes, A-J, J-9. Bluffs: J-T, T-9, small pairs, A-T and A-Q with no club.' },
     ],
     takeaway: 'When marginal hands would check, a lead on a scary card is strong or a bluff: call if you beat the bluffs.',
   },

@@ -22,7 +22,7 @@ export const L18: Record<string, Lesson> = {
     takeaway: 'Against a tight player who tanked and called with a medium hand, a river shove puts their tournament on the line: bluff big.',
   },
   'ace-high-check-river-instant-turn-call': {
-    why: 'Check: pressure only works on players who care about their tournament life, and a loose recreational player calls with any made hand. Their instant turn call says a pair or better that was never folding, while everything you beat already folds or loses. A bluff gets called by better.',
+    why: 'Check: pressure only works on players who care about their tournament life, and a loose recreational player calls with any made hand. Their instant turn call says a pair or better that was never folding, while everything you beat would fold to a bet anyway. A bluff gets called by better.',
     streets: [
       { street: 'preflop', text: 'You open A♣5♣ from middle position and a loose recreational player defends the big blind very wide: any ace, broadways, suited hands, connectors and all pairs.', range: 'Any ace, broadways, suited hands, connectors, all pairs.' },
       { street: 'flop', text: 'On 6♣3♣2♠ you have the nut flush draw and a gutshot (a four). You bet 3 into 6.1 and they call with sixes, threes, deuces, middle pairs, 5-4, club and straight draws and overcards.', range: 'Sixes, threes, deuces, middle pairs, 5-4, club and straight draws, overcards.' },

@@ -59,7 +59,7 @@ export const L11: Record<string, Lesson> = {
       { street: 'turn', text: 'The 3♦ and they bet small again, 8 into 18.5. You’ve only called, so they keep firing with draws and missed overcards along with their tens and overpairs: a small second bet doesn’t narrow a wide range much.', range: 'Tens and better, draws, air still betting.' },
       { street: 'river', text: 'The 3♣ pairs the board, and they bet 17 into 34.5 a third time. Their value beats you, but a range this wide still holds lots of hands that missed: straight draws like 9-7, 7-6 and J-9, missed hearts and K-Q, and half-pot bets give you a good price against them.', range: 'Value: top pairs, overpairs, sets, two pair, trips. Bluffs: 9-7, 7-6, 6-5, J-9, Q-9, K-Q, K-J, missed hearts.' },
     ],
-    takeaway: 'Against a wide range that keeps betting small, a middle pair can call at a quarter-pot price.',
+    takeaway: 'Against a wide range that keeps betting small, a middle pair can call a half-pot bet: it only has to be good a quarter of the time.',
   },
   'two-pair-call-polar-ace-river': {
     why: 'Call: against a polarised bet you’re a pure bluff catcher, losing to all their value and beating all their bluffs, and they have enough missed Q-J, K-J and J-8 to make the call pay. Weak aces would check here, so the bet isn’t one-pair value. Raising only folds the bluffs you beat.',

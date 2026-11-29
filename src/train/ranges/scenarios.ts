@@ -4635,7 +4635,7 @@ const HANDS: Hand[] = [
   },
   {
     id: 'bottom-pair-call-small-river-bet',
-    title: 'Bottom pair facing a small river bet',
+    title: 'A pair of threes facing a small river bet',
     concept: 'Bluff catching',
     hero: { pos: 'BTN', cards: ['4h', '3h'], pre: 'BTN open' },
     stack: 200,
@@ -5153,7 +5153,7 @@ const HANDS: Hand[] = [
       { street: 'preflop', text: 'You open the button and the big blind defends.' },
       { street: 'flop', text: 'J♠9♠2♣: they’d raise most sets and two pair on a wet flop, so they call with jacks and draws.' },
       { street: 'turn', text: 'The 4♦. They’re capped at A-J or K-J and won’t fold jacks or draws, so you bet nearly twice the pot. They call.' },
-      { street: 'river', text: 'The 3♣ misses everything and they check. They almost never have better than A-J. If you had aces you wouldn’t bet this big to get called by A-J, so this size is where A-J folds.' },
+      { street: 'river', text: 'The 3♣ misses everything and they check. They almost never have better than A-J. An overpair wouldn’t bet this big just to get called by A-J, so the size says a set or nothing, and A-J folds.' },
     ],
   },
   {
@@ -5298,7 +5298,7 @@ const HANDS: Hand[] = [
   },
   {
     id: 'bottom-two-pair-polarized-river-bet',
-    title: 'Two pair against a polarized river bet',
+    title: 'Two pair against a polarised river bet',
     concept: 'Polarised ranges',
     table: 9,
     hero: { pos: 'BTN', cards: ['9h', '6h'], pre: 'BTN open' },
@@ -5422,7 +5422,7 @@ const HANDS: Hand[] = [
   },
   {
     id: 'nines-call-polarized-river-bet-low-stakes',
-    title: 'Two pair when the bettor is polarized',
+    title: 'Two pair when the bettor is polarised',
     concept: 'Polarised ranges',
     table: 9,
     hero: { pos: 'MP', cards: ['9c', '9s'], pre: 'Live iso-raise' },
@@ -5466,7 +5466,7 @@ const HANDS: Hand[] = [
       { street: 'turn', text: 'The 7♦: they check and call again.' },
       {
         street: 'river',
-        text: 'The 8♦ and they lead big, more than half the pot. With T-T or J-J they would bet small or check. The only straight that makes sense is T-9, and your nines leave just two combos of it; there are no 9-8 at all.',
+        text: 'The 8♦ and they lead big, more than half the pot. With T-T or J-J they would bet small or check. The only straight that fits is T-9 suited, and with two nines in your hand just two combos of it are left.',
       },
     ],
   },
@@ -5809,7 +5809,7 @@ const HANDS: Hand[] = [
         range: [
           { label: 'Overpairs and a set: A-A, K-K, Q-Q', hands: 'AA, KK, QQ', role: 'value' },
           { label: 'Top pair: A-Q, K-Q', hands: 'AQs, AQo, KQs, KQo', role: 'value' },
-          { label: 'Aces and suited connectors with a draw', hands: 'AKs, AKo, A5s, A2s, 65s, 54s, 87s', role: 'bluff' },
+          { label: 'A-K, and A-5, A-2 and suited connectors with a draw', hands: 'AKs, AKo, A5s, A2s, 65s, 54s, 87s', role: 'bluff' },
         ],
       },
     ],
@@ -5819,7 +5819,7 @@ const HANDS: Hand[] = [
       { street: 'flop', text: 'Q♥4♠3♦: they bet small and you call.' },
       {
         street: 'turn',
-        text: 'The 6♦ and they move all in for about half the pot. Their range is quite strong, but this player is capable of shoving aces and suited connectors that picked up draws.',
+        text: 'The 6♦ and they move all in for about half the pot. Their range is quite strong, but this player is capable of shoving A-K, A-5, A-2 and suited connectors that picked up draws.',
       },
     ],
   },
@@ -5857,8 +5857,7 @@ const HANDS: Hand[] = [
           { label: 'Strong flushes', hands: 'AcJc, Ac9c, Ac8c, Ac7c, Ac5c, Ac3c, Ac2c, QcJc, Jc9c', role: 'value' },
           { label: 'Straights: A-J, J-9', hands: 'AJo, AhJh, AdJd, AsJs, Jh9h, Jd9d, Js9s', role: 'value' },
           { label: 'A pair turned into a bluff: J-T, T-9, small pairs', hands: 'JTs, T9s, 99!c, 88!c, 77!c, 55!c', role: 'bluff' },
-          { label: 'Small flushes: a pair with a club', hands: '9c9s, 9c9h, 9c9d, 8c8s, 8c8h, 8c8d, 7c7s, 7c7h, 7c7d, 5c5s, 5c5h, 5c5d', role: 'value' },
-          { label: 'Ace high with no club', hands: 'AhTh, AdTd, AhQh, AdQd', role: 'bluff', weight: 0.5 },
+          { label: 'A-T and A-Q with no club', hands: 'AhTh, AdTd, AhQh, AdQd', role: 'bluff', weight: 0.5 },
         ],
       },
     ],
@@ -6000,7 +5999,7 @@ const HANDS: Hand[] = [
       { street: 'turn', text: 'The 8♠: they bet about half the pot and you call again.' },
       {
         street: 'river',
-        text: 'The 3♦ and they bet almost the pot. Small bet, normal bet, then a huge bet: their range is polarized, an overpair, two pair, a set, a flush or a busted draw.',
+        text: 'The 3♦ and they bet almost the pot. Small bet, normal bet, then a huge bet: their range is polarised, an overpair, two pair, a set, a flush or a busted draw.',
       },
     ],
   },
@@ -6037,7 +6036,7 @@ const HANDS: Hand[] = [
         range: [
           { label: 'Two pair and sets: Q-T, Q-Q, T-T, 7-7', hands: 'QTs, QQ, TT, 77', role: 'value' },
           { label: 'A queen or a ten you beat: A-Q, K-Q, J-T', hands: 'AQs, AQo, KQs, KQo, JTs', role: 'value' },
-          { label: 'Missed draws and air: A-J, K-J, A-5, A-4', hands: 'AJs, KJs, A5s, A4s', role: 'bluff' },
+          { label: 'Missed draws and weak pairs: A-J, K-J, A-5, A-4', hands: 'AJs, KJs, A5s, A4s', role: 'bluff' },
         ],
       },
     ],
@@ -6147,7 +6146,7 @@ const HANDS: Hand[] = [
     best: 'fold',
     clues: [
       { street: 'preflop', text: 'The lojack opens and you call from the small blind with A♠K♣; the big blind folds.' },
-      { street: 'flop', text: 'Q♥8♥8♣: you check and call a small c-bet. They could have flushes draws, trips and top pairs here.' },
+      { street: 'flop', text: 'Q♥8♥8♣: you check and call a small c-bet. They could have flush draws, trips and top pairs here.' },
       {
         street: 'turn',
         text: 'The 6♥ completes the flush and they bet about half the pot. A player who bets twice on this board usually has a strong made hand that can stand more pressure, or a draw.',
@@ -6258,7 +6257,7 @@ const HANDS: Hand[] = [
       { street: 'turn', text: 'The 3♣: you bet about 40% of the pot and only the champion calls.' },
       {
         street: 'river',
-        text: 'The K♣ and they bet three-quarters of the pot after you check. Their range is polarized: a flush or trips, or a hand worse than yours that they turn into a bluff on this scary card.',
+        text: 'The K♣ and they bet three-quarters of the pot after you check. Their range is polarised: a flush or trips, or a hand worse than yours that they turn into a bluff on this scary card.',
       },
     ],
   },
@@ -6320,7 +6319,7 @@ const HANDS: Hand[] = [
     clues: [
       { street: 'preflop', text: 'Five players limp, you complete A♦3♦ from the small blind and the big blind checks.' },
       { street: 'flop', text: 'A♣K♠7♦: a player in middle position bets small; the hijack and you call.' },
-      { street: 'turn', text: 'The T♦: they bet again and both of you call. Many players bet any gutshot here, like Q-J and J-T.' },
+      { street: 'turn', text: 'The T♦: they bet again and both of you call. Q-J already has a straight, and many players bet any gutshot here, like J-T or J-9.' },
       {
         street: 'river',
         text: 'The Q♣ makes a straight for any jack and they bet over 40% of the pot; the hijack folds. Your 3 doesn’t play, so you only split with another weak ace.',
@@ -6364,7 +6363,7 @@ const HANDS: Hand[] = [
       { street: 'flop', text: 'T♦8♣3♣: they bet about a third of the pot and you call.' },
       {
         street: 'turn',
-        text: 'The 3♠ and they bet over half the pot. Their range is polarized: top pair or better, a draw, or a total bluff.',
+        text: 'The 3♠ and they bet over half the pot. Their range is polarised: top pair or better, a draw, or a total bluff.',
       },
     ],
   },
@@ -6804,7 +6803,7 @@ const HANDS: Hand[] = [
       { street: 'flop', text: 'A♠T♠3♦: you check and call a small bet with second pair.' },
       {
         street: 'turn',
-        text: 'The 7♠ gives you two pair and completes the flush. You check and they bet nearly the pot. A big bet like this says their range is polarized: a flush or better, or a hand going for thin value or a bluff.',
+        text: 'The 7♠ gives you two pair and completes the flush. You check and they bet nearly the pot. A big bet like this says their range is polarised: a flush or better, or a hand going for thin value or a bluff.',
       },
     ],
   },
@@ -7508,7 +7507,7 @@ const HANDS: Hand[] = [
       { street: 'turn', text: 'The 5♦: the big blind bets about 60% of the pot; you call and the button folds. Your range here is mostly top pair with a mediocre kicker.' },
       {
         street: 'river',
-        text: 'The 4♣ and they bet more than one and a half times the pot. Their range is polarized, but the big blind may well have an eight or even a full house.',
+        text: 'The 4♣ and they bet more than one and a half times the pot. Their range is polarised, but the big blind may well have an eight or even a full house.',
       },
     ],
   },
@@ -7694,7 +7693,7 @@ const HANDS: Hand[] = [
       { street: 'turn', text: 'The 5♥ adds a heart draw: they bet again and you call.' },
       {
         street: 'river',
-        text: 'The 2♣ and they bet almost half the pot. None of the draws came in. They might polarize to the max here: A-K, A-J, A-7 or a set for value, or a big bluff with a missed draw.',
+        text: 'The 2♣ and they bet almost half the pot. None of the draws came in. They might polarise to the max here: A-K, A-J, A-7 or a set for value, or a big bluff with a missed draw.',
       },
     ],
   },
@@ -7827,7 +7826,7 @@ const HANDS: Hand[] = [
       { street: 'turn', text: 'The J♥ gives you top pair and puts three hearts out. You check and call their bet.' },
       {
         street: 'river',
-        text: 'The T♥ makes four hearts and they bet less than half the pot. Their range is polarized: strong flushes, or weak pairs and no pair. They are unlikely to value bet a weak flush.',
+        text: 'The T♥ makes four hearts and they bet less than half the pot. Their range is polarised: strong flushes, or weak pairs and no pair. They are unlikely to value bet a weak flush.',
       },
     ],
   },
@@ -8002,7 +8001,7 @@ const HANDS: Hand[] = [
       { street: 'turn', text: 'The K♦ gives you top pair and it checks through.' },
       {
         street: 'river',
-        text: 'The 4♥ and they suddenly bet 80% of the pot. From a straightforward regular a sudden big bet is polarizing, and they are a little too tight in big pots.',
+        text: 'The 4♥ and they suddenly bet 80% of the pot. From a straightforward regular a sudden big bet is polarising, and they are a little too tight in big pots.',
       },
     ],
   },
@@ -8522,7 +8521,7 @@ const HANDS: Hand[] = [
     best: 'fold',
     clues: [
       { street: 'preflop', text: 'In a $2-$5 game, as a loose, aggressive player, you open Q♥J♥ second to act; a tough player calls on the button. Both have about $500.' },
-      { street: 'flop', text: 'Q♦6♣3♠: you bet top pair and they raise. The flop is dry, so they can’t have flopped a draw they chose to play hard.' },
+      { street: 'flop', text: 'Q♦6♣3♠: you bet top pair and they raise. The flop is dry, so they have few draws to raise with.' },
       { street: 'turn', text: 'The T♦: you check and call a big bet.' },
       {
         street: 'river',
@@ -8619,11 +8618,11 @@ const HANDS: Hand[] = [
     best: 'fold',
     clues: [
       { street: 'preflop', text: 'In a $1-$2 game with $300 stacks you raise a limper with A♥J♠; the button and the limper call.' },
-      { street: 'flop', text: 'J♥8♥3♥: you bet top pair with the nut-flush draw and only the button calls. Almost no draws on this board are strong enough to call flop and turn without you holding the A♥.' },
+      { street: 'flop', text: 'J♥8♥3♥: you bet top pair with the nut-flush draw and only the button calls. You hold the A♥, so few of their heart draws are strong enough to call the flop and turn.' },
       { street: 'turn', text: 'The 4♣: you bet again and they call.' },
       {
         street: 'river',
-        text: 'The T♠ pairs every straight draw, and they bet about half the pot after you check. They are betting few if any hands worse than two pair here.',
+        text: 'The T♠ completes the Q-9 and 9-7 straights, and they bet about half the pot after you check. They are betting few if any hands worse than two pair here.',
       },
     ],
   },
@@ -8661,7 +8660,7 @@ const HANDS: Hand[] = [
           { label: 'Club flushes', hands: 'KcQc, KcJc, QcJc, Jc9c, Ac9c, Ac7c, Ac5c, 7c6c, 6c5c, 5c4c', role: 'value' },
           { label: 'A straight: J-9', hands: 'Jh9h, Jd9d, Js9s', role: 'value' },
           { label: 'Sets: T-T, 8-8, 7-7, 3-3', hands: 'TT, 88, 77, 33', role: 'value' },
-          { label: 'Hands that amount to nothing: Q-J, K-T', hands: 'QJo, QdJd, QhJh, KhTh, KdTd', role: 'bluff', weight: 0.5 },
+          { label: 'Bluffs: missed Q-J, and K-T with a pair of tens', hands: 'QJo, QdJd, QhJh, KhTh, KdTd', role: 'bluff', weight: 0.5 },
         ],
       },
     ],
@@ -8849,7 +8848,7 @@ const HANDS: Hand[] = [
       { street: 'turn', text: 'The 8♠. You bet again and they call twice, so the weak pairs and most junk are gone.' },
       {
         street: 'river',
-        text: 'The 9♠ and they check. This player never check-raises as a bluff and doesn’t call with worse. What’s left is better kings, a pair of queens that stayed with its diamond draw, and 7♦6♦, which just made a straight.',
+        text: 'The 9♠ and they check. This player never check-raises as a bluff and doesn’t call with worse. What’s left is better kings, a pair of queens that stayed with its diamond draw, and 7♦6♦, which made a straight on the turn.',
       },
     ],
   },
@@ -9176,7 +9175,7 @@ const HANDS: Hand[] = [
   },
   {
     id: 'eights-fold-river-jam-after-turn-raise',
-    title: 'An overpair facing a river jam',
+    title: 'Pocket eights facing a river jam',
     concept: 'Hand reading',
     table: 9,
     format: 'tournament',
@@ -9267,7 +9266,7 @@ const HANDS: Hand[] = [
       { street: 'turn', text: 'The 2♦: they check, you bet the pot and they call. That’s nines, eights, some fours and a lot of draws; most overpairs would have check-raised the flop.' },
       {
         street: 'river',
-        text: 'The 2♥ and they check. You have about a pot behind. They call with any nine, any eight and some underpairs; the busted draws fold whatever you bet. Only the odd set of eights or aces beats you.',
+        text: 'The 2♥ and they check. You have about a pot behind. They call with any nine, any eight and some underpairs; the busted draws fold whatever you bet. Only the odd set of eights or A-A beats you.',
       },
     ],
   },
@@ -9299,7 +9298,8 @@ const HANDS: Hand[] = [
           { label: 'A worse queen: K-Q, Q-J, Q-T, Q-9', hands: 'KQs, KQo, QJs, QJo, QTs, QTo, Q9s', role: 'folds', small: 'calls' },
           { label: 'A-Q', hands: 'AQs, AQo', role: 'calls' },
           { label: 'Spade draws that paired the ace', hands: 'AsKs, AsJs, AsTs, As9s, As7s, As5s, As4s, As3s, As2s', role: 'calls' },
-          { label: 'Sets and two pair', hands: '88, 66, 55', role: 'calls', weight: 0.3 },
+          { label: 'Sets: 8-8, 6-6, 5-5', hands: '88, 66, 55', role: 'calls', weight: 0.3 },
+          { label: 'The 9-7 straight', hands: '97s', role: 'calls', weight: 0.3 },
         ],
       },
     ],

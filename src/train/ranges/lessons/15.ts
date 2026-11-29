@@ -12,7 +12,7 @@ export const L15: Record<string, Lesson> = {
     takeaway: 'A fast, small river bet after barrels on blank cards is often a planned bluff: call with a hand that beats all the air.',
   },
   'queens-call-down-ace-ace-board': {
-    why: 'Call: three bets on A-A-x usually mean an ace, but not from this player. They bet broadways and middle pairs more than once as bluffs, with the same sizes as their value, and with two aces on the board only a handful are left for them. Your queens beat every bluff. The price is about 28%, and you’re ahead more often than not.',
+    why: 'Call: three bets on A-A-x usually mean an ace, but not from this player. With two aces on the board they can hold only a few, and they bet broadways and middle pairs more than once as bluffs, with the same sizes as their value. Your queens beat every bluff. The price is about 28%, and you’re ahead more often than not.',
     streets: [
       { street: 'preflop', text: 'A loose, aggressive cutoff opens and you 3-bet Q♣Q♠ from the small blind; they call. A-A, K-K and A-K often 4-bet, so the flat caps them a little: pairs, broadways, suited aces and connectors, some A-Q and A-J.', range: 'Pairs, broadways like K-Q, K-J and Q-J, suited aces, suited connectors, some A-Q and A-J.' },
       { street: 'flop', text: 'On A♠A♣6♦ you check and they bet 12.5 into 21. A double-ace board looks great to bluff, because you rarely have an ace either, so a loose player bets almost its whole range here: a few aces, pairs, broadways and floats.', range: 'A few aces, pairs, broadways and floats: nearly their whole range.' },
@@ -32,22 +32,22 @@ export const L15: Record<string, Lesson> = {
     takeaway: 'When your cards remove some of their value and many missed draws can bluff, call a polarised river bet.',
   },
   'kings-call-splashy-river-bet-three-bet-pot': {
-    why: 'Call: your kings beat every queen except two pair and sets, and every missed draw. A splashy player bets the river loosely, with weaker queens, J-T, and missed A-J, K-J, A-5 and A-4. The hands that beat you are few, and many would have bet the flop. The price is about 30%, and you’re ahead most of the time.',
+    why: 'Call: your kings beat every queen except two pair and sets, and every missed draw. A splashy player bets the river loosely, with weaker queens, J-T, and missed A-J, K-J and A-5, or A-4 with only a pair of fours. The hands that beat you are few, and many would have bet the flop. The price is about 30%, and you’re ahead most of the time.',
     streets: [
       { street: 'preflop', text: 'A splashy player raises under the gun and you 3-bet K♠K♣; the cutoff cold-calls and the raiser calls. Even a splashy player opens decent hands from first position: pairs, broadways like A-Q, K-Q and Q-J, A-J and suited aces.', range: 'Pairs, broadways like A-Q, K-Q and Q-J, A-J, suited aces.' },
       { street: 'flop', text: 'Q♠T♥4♦ checks round three ways. This board hits both callers’ broadways, so checking kings keeps the pot small; the raiser’s check also makes a set or two pair less likely, since it would often lead them into two players.', range: 'Queens, tens, broadway draws like K-J, A-J and J-9, pairs.' },
       { street: 'turn', text: 'The 3♦ adds diamond and wheel draws. The splashy player bets 8 into 20.5, you call and the cutoff folds. A raise would fold the queens and draws you want betting, so calling keeps their whole range in.', range: 'Queens, tens, two pairs, sets, A-5, A-4, A-J, K-J.' },
-      { street: 'river', text: 'The 7♣ misses the draws and they bet 28 into 36.5. A splashy player bets weaker queens for value here and missed hands like A-J, K-J, A-5 and A-4 as bluffs, so the bet is far from only strong hands.', range: 'Ahead: Q-T, Q-Q, T-T, 7-7. Behind: A-Q, K-Q, J-T, missed A-J, K-J, A-5, A-4.' },
+      { street: 'river', text: 'The 7♣ misses the draws and they bet 28 into 36.5. A splashy player bets weaker queens for value here and missed draws like A-J, K-J and A-5, or A-4 with only a pair of fours, as bluffs, so the bet is far from only strong hands.', range: 'Ahead: Q-T, Q-Q, T-T, 7-7. Behind: A-Q, K-Q, J-T, missed A-J, K-J, A-5, and A-4’s pair of fours.' },
     ],
     takeaway: 'A splashy player bets a wide range on the river: an overpair beats enough of it to call.',
   },
   'trip-aces-call-after-turn-check': {
-    why: 'Call: their turn check took most strong aces out, and your ace leaves them just one more. What bets now is mostly missed K-Q, K-T and Q-T, plus K-K, Q-Q and T-T turned into bluffs. Full houses that slowed down and the last ace with a better kicker beat you, but they’re few, and raising only gets called by them. The price is about 28%.',
+    why: 'Call: their turn check took most strong aces out, and your ace leaves them just one more. What bets now is mostly missed K-Q, K-T and Q-T, plus K-K, Q-Q and T-T turned into bluffs. Full houses that slowed down, the last ace with a better kicker and the odd heart flush beat you, but they’re few, and raising only gets called by them. The price is about 28%.',
     streets: [
       { street: 'preflop', text: 'A newly seated player opens first in; you call A♦3♦ from middle position and a tight lojack calls too. With no read, give them a normal opening range: pairs, A-K to A-T, suited aces and broadways like K-Q and Q-J.', range: 'Pairs, A-K to A-T, suited aces, broadways like K-Q and Q-J.' },
       { street: 'flop', text: 'You flop top pair on A♣J♣9♥. They c-bet small, 3 into 10, and you call; the lojack folds. The board favours the opener, so the small bet is most of its range, and your weak kicker calls rather than raises.', range: 'Aces, jacks, K-Q, K-T, Q-T drawing, K-K and Q-Q, clubs.' },
       { street: 'turn', text: 'The 4♥ and they check. A strong ace or two pair would usually bet again to charge the club and straight draws, so the check is pairs like K-K and Q-Q and draws far more often. You check behind with a weak kicker.', range: 'K-K, Q-Q, T-T, K-Q, K-T, Q-T, clubs, a few slow aces or sets.' },
-      { street: 'river', text: 'The A♥ gives you trips and they bet 10 into 16. You hold one of the two aces left, so their aces are rare; their missed K-Q, K-T and Q-T can only win by betting, and pairs like K-K can turn into bluffs once an ace hits.', range: 'Ahead: J-J, 9-9, 4-4, the last ace with a better kicker. Behind: missed K-Q, K-T, Q-T, and K-K, Q-Q, T-T bluffing.' },
+      { street: 'river', text: 'The A♥ gives you trips and they bet 10 into 16. You hold one of the two aces left, so their aces are rare; their K-Q, K-T and Q-T can only win by betting unless the A♥ gave them a heart flush, and pairs like K-K can turn into bluffs once an ace hits.', range: 'Ahead: J-J, 9-9, 4-4, the last ace with a better kicker, K♥Q♥, K♥T♥, Q♥T♥ flushes. Behind: missed K-Q, K-T, Q-T, and K-K, Q-Q, T-T bluffing.' },
     ],
     takeaway: 'A turn check removes most of their strong hands, and holding the card they need cuts their value further: call the river.',
   },

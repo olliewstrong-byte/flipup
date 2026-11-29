@@ -60,7 +60,7 @@ export const L23: Record<string, Lesson> = {
     takeaway: 'Count the hands that beat you: when it’s one combo, call even a shove.',
   },
   'top-pair-nut-flush-draw-call-turn-shove': {
-    why: 'Call: the straddle is a big live player known for big bluffs. Top pair, top kicker is far ahead of A-Q and K-Q, any club, ace or eight wins against their J-J, T-T and 9-9, and the flush draw is live even against sets. The price is about 34%, and against this range you win more often.',
+    why: 'Call: the straddle is a big live player known for big bluffs. Top pair, top kicker is far ahead of A-Q and K-Q, any club, ace or eight wins against their J-J, T-T and 9-9, and only 8-8, 7-7 and 3-3, about five combos, have you all but drawing dead. The price is about 34%, and against this range you win more often.',
     streets: [
       { street: 'preflop', text: 'In a big live game with a straddle you open A♣8♣ from the hijack; the button calls, the small blind 3-bets, and everyone calls, including a big player in the straddle known for big bluffs. The straddle’s call is pairs, A-Q, K-Q, suited aces and suited connectors.', range: 'The straddle: pairs, A-Q, K-Q, suited aces, suited connectors.' },
       { street: 'flop', text: 'You flop top pair on 8♥7♠3♣. The straddle bets 28.75 into 65 and only you call. From a big bluffer, a bet into four players is wide: sets and overpairs for value, A-Q, K-Q and straight draws trying to take it down.', range: 'Sets, overpairs J-J, T-T and 9-9, A-Q, K-Q, straight draws.' },

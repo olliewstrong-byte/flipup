@@ -52,7 +52,7 @@ export const L16: Record<string, Lesson> = {
     takeaway: 'When a strong player builds to an overbet over three streets, top pair is a bluff catcher against a range with too few bluffs.',
   },
   'ace-nine-fold-turn-jam-after-min-raise': {
-    why: 'Fold: a bet on the flop, a bet on the turn and a shove over your raise is almost always a made hand. Against flushes your draw is close to dead, and against the straights, sets and two pair you need to hit, which happens about a quarter of the time. You need 32%. A big draw is worth a shove only when the other player can still fold.',
+    why: 'Fold: a bet on the flop, a bet on the turn and a shove over your raise is almost always a made hand. Against their flushes only another heart saves you, and against the straights, sets and two pair you need to hit too; in all you win about a quarter of the time. You need 32%. A big draw is worth a shove only when the other player can still fold.',
     streets: [
       { street: 'preflop', text: 'In a $1-$2 game the first player raises, three call, you call A♥9♦ from the small blind, and the big blind comes too. Six see the flop, and middle position’s flat is pairs, suited aces, suited broadways and suited connectors.', range: 'Middle position: pairs, suited aces, suited broadways, suited connectors.' },
       { street: 'flop', text: 'On 8♥7♥4♣ middle position bets 5 into 12 after it checks to them; you call and the rest fold. A bet into five players is usually a real hand or a real draw: overpairs, eights, sevens, two pairs, sets and heart and straight draws.', range: 'Overpairs, eights, sevens, two pairs, sets, heart draws, straight draws.' },

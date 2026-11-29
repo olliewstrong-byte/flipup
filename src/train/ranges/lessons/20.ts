@@ -92,12 +92,12 @@ export const L20: Record<string, Lesson> = {
     takeaway: 'Against an average low-stakes player, a river bet after two calls is a made hand: fold top pair.',
   },
   'top-pair-fold-pot-river-bet-flush-and-straight': {
-    why: 'Fold: a half-pot lead on the flush card, then a pot-size bet on the river, is a strong line: leading twice into the preflop raiser means club flushes, J-9 and sets. The bluffs are missed Q-J and K-T, and there aren’t many. You need about 34%, and top pair is good much less often.',
+    why: 'Fold: a half-pot lead on the flush card, then a pot-size bet on the river, is a strong line: leading twice into the preflop raiser means club flushes, J-9 and sets. The bluffs are missed Q-J, and K-T turning a pair of tens into one, and there aren’t many. You need about 34%, and top pair is good much less often.',
     streets: [
       { street: 'preflop', text: 'In a deep live game you open A♦Q♠ three off the button; a player behind and both blinds call. The small blind’s call is wide: pairs, suited hands and connectors, broadways and suited aces.', range: 'The small blind: pairs, suited hands and connectors, broadways, suited aces.' },
       { street: 'flop', text: 'You flop top pair on A♠T♣8♣ and bet the pot; only the small blind calls. Four-way, a call out of position takes a real hand or a real draw: aces, tens, two pairs, sets, club draws and straight draws.', range: 'Aces, tens, two pairs, sets, club draws, J-9, Q-J, K-J, 9-7.' },
       { street: 'turn', text: 'The 3♣ completes the clubs and they lead 24 into 48. Leading into the raiser on the card that completes their draws is strong, and your A♠ has no club, so you can’t block their flushes.', range: 'Club flushes, sets, two pairs, some aces, straight draws with a club.' },
-      { street: 'river', text: 'The 7♦ completes J-9 and 9-6, and they bet 100 into 96. A second, bigger lead on the card that completes the other draw wants to be paid: flushes, straights, sets and two pairs, with only missed Q-J and K-T as bluffs.', range: 'Value: club flushes, J-9, T-T, 8-8, 7-7, 3-3. Bluffs: missed Q-J and K-T.' },
+      { street: 'river', text: 'The 7♦ completes J-9 and 9-6, and they bet 100 into 96. A second, bigger lead on the card that completes the other draw wants to be paid: flushes, straights, sets and two pairs, with only missed Q-J, and K-T turning a pair of tens into a bluff.', range: 'Value: club flushes, J-9, T-T, 8-8, 7-7, 3-3. Bluffs: missed Q-J, K-T with a pair of tens.' },
     ],
     takeaway: 'When they lead the turn and bet the pot on the river, top pair is a fold.',
   },

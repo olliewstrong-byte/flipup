@@ -32,7 +32,7 @@ export const L13: Record<string, Lesson> = {
     takeaway: 'Live players bet big when strong and small when bluffing: catch the small ones.',
   },
   'seven-high-river-overbet-bluff-capped': {
-    why: 'Overbet: they’re so capped that their best hand is usually A-J or K-J, and their missed draws can’t call. You wouldn’t bet this big with a real hand just to be called by A-J, so this is the size where A-J folds. Seven high never wins at showdown.',
+    why: 'Overbet: they’re so capped that their best hand is usually A-J or K-J, and their missed draws can’t call. An overpair wouldn’t bet this big just to be called by A-J, so the size says a set or nothing, and A-J folds. Seven high never wins at showdown.',
     streets: [
       { street: 'preflop', text: 'You open 7♦6♦ on the button and a typical live player defends the big blind. They’d 3-bet many of their best hands, so their range is wide and capped.', range: 'Wide and capped: suited hands, connectors, pairs and broadways.' },
       { street: 'flop', text: 'On J♠9♠2♣ you c-bet half the pot and they call. They’d raise most sets and two pair on a board this wet, so the call is jacks and draws: spade draws and straight draws like T-8, Q-T and K-Q.', range: 'Jacks, spade draws, straight draws like T-8, Q-T and K-Q.' },

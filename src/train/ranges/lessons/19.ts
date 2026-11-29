@@ -21,7 +21,7 @@ export const L19: Record<string, Lesson> = {
     takeaway: 'Against a loose, aggressive player, a small bet on a four-flush river is often a bluff: call with a pair.',
   },
   'ten-high-bluff-river-capped-flop-check-back': {
-    why: 'Bet ¾ pot: a player who checks back this flop rarely has two pair or better, and your turn check-raise represents the straights and sets they rarely hold. Ten high can’t win at showdown, while their sevens, fives, pocket pairs and missed club draws fold to a big bet; only A-K and paired kings call. An overbet works too.',
+    why: 'Bet ¾ pot: a player who checks back this flop rarely has two pair or better, and your turn check-raise represents the straights and sets they rarely hold. Ten high can’t win at showdown, while their weaker aces, sevens, fives, pocket pairs and missed club draws fold to a big bet; only A-K and paired kings call. An overbet works too.',
     streets: [
       { street: 'preflop', text: 'In a big live game the player one off the button opens and you defend T♠9♠ from the big blind, 100 big blinds deep. The cutoff’s range is pairs, any ace, broadways, suited kings and suited connectors.', range: 'The cutoff: pairs, any ace, broadways, suited kings, suited connectors.' },
       { street: 'flop', text: '7♣5♣4♦ checks through. This low, connected board favours your defending range, which holds more straights, sets and two pairs; a cutoff would bet its sets and straights here, so its check caps it at ace high, king high, sevens, fives, pairs and some club draws.', range: 'Ace high and king high, 7-x and 5-x, pocket pairs, some club draws.' },

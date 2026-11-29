@@ -32,12 +32,12 @@ export const L21: Record<string, Lesson> = {
     takeaway: 'With a medium hand on the river, take the free showdown when better hands call and worse hands fold.',
   },
   'king-ten-check-back-passive-big-blind': {
-    why: 'Check: a passive regular never check-raises as a bluff and doesn’t call with worse, so their two ¾-pot calls already folded the weak pairs and junk. What’s left is a better king, queens with a missed diamond draw, and 7♦6♦, which just made a straight. Top pair beats only the queens, and they won’t call a third bet.',
+    why: 'Check: a passive regular never check-raises as a bluff and doesn’t call with worse, so their two ¾-pot calls already folded the weak pairs and junk. What’s left is a better king, queens with a missed diamond draw, and 7♦6♦, which made a straight on the turn. Top pair beats only the queens, and they won’t call a third bet.',
     streets: [
       { street: 'preflop', text: 'It folds to you on the button; you raise K♥T♥ and a passive regular defends. They rarely 3-bet, so A-K and K-Q are still in their range, along with pairs, suited hands, broadways and weak aces.', range: 'Pairs, suited hands, broadways like A-K, K-Q and Q-J, 7♦6♦, weak aces.' },
       { street: 'flop', text: 'You flop top pair on 4♥5♦K♦. You bet 4.8 into 6.5 and they call: kings, fives, fours, diamond draws like Q♦J♦ and Q♦T♦, straight draws like 7-6, and pairs.', range: 'Kings, fives, fours, diamond draws like Q♦J♦ and Q♦T♦, 7-6, pairs.' },
-      { street: 'turn', text: 'The 8♠ comes. You bet 12 into 16.1 and they call again. From a player who doesn’t call with worse, a second call narrows them to better kings like A-K and K-Q, and real draws with the Q♦ or 7♦6♦.', range: 'A-K, suited K-Q, diamond draws with the Q♦, 7♦6♦ drawing.' },
-      { street: 'river', text: 'The 9♠ makes 7-6 a straight and misses the diamonds. They check. Their range is now better kings that beat you, the straight, and missed queen-high diamond draws that will fold to a bet, so your king only gets called by hands that beat it.', range: 'Ahead: A-K, suited K-Q, 7♦6♦ (raises). Behind: queens with the Q♦.' },
+      { street: 'turn', text: 'The 8♠ comes. You bet 12 into 16.1 and they call again. From a player who doesn’t call with worse, a second call narrows them to better kings like A-K and K-Q, and real draws with the Q♦, or 7♦6♦, which just made a straight.', range: 'A-K, suited K-Q, diamond draws with the Q♦, 7♦6♦ with a straight.' },
+      { street: 'river', text: 'The 9♠ gives 7-6 a higher straight and misses the diamonds. They check. Their range is now better kings that beat you, the straight, and missed queen-high diamond draws that will fold to a bet, so your king only gets called by hands that beat it.', range: 'Ahead: A-K, suited K-Q, 7♦6♦ (raises). Behind: queens with the Q♦.' },
     ],
     takeaway: 'Against a player whose calls are honest, top pair with a weak kicker checks the river: only better calls.',
   },
@@ -81,7 +81,7 @@ export const L21: Record<string, Lesson> = {
     takeaway: 'When a straightforward player keeps betting after their draws miss, they have a made hand: fold middle pair.',
   },
   'kings-check-river-paired-flush-board': {
-    why: 'Check: a long think before calling a big turn bet means a real hand that considered folding or raising, and the 9♣ just helped much of that: trip nines, backdoor flushes, the 5-4 straight and sets beat you. T-T and J-J, the hands you beat, fold to a bet, so a bet only gets called by better.',
+    why: 'Check: a long think before calling a big turn bet means a real hand that considered folding or raising, and the 9♣ just gave much of that trip nines or a backdoor flush, on top of the 5-4 straight and sets that already beat you. T-T and J-J, the hands you beat, fold to a bet, so a bet only gets called by better.',
     streets: [
       { street: 'preflop', text: 'In a big live game, 300 big blinds deep, you raise K♠K♣ over a limper and four players call. Middle position’s call is pairs, suited broadways, suited aces and suited connectors like 5-4.', range: 'Middle position: pairs, suited broadways, suited aces, suited connectors like 5-4.' },
       { street: 'flop', text: 'On a dry 9♥3♠2♣ you bet 12.5 into 23; middle position and the big blind call. A dry low board misses most broadways, so a call is a pair, a set, or a hand like 5-4 with backdoors.', range: 'Nines, 9-9, 3-3, 2-2, T-T, J-J, 5-4, backdoor draws.' },

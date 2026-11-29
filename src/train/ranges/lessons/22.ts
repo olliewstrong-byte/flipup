@@ -19,7 +19,7 @@ export const L22: Record<string, Lesson> = {
       { street: 'turn', text: 'The 2♣ makes a straight for any five. You bet small, 1.8 into 7.1, and they raise to 9.8; you call. A big raise on the card that completes straights, after checking the flop, is a five, a set or a big spade draw, not a pair.', range: 'Fives, sets, two pairs, spade draws.' },
       { street: 'river', text: 'The Q♥ misses the spades and they jam 47.9 into 26.7, almost twice the pot, after raising the turn. An overbet jam is polarised: straights and sets for value, or a busted spade draw that can only win by betting. Your eights are a bluff catcher that beats only the busted draws.', range: 'Value: a five, sets. Bluffs: busted spade draws.' },
     ],
-    takeaway: 'When a big turn raise on a straight card is followed by a big river jam, fold an overpair.',
+    takeaway: 'When a big turn raise on a straight card is followed by a big river jam, fold one pair.',
   },
   'top-pair-jam-paired-river-after-two-barrels': {
     why: 'Jam: the river pairs the board and misses every draw. They checked every street and called a small flop bet and a pot-size turn bet, so their nines, eights and underpairs call any size, while the busted draws fold to anything. A set of eights and A-A beat you, but they’re few. Get it in.',
@@ -36,8 +36,8 @@ export const L22: Record<string, Lesson> = {
     streets: [
       { street: 'preflop', text: 'In a big, very deep six-handed tournament you open K♥K♦ from the hijack and the button calls with a wide range: pairs, broadways, suited aces and suited connectors.', range: 'Pairs, broadways, suited aces, suited connectors.' },
       { street: 'flop', text: 'On Q♣8♠6♠ you bet 5 into 7.5 and they min-raise to 10.5; you call. A min-raise from an amateur is more often a queen or a spade draw than a set: it is the size of someone who wants to see where they stand.', range: 'K-Q, Q-J, Q-T, Q-9, spade draws, 9-7, T-9, some sets and two pair.' },
-      { street: 'turn', text: 'The 5♣ makes 9-7 and 7-4 straights and adds a club draw. You check, they bet 17 into 28.5, and you call. Their range keeps queens, spade and club draws, the straights, and some sets and two pairs.', range: 'Queens, spade and club draws, 9-7, 7-4, sets and two pair.' },
-      { street: 'river', text: 'The A♣ puts an ace over your kings and completes a backdoor club draw. You act first. Their queens now fear the ace and will only call a small bet, while A-Q, aces with a spade draw, sets and straights beat you.', range: 'Small only: K-Q, Q-J, Q-T, Q-9. Beat you: A-Q, spade draws with an ace, some sets and two pair.' },
+      { street: 'turn', text: 'The 5♣ makes 9-7 a straight. You check, they bet 17 into 28.5, and you call. A second bet keeps their queens and spade draws going, with the 9-7 straight and the odd set.', range: 'Queens, spade draws, 9-7, the odd set.' },
+      { street: 'river', text: 'The A♣ puts an ace over your kings. You act first. Their queens now fear the ace and will only call a small bet, while A-Q, aces with a spade draw, the 9-7 straight and the odd set beat you.', range: 'Small only: K-Q, Q-J, Q-T, Q-9. Beat you: A-Q, spade draws with an ace, 9-7, the odd set.' },
     ],
     takeaway: 'When a scare card lands but their range is still full of worse pairs, bet small to get called by them.',
   },
@@ -62,7 +62,7 @@ export const L22: Record<string, Lesson> = {
     takeaway: 'With a strong hand against a range of value bets you beat and missed draws, call: a raise only gets called by better.',
   },
   'top-pair-gutshot-call-turn-lead-three-bet-pot': {
-    why: 'Call: a less experienced final-table player leads small with a mix of value, draws and bluffs, and less than half the pot prices you at about 21%. You’re behind A-Q, K-Q and their straights, ahead of their king-high club draws and bluffs, and your gutshot to a jack adds outs. With 30 big blinds you can’t fold top pair at this price.',
+    why: 'Call: a less experienced final-table player leads small with a mix of value, draws and bluffs, and less than half the pot prices you at about 21%. You’re behind A-Q, A-J, K-Q and the J-T straight, ahead of K♣J♣ and K♣T♣ (a pair of kings with draws) and their bluffs, and your gutshot to a jack adds outs. With 30 big blinds you can’t fold top pair at this price.',
     streets: [
       { street: 'preflop', text: 'At a final table, about 30 big blinds deep, you 3-bet A♠T♠ from the hijack and the lojack calls. With A-K or a big pair they’d most likely have shoved, so their call is pairs below Q-Q, broadways, A-Q, A-J and suited hands.', range: 'Pairs below Q-Q, K-Q, K-J, Q-J, A-Q, A-J, K♣J♣, J-T.' },
       { street: 'flop', text: 'Q♣K♥A♣ checks through. You have top pair and a gutshot (a jack), and you check back on a board that hits their calling range hard: A-Q, K-Q, A-J and J-T all connect, and a bet would only get called by those.', range: 'A-Q, K-Q, A-J, J-T, kings with a club draw, queens, small pairs.' },
@@ -71,7 +71,7 @@ export const L22: Record<string, Lesson> = {
     takeaway: 'When a small lead gives you a great price and you have top pair with outs, call.',
   },
   'small-flush-check-back-river-flush-card': {
-    why: 'Check: a strong online pro folds hands that can’t win against a bet and check-raises the ones that can. Their turn call ruled out a straight, so on the river sets, two pair, overpairs and 7-6 fold to a bet, and every flush draw they called with now beats your eight-high flush. Betting only gets paid by better.',
+    why: 'Check: a strong online pro folds hands that can’t win against a bet and check-raises the ones that can. Their turn call ruled out a straight, so on the river sets, two pair, overpairs and 7-6 fold to a bet, and every flush draw they called with now has a bigger flush than yours. Betting only gets paid by better.',
     streets: [
       { street: 'preflop', text: 'In an online six-handed game a strong pro opens under the gun and you call 8♦7♦ on the button. An early open is pairs, A-K to A-T and suited broadways like K♦Q♦, with some suited connectors.', range: 'Pairs, A-K to A-T, suited broadways like K♦Q♦, some 7-6.' },
       { street: 'flop', text: 'On 6♦4♥2♦ you have a flush draw (eight high) and a gutshot (a five). They bet 5.5 into 8.5 and you call. Their bet is overpairs, sets, A♦K♦ and other diamond draws, and A-K and A-Q.', range: 'Overpairs, sets, A♦K♦ and other diamond draws, 7-6, A-K, A-Q.' },
