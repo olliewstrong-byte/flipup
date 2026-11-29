@@ -34,7 +34,7 @@ export const L12: Record<string, Lesson> = {
   'second-pair-check-river-out-of-position': {
     why: 'Check: your nines have real showdown value. After a small c-bet and a checked turn you beat lots of ace highs, smaller pairs and worse nines, and a bet folds those while queens, kings, flushes and better nines call. Take the showdown.',
     streets: [
-      { street: 'preflop', text: 'A typical live player opens the button and you defend J♦9♦ from the big blind. Both ranges are wide.', range: 'Most suited hands, broadways, pairs and connectors.' },
+      { street: 'preflop', text: 'A typical live player opens the button and you defend J♦9♦ from the big blind. Both ranges are wide: a live button opens most suited and connected hands, and you get a good price to defend, but you will play the whole hand out of position.', range: 'Most suited hands, broadways, pairs and connectors.' },
       { street: 'flop', text: 'You flop second pair on Q♣9♥4♠. They c-bet small, 5 into 10.5, with almost everything, and you call: second pair is ahead of their air and many of their draws.', range: 'Queens, nines, draws, pairs and air.' },
       { street: 'turn', text: 'The K♣ adds club and straight draws and gives you a gutshot (a ten), and it checks through. A button that bets most strong hands here checking back means it rarely holds a strong hand: weak queens, nines, pairs, ace high and draws.', range: 'Weak queens, nines, pairs, ace high, draws.' },
       { street: 'river', text: 'The 2♣ completes the clubs. You act first. Think about who calls a bet: their ace highs, smaller pairs and worse nines fold, while queens, kings, flushes and the odd A-9 call. A bet only gets called by better.', range: 'Ahead: queens, kings, flushes, A-9, K-9, J-T. Behind (fold to a bet): worse nines, smaller pairs, ace high.' },
@@ -73,7 +73,7 @@ export const L12: Record<string, Lesson> = {
   'queens-overbet-blank-turn-capped-range': {
     why: 'Overbet: they’re capped, because their sets and two pair would have raised the flop. Their best hands are jacks like A-J and K-J, and those won’t fold to any size, and neither will their draws. Put the money in while you can.',
     streets: [
-      { street: 'preflop', text: 'You open Q♥Q♦ on the button and a typical live player defends the big blind. They’d 3-bet many of their best hands, so their range is wide but capped.', range: 'Suited hands, connectors, pairs and broadways.' },
+      { street: 'preflop', text: 'You open Q♥Q♦ on the button and a typical live player defends the big blind. They’d 3-bet many of their best hands, A-A, K-K and A-K, so their range is wide but capped: suited hands, connectors, pairs and broadways.', range: 'Suited hands, connectors, pairs and broadways.' },
       { street: 'flop', text: 'On J♠9♠2♣ you c-bet half the pot and they call. Their sets and two pair would raise; weaker jacks, nines and draws like K-T, Q-T, T-8, 8-7 and spades just call. Your queens are ahead of everything that only called.', range: 'Jacks, nines, straight draws like K-T, Q-T, T-8 and 8-7, spade draws.' },
       { street: 'turn', text: 'The 3♦ changes nothing and they check. Their range is capped: their best hand is usually A-J or K-J, which won’t fold to any size, and neither will their draws, which still have a price to chase.', range: 'Call any size: jacks, draws. Fold to an overbet: nines. Small only: smaller pairs, ace high. Set: 3-3.' },
     ],
@@ -82,7 +82,7 @@ export const L12: Record<string, Lesson> = {
   'nut-flush-overbet-turn-vs-check-raiser': {
     why: 'Overbet: their sets and two pair can still make a full house, so they won’t fold to any size, and the bigger you bet, the more you win. A player who check-raises a flush draw would keep betting it, so they rarely hold a flush themselves.',
     streets: [
-      { street: 'preflop', text: 'You open A♠7♠ on the button and a typical live player defends the big blind wide.', range: 'Suited hands, connectors, pairs and broadways.' },
+      { street: 'preflop', text: 'You open A♠7♠ on the button and a typical live player defends the big blind wide. A live player 3-bets only its best hands, so its call is full of suited cards, connectors, pairs and broadways.', range: 'Suited hands, connectors, pairs and broadways.' },
       { street: 'flop', text: 'On J♠9♠2♣ they check-raise your bet to 15. Live players rarely check-raise flush draws here, preferring to call them, so a check-raise is mostly sets and J-9. You call with the nut flush draw.', range: 'Sets J-J, 9-9 and 2-2, and J-9.' },
       { street: 'turn', text: 'The 3♠ gives you the nut flush, and they check. Their range is sets and J-9, both drawing to a full house, so they won’t fold to any bet: the size only decides how much they put in.', range: 'Sets and J-9, both drawing to a full house.' },
     ],
@@ -91,7 +91,7 @@ export const L12: Record<string, Lesson> = {
   'aces-fold-turn-check-raise': {
     why: 'Fold: you’ve done all the betting, and a typical live player answers with a turn check-raise. That isn’t a bluff; it’s K-J, two pair and sets, and your aces are almost drawing dead. You need 25% and have far less.',
     streets: [
-      { street: 'preflop', text: 'You open A♠A♣ on the button and a typical live player defends the big blind wide.', range: 'Suited hands, connectors, pairs and broadways.' },
+      { street: 'preflop', text: 'You open A♠A♣ on the button and a typical live player defends the big blind wide. A live player 3-bets only its best hands, so its call is full of suited cards, connectors, small pairs and broadways that make two pair and sets on low boards.', range: 'Suited hands, connectors, pairs and broadways.' },
       { street: 'flop', text: 'On K♥7♣4♦ you c-bet small and they call. Two pair and sets often check-raise here, but some live players wait for the turn, so their call is kings, sevens, fours, pairs, straight draws and a few big hands waiting.', range: 'Kings, sevens, fours, pairs, straight draws.' },
       { street: 'turn', text: 'The J♠. You bet big, 30 into 20.5, for value from their kings, and they check-raise to 70. Into a player who has done nothing but bet, live players almost never check-raise the turn as a bluff: this is two pair and sets.', range: 'Two pairs K-J, K-7, K-4, J-7, J-4, 7-4, and sets.' },
     ],
