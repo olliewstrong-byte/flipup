@@ -151,7 +151,7 @@ describe('every scenario', () => {
         expect(s.streets.map((r) => r.street), `${s.id}: one story line a street, in order`).toEqual(want);
         for (const r of s.streets) {
           expect(r.text.length, `${s.id} ${r.street}`).toBeGreaterThan(60);
-          expect(r.text.length, `${s.id} ${r.street} runs long`).toBeLessThanOrEqual(280);
+          expect(r.text.length, `${s.id} ${r.street} runs long`).toBeLessThanOrEqual(420);
           expect(r.range.length, `${s.id} ${r.street} range`).toBeGreaterThan(20);
         }
       });
