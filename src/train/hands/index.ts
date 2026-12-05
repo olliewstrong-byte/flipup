@@ -5,9 +5,11 @@ import { B3 } from './data/b3';
 import { B4 } from './data/b4';
 import { B5 } from './data/b5';
 import { B6 } from './data/b6';
+import { B7 } from './data/b7';
+import { B8 } from './data/b8';
 import { T1 } from './data/t1';
 import type { PlayHand } from './play';
 
-export const HANDS: PlayHand[] = [...B1, ...B2, ...B3, ...B4, ...B5, ...B6, ...T1];
+export const HANDS: PlayHand[] = [...B1, ...B2, ...B3, ...B4, ...B5, ...B6, ...B7, ...B8, ...T1];
 
 export const handById = (id: string): PlayHand | undefined => HANDS.find((h) => h.id === id);

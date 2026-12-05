@@ -404,7 +404,8 @@ export function playHand(hand: PlayHand): PlayedHand {
       const say = hand.says[heroMoves];
       if (!say) throw new Error(`${hand.id}: no coach's note for your move ${heroMoves + 1} (${street})`);
       decision = decisions.length;
-      decisions.push(decide(hand, street, s, move, toCall, potBefore, stackBefore, currentBefore, minRaiseBefore, say, events.length, betsBefore));
+      const answerable = seats.some((o) => o !== s && o.inHand && !o.folded && !o.allIn);
+      decisions.push(decide(hand, street, s, move, toCall, potBefore, stackBefore, currentBefore, minRaiseBefore, say, events.length, betsBefore, answerable));
       heroMoves++;
     }
     push({ kind: 'act', pos: s.pos, move, auto, decision });
@@ -544,6 +545,7 @@ function decide(
   say: Say,
   event: number,
   bet: number,
+  answerable: boolean,
 ): Decision {
   const all = bet + stack; // the most you can have in front of you
   const mk = (kind: Choice['kind'], to: number): Choice => {
@@ -572,7 +574,8 @@ function decide(
   } else {
     choices.push(mk('fold', bet));
     choices.push(mk('call', bet + toCall));
-    if (stack > toCall) {
+    // Facing an all-in with nobody left to answer a raise, the only choices are fold and call.
+    if (stack > toCall && answerable) {
       if (move.kind === 'raise' || (move.kind === 'bet' && move.allIn)) choices.push(answer.kind === 'raise' ? answer : mk('raise', move.to));
       else {
         choices.push(mk('raise', legalRaise(niceChips(currentBet * 3, hand.bb))));
