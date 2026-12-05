@@ -37,7 +37,7 @@ export const B6: PlayHand[] = [
         range: 'Aces, A4 and draws.',
       },
       {
-        why: 'You lose only to A4. Call.',
+        why: 'You lose only to A-4. Call and let him keep betting.',
         range: 'Aces, A4 and draws.',
       },
     ],
@@ -68,7 +68,7 @@ export const B6: PlayHand[] = [
     shown: { BTN: 'AhQh' },
     says: [
       {
-        why: 'A standard open.',
+        why: 'A standard open from this seat.',
         range: 'Wide calling ranges.',
       },
       {
@@ -170,7 +170,7 @@ export const B6: PlayHand[] = [
         range: 'Sets, two pairs and top pairs.',
       },
       {
-        why: 'You have the nuts. Shove.',
+        why: 'You have the nuts. Shove and get it all in.',
         range: 'Sets, two pairs and an overplayed top pair.',
       },
     ],
@@ -197,7 +197,7 @@ export const B6: PlayHand[] = [
     board: 'JdTs4d7d',
     says: [
       {
-        why: 'A standard open.',
+        why: 'A standard open from this seat.',
         range: 'A wide big blind defence.',
       },
       {
@@ -325,7 +325,7 @@ export const B6: PlayHand[] = [
     shown: { LJ: 'KdTd' },
     says: [
       {
-        why: 'A standard open.',
+        why: 'A standard open from this seat.',
         range: 'Wide calling ranges.',
       },
       {
@@ -456,7 +456,7 @@ export const B6: PlayHand[] = [
     shown: { CO: '9s9d' },
     says: [
       {
-        why: 'A standard 3-bet in position.',
+        why: 'A standard 3-bet in position for value.',
         range: 'A wide calling range.',
       },
       {

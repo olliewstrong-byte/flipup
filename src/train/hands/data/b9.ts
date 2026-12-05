@@ -440,7 +440,7 @@ export const B9: PlayHand[] = [
     winner: ['UTG', 'SB'],
     says: [
       {
-        why: 'A standard raise over a limp.',
+        why: 'A standard raise over a limp with a pair.',
         range: 'A limping small blind and a wide straddler.',
       },
       {

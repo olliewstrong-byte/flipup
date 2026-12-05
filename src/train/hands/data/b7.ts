@@ -32,7 +32,7 @@ export const B7: PlayHand[] = [
         range: 'Wide limping hands from everyone.',
       },
       {
-        why: 'You have a straight flush draw, but a raise only keeps in sets, A-T and better draws, which crush your low draw. Calling keeps the worse hands in.',
+        why: 'You have a straight flush draw, but a raise only keeps in sets, A-T and better draws, which beat your low draw badly. Calling keeps the worse hands in.',
         range: 'Draws, middle pairs, tens and the odd set.',
       },
       {

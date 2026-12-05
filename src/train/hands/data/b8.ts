@@ -411,7 +411,7 @@ export const B8: PlayHand[] = [
         range: 'Strong from the raiser, wide from the loose caller.',
       },
       {
-        why: 'You can’t fold top pair to one bet: he bets 9-9, 5-5, J-T and A-K too. A raise only gets called by tens or better, which crush you.',
+        why: 'You can’t fold top pair to one bet: he bets 9-9, 5-5, J-T and A-K too. A raise only gets called by tens or better, and you’re far behind those.',
         range: 'Overpairs, A-K, A-Q, some middle pairs and tens.',
       },
       {

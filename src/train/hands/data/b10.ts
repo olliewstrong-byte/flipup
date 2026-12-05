@@ -38,7 +38,7 @@ export const B10: PlayHand[] = [
       },
       {
         why: 'The flush missed and you can hardly have a four, so you look like you’re bluffing. Bet almost twice the pot, but not all in: recreational players call a big bet more easily than a shove.',
-        range: 'Weak aces, kings, queens, jacks and tilted hero-calls.',
+        range: 'Weak aces, kings, queens, jacks and tilted calls with one pair.',
       },
     ],
     result: 'He called after a long think and your quads took a big pot. He kept calling it a terrible call.',
@@ -466,7 +466,7 @@ export const B10: PlayHand[] = [
         range: 'Very wide limps, offsuit broadways included.',
       },
       {
-        why: 'A set: bet for value.',
+        why: 'You flopped a set on a wet board: bet for value now.',
         range: 'Pairs, two pairs, straights and draws.',
       },
       {

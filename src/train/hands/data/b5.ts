@@ -70,7 +70,7 @@ export const B5: PlayHand[] = [
     shown: { BB: 'Ah7c' },
     says: [
       {
-        why: 'A standard open.',
+        why: 'A standard open from this seat.',
         range: 'A wide big blind defence.',
       },
       {
@@ -112,7 +112,7 @@ export const B5: PlayHand[] = [
     shown: { BB: 'Ac7h' },
     says: [
       {
-        why: 'A standard open.',
+        why: 'A standard open from this seat.',
         range: 'A wide big blind defence.',
       },
       {
@@ -281,7 +281,7 @@ export const B5: PlayHand[] = [
     shown: { HJ: 'Kc3c' },
     says: [
       {
-        why: 'A standard open.',
+        why: 'A standard open from this seat.',
         range: 'A wide, splashy calling range.',
       },
       {
@@ -328,7 +328,7 @@ export const B5: PlayHand[] = [
     shown: { BTN: 'Ks5s' },
     says: [
       {
-        why: 'A standard open.',
+        why: 'A standard open from this seat.',
         range: 'Wide calling ranges.',
       },
       {
@@ -375,7 +375,7 @@ export const B5: PlayHand[] = [
     shown: { CO: 'Ks9s' },
     says: [
       {
-        why: 'A clear open.',
+        why: 'A clear open from this seat, for value.',
         range: 'Wide.',
       },
       {

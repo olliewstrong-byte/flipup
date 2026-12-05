@@ -155,7 +155,7 @@ export const B4: PlayHand[] = [
     shown: { SB: 'AsKs' },
     says: [
       {
-        why: 'An easy open.',
+        why: 'An easy open from this seat, for value.',
         range: 'Everyone behind you still to act.',
       },
       {

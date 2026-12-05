@@ -405,7 +405,7 @@ export function playHand(hand: PlayHand): PlayedHand {
       if (!say) throw new Error(`${hand.id}: no coach's note for your move ${heroMoves + 1} (${street})`);
       decision = decisions.length;
       const answerable = seats.some((o) => o !== s && o.inHand && !o.folded && !o.allIn);
-      decisions.push(decide(hand, street, s, move, toCall, potBefore, stackBefore, currentBefore, minRaiseBefore, say, events.length, betsBefore, answerable));
+      decisions.push(decide(hand, street, move, toCall, potBefore, stackBefore, currentBefore, minRaiseBefore, say, events.length, betsBefore, answerable));
       heroMoves++;
     }
     push({ kind: 'act', pos: s.pos, move, auto, decision });
@@ -535,7 +535,6 @@ export function playHand(hand: PlayHand): PlayedHand {
 function decide(
   hand: PlayHand,
   street: Street,
-  s: Seat,
   move: Move,
   toCall: number,
   pot: number,
