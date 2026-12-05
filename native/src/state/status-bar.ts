@@ -24,6 +24,7 @@ const ALWAYS_DARK = [
   '/premium',
   '/replay',
   '/range-session',
+  '/hand-play',
   '/welcome',
   '/share',
   '/replays',
