@@ -284,7 +284,7 @@ export function HandPlayer({
   const played: PlayedHand = useMemo(() => playHand(hand), [hand]);
   const insets = useSafeAreaInsets();
   const reduce = useReduceMotion();
-  const [phase, setPhase] = useState<Phase>('intro');
+  const [rawPhase, setPhase] = useState<Phase>('intro');
   const [i, setI] = useState(-1);
   const [verdicts, setVerdicts] = useState<Verdict[]>([]);
   const [picked, setPicked] = useState<Choice | null>(null);
@@ -294,16 +294,17 @@ export function HandPlayer({
   const view = i < 0 ? played.start : played.views[i];
   const next = played.events[i + 1];
   const decision = next?.kind === 'act' && next.decision !== undefined ? played.decisions[next.decision] : undefined;
+  // The hand stops at your move: while it's playing and the next event is a decision of yours, it's your turn.
+  const phase: Phase = rawPhase === 'playing' && decision ? 'decide' : rawPhase;
 
   // The clock: one event at a time, each held long enough to read; it stops at your move and at the end.
   useEffect(() => {
-    if (phase !== 'playing') return;
+    if (rawPhase !== 'playing') return;
     if (!next) {
       const t = setTimeout(() => setPhase('end'), 600);
       return () => clearTimeout(t);
     }
     if (decision) {
-      setPhase('decide');
       haptic.turn();
       return;
     }
@@ -316,7 +317,7 @@ export function HandPlayer({
       readMs(prev, next.kind === 'act' && next.auto),
     );
     return () => clearTimeout(t);
-  }, [phase, i, next, decision, played.events, hand.hero]);
+  }, [rawPhase, i, next, decision, played.events, hand.hero]);
 
   useEffect(() => {
     if (phase !== 'end' || finished.current) return;
