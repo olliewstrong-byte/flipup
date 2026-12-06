@@ -23,7 +23,7 @@ export function PlayHandCard() {
   const t = handTotals(runs);
   const line = t.played
     ? `${t.played} of ${HANDS.length} hands played · ${Math.round((t.good / Math.max(1, t.of)) * 100)}% good decisions`
-    : `${HANDS.length} real hands, played street by street. You make every decision.`;
+    : `${HANDS.length} real hands. A decision on every street, preflop to river.`;
   return (
     <LivingCard colors={cardColors.violet} radius={radius.xl} style={{ padding: spacing.lg, gap: spacing.md }}>
       <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm }}>

@@ -11,8 +11,21 @@ import { B9 } from './data/b9';
 import { B10 } from './data/b10';
 import { B11 } from './data/b11';
 import { T1 } from './data/t1';
-import type { PlayHand } from './play';
+import { playHand, STREETS, type PlayHand } from './play';
 
-export const HANDS: PlayHand[] = [...B1, ...B2, ...B3, ...B4, ...B5, ...B6, ...B7, ...B8, ...B9, ...B10, ...B11, ...T1];
+/** Every hand written, including ones that end before the river or skip a street of yours. */
+export const ALL_HANDS: PlayHand[] = [...B1, ...B2, ...B3, ...B4, ...B5, ...B6, ...B7, ...B8, ...B9, ...B10, ...B11, ...T1];
+
+/** True when the hand asks you something before the flop, on the flop, the turn and the river. */
+export function asksEveryStreet(hand: PlayHand): boolean {
+  const asked = new Set(playHand(hand).decisions.map((d) => d.street));
+  return STREETS.every((s) => asked.has(s));
+}
+
+/**
+ * The hands offered: only those with a decision of yours on every street, preflop to river (the owner's call,
+ * 6 Dec 2026). The rest stay in `ALL_HANDS` and are still checked by the tests.
+ */
+export const HANDS: PlayHand[] = ALL_HANDS.filter(asksEveryStreet);
 
 export const handById = (id: string): PlayHand | undefined => HANDS.find((h) => h.id === id);

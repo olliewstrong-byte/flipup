@@ -2,7 +2,8 @@
 // and how they play), then the hand plays itself out on the table, move by move, and stops each time it's your turn:
 // you pick a move from the choices you really had, and the coach's reasoning comes up with the move made in the
 // hand. Whatever you picked, the hand carries on the way it was played. At the end: the cards, who won, the hand's
-// title and lesson, and how many of your decisions were good.
+// title and lesson, how many of your decisions were good, and every street's reasoning again, street by street.
+// Every hand offered asks you something on every street, preflop to river (`HANDS` in src/train/hands).
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import Animated, { FadeIn, FadeOut, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
@@ -31,6 +32,7 @@ import {
   type PlayedHand,
   type PlayHand,
   type Pos,
+  type Street,
   type Verdict,
 } from '@train/hands/play';
 
@@ -39,6 +41,8 @@ import { HandTable } from './hand-table';
 const NUM = { fontVariant: ['tabular-nums' as const] };
 
 type Phase = 'intro' | 'playing' | 'decide' | 'feedback' | 'end';
+
+const STREET_NAME: Record<Street, string> = { preflop: 'Preflop', flop: 'Flop', turn: 'Turn', river: 'River' };
 
 /** How long each kind of event stays on screen before the next one, so it can be read. */
 function readMs(e: HandEvent | undefined, fast: boolean): number {
@@ -193,6 +197,41 @@ function Label({ children }: { children: string }) {
   );
 }
 
+/** The end of a hand: every decision again, street by street, with your move, the move made and the reasoning. */
+function StreetRecap({ decisions, picks, verdicts }: { decisions: PlayedHand['decisions']; picks: Choice[]; verdicts: Verdict[] }) {
+  return (
+    <View style={{ gap: spacing.sm }}>
+      <Label>Street by street</Label>
+      {decisions.map((d, n) => {
+        const v = verdicts[n];
+        const mine = picks[n];
+        const first = n === 0 || decisions[n - 1].street !== d.street;
+        return (
+          <View key={d.event} style={{ gap: 4, padding: spacing.sm, borderRadius: radius.md, backgroundColor: 'rgba(255,255,255,0.07)' }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
+              {!!v && <Icon name={VERDICT[v].icon} size={18} color={VERDICT[v].ink} />}
+              <ThemedText variant="headline" tone="onColor" style={{ fontFamily: ROUNDED, fontWeight: '800', flex: 1 }}>
+                {first ? STREET_NAME[d.street] : `${STREET_NAME[d.street]}, again`}
+              </ThemedText>
+            </View>
+            <ThemedText variant="subhead" tone="secondaryLabel" style={NUM}>
+              {mine && mine.label !== d.answer.label ? `You: ${mine.label} · In the hand: ${d.answer.label}` : `${d.answer.label}`}
+            </ThemedText>
+            <ThemedText variant="subhead" tone="onColor">
+              {d.say.why}
+            </ThemedText>
+            {!!d.say.range && (
+              <ThemedText variant="footnote" tone="secondaryLabel">
+                Their range: {d.say.range}
+              </ThemedText>
+            )}
+          </View>
+        );
+      })}
+    </View>
+  );
+}
+
 /** One dot a decision: gold for good, dim for a miss, outlined for the one being asked. */
 export function DecisionDots({ verdicts, total, current }: { verdicts: Verdict[]; total: number; current?: number }) {
   return (
@@ -249,6 +288,7 @@ export function HandPlayer({
   const [i, setI] = useState(-1);
   const [verdicts, setVerdicts] = useState<Verdict[]>([]);
   const [picked, setPicked] = useState<Choice | null>(null);
+  const [picks, setPicks] = useState<Choice[]>([]);
   const finished = useRef(false);
   const deal = played.events.findIndex((e) => e.kind === 'deal');
   const view = i < 0 ? played.start : played.views[i];
@@ -297,6 +337,7 @@ export function HandPlayer({
     if (!decision) return;
     const v = verdict(decision, c);
     setPicked(c);
+    setPicks((ps) => [...ps, c]);
     setVerdicts((vs) => [...vs, v]);
     setPhase('feedback');
     if (goodVerdict(v)) {
@@ -453,6 +494,7 @@ export function HandPlayer({
                   <ThemedText variant="title3" tone="onColor" style={{ fontFamily: ROUNDED, fontWeight: '800', flex: 1 }}>
                     {VERDICT[vNow].title}
                   </ThemedText>
+                  <Label>{STREET_NAME[decision.street]}</Label>
                 </Animated.View>
                 {vNow !== 'best' && (
                   <ThemedText variant="subhead" tone="secondaryLabel" style={NUM}>
@@ -504,6 +546,7 @@ export function HandPlayer({
                     {hand.takeaway}
                   </ThemedText>
                 </View>
+                <StreetRecap decisions={played.decisions} picks={picks} verdicts={verdicts} />
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
                   <DecisionDots verdicts={verdicts} total={played.decisions.length} />
                   <ThemedText variant="subhead" tone="secondaryLabel" style={NUM}>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { HANDS } from './index';
+import { ALL_HANDS as HANDS, HANDS as OFFERED, asksEveryStreet } from './index';
 import { playHand, verdict, type TableView } from './play';
 
 // Where a hand comes from is never shown (see docs/RANGE_SOURCES.md): no coach, channel, player or show is named.
@@ -13,6 +13,15 @@ describe('Play the hand', () => {
   it('has unique ids', () => {
     const ids = HANDS.map((h) => h.id);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('offers only hands that ask you something on every street, preflop to river', () => {
+    expect(OFFERED.length).toBeGreaterThanOrEqual(80);
+    for (const hand of OFFERED) {
+      const streets = new Set(playHand(hand).decisions.map((d) => d.street));
+      expect([...streets].sort(), hand.id).toEqual(['flop', 'preflop', 'river', 'turn']);
+      expect(asksEveryStreet(hand)).toBe(true);
+    }
   });
 
   for (const hand of HANDS) {
