@@ -29,7 +29,7 @@ export function PlayHandCard() {
       <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm }}>
         <View style={{ flex: 1, gap: spacing.xs }}>
           <ThemedText variant="caption1" tone="onColor" style={{ fontWeight: '800', letterSpacing: 1, textTransform: 'uppercase', opacity: 0.85 }}>
-            New · Full hands
+            Train
           </ThemedText>
           <ThemedText variant="title1" tone="onColor" style={{ fontFamily: ROUNDED, fontWeight: '900' }}>
             Play the hand

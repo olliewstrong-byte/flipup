@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { BOTS } from './botStyles';
 import { BUBBLE_STYLES } from './bubbles';
 import { CARD_PACKS } from './cardPacks';
-import { botsNeedPremium, FREE_BOT_NAMES, gamesNeedPremium, isFreeBot, premiumBubble, premiumPack, rangeSetNeedsPremium, withoutPremiumLook } from './premiumGate';
+import { botsNeedPremium, FREE_BOT_NAMES, gamesNeedPremium, isFreeBot, premiumBubble, premiumPack, withoutPremiumLook } from './premiumGate';
 import { VARIANTS } from './variants';
 
 describe('Premium gate', () => {
@@ -36,10 +36,5 @@ describe('Premium gate', () => {
     expect(isFreeBot('Rex')).toBe(false);
     expect(botsNeedPremium(['Luna', 'Kai'])).toBe(false);
     expect(botsNeedPremium(['Luna', 'Rex'])).toBe(true);
-  });
-
-  it('gives a free player one daily range quiz and nothing else', () => {
-    expect(rangeSetNeedsPremium(true)).toBe(false);
-    expect(rangeSetNeedsPremium(false)).toBe(true);
   });
 });

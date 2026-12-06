@@ -1,6 +1,6 @@
 // Play the hand, full screen over the tabs: one real hand from deal to showdown with a decision each time it's your
 // turn (components/hands/hand-player.tsx). Param `id` picks the hand; without it, the next one you haven't played.
-// Next hand moves on in place. Always dark, on Range training's light field, which stands still while you play.
+// Next hand moves on in place. Always dark, on the Train tab's light field, which stands still while you play.
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo } from 'react';
 import { View } from 'react-native';

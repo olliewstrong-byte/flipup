@@ -12,9 +12,10 @@ import { GameThumb } from '@/components/game-picture';
 import { PressableScale } from '@/components/pressable-scale';
 import { PlayingCard } from '@/components/table/playing-card';
 import { ThemedText } from '@/components/themed-text';
-import { AccuracyBars, BigNumber, ChipsLine, Heading, Meter, n, Pair, Panel, pct, Tile, TileHead, WeekDots } from '@/components/stats/stat-parts';
+import { BigNumber, ChipsLine, Heading, Meter, n, Pair, Panel, pct, Tile, TileHead, WeekDots } from '@/components/stats/stat-parts';
 import { streakInfo, variantInfo, type Card as PlayCard, type Variant } from '@/engine';
-import { rangeStats, runOf, useRangeHistory } from '@/state/range-history';
+import { useHandRuns } from '@/state/hand-play';
+import { HANDS } from '@train/hands';
 import { recordFor, usePokerRecord, type PokerRecord, type StatsMode } from '@/state/record';
 import { SegmentedControl } from '@/components/segmented-control';
 import { bbLabel, bbSigned, startExtremes, startWords, STYLE_AFTER, styleOf, type MoreStats, type StartLine } from '@/state/record-stats';
@@ -234,53 +235,40 @@ function MiniCards({ cards }: { cards?: PlayCard[] }) {
   );
 }
 
-/** Range training: how often you find the best play, how that's moving, your run of best plays and hands replayed. */
+/** Play the hand: how many of your decisions were good, perfect hands, and hands replayed. */
 function TrainingSection({ more }: { more: MoreStats }) {
-  const history = useRangeHistory();
+  const runs = useHandRuns();
   const replays = useReplays();
-  const stats = rangeStats(history);
-  const run = runOf(history);
-  const change = stats.recent !== null && stats.before !== null ? Math.round((stats.recent - stats.before) * 100) : null;
+  const done = HANDS.filter((h) => runs[h.id]).map((h) => runs[h.id]);
+  const good = done.reduce((a, r) => a + r.good, 0);
+  const of = done.reduce((a, r) => a + r.of, 0);
+  const perfect = done.filter((r) => r.good === r.of).length;
+  const rate = of ? good / of : 0;
   return (
     <>
       <Heading title="Training" />
-      <Panel label={stats.total ? `Range training: ${pct(stats.rate)} best plays over ${stats.total} hands` : 'Range training: no hands yet'}>
-        <TileHead icon="scope" tint="blue" label="Range training accuracy" />
-        {stats.total ? (
+      <Panel label={of ? `Play the hand: ${pct(rate)} good decisions over ${done.length} hands` : 'Play the hand: no hands yet'}>
+        <TileHead icon="scope" tint="blue" label="Good decisions" />
+        {of ? (
           <>
-            <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm }}>
-              <View style={{ flex: 1, flexDirection: 'row', alignItems: 'baseline', gap: spacing.xs }}>
-                <BigNumber size={34}>{pct(stats.rate)}</BigNumber>
-                <ThemedText variant="subhead" tone="tertiaryLabel">
-                  best plays
-                </ThemedText>
-              </View>
-              {change !== null && (
-                <View style={{ alignItems: 'flex-end' }}>
-                  <ThemedText variant="footnote" tone="tertiaryLabel">
-                    Last 20 hands
-                  </ThemedText>
-                  <ThemedText variant="headline" style={{ fontVariant: ['tabular-nums'] }}>
-                    {change > 0 ? `Up ${change}%` : change < 0 ? `Down ${-change}%` : 'Level'}
-                  </ThemedText>
-                </View>
-              )}
-            </View>
-            <View style={{ paddingTop: spacing.xs }}>
-              <AccuracyBars trend={stats.trend} />
+            <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: spacing.xs }}>
+              <BigNumber size={34}>{pct(rate)}</BigNumber>
+              <ThemedText variant="subhead" tone="tertiaryLabel">
+                good decisions
+              </ThemedText>
             </View>
             <ThemedText variant="footnote" tone="tertiaryLabel">
-              Each bar is 10 hands, newest on the right · {n(stats.total)} answered
+              {n(good)} of {n(of)} decisions over {n(done.length)} {done.length === 1 ? 'hand' : 'hands'}
             </ThemedText>
           </>
         ) : (
           <ThemedText variant="callout" tone="secondaryLabel">
-            Answer hands in Train and your accuracy shows up here, 10 hands to a bar.
+            Play a hand in Train and how many of your decisions were good shows up here.
           </ThemedText>
         )}
       </Panel>
       <Pair>
-        <Tile icon="flame.fill" tint="gold" label="Training streak" value={stats.total ? n(run) : null} note={`Best plays in a row · record ${n(stats.longest)}`} />
+        <Tile icon="star.fill" tint="gold" label="Perfect hands" value={done.length ? n(perfect) : null} note={`Every street right · ${n(done.length)} played`} />
         <Tile icon="play.rectangle.fill" label="Hands replayed" value={n(more.watched)} note={`${n(replays.length)} saved ${replays.length === 1 ? 'hand' : 'hands'}`} />
       </Pair>
     </>

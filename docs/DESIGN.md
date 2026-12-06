@@ -59,7 +59,7 @@
 >
 > **12 Nov 2026 (owner): consistency between Play and Train, and a lighter bots lobby.** Range training's ways to train
 > (Daily hand, Endless, Sets, Gaps) are tiles in exactly the style of Play's game tiles: a flat field, a sticker picture
-> from gameArt's shapes (`src/design/trainArt.ts`), the name in white rounded capitals on a darker band, the same crown.
+> from gameArt's shapes (`src/design/trainArt.ts`, parked with the old trainer on 6 Dec 2026), the name in white rounded capitals on a darker band, the same crown.
 > Play with bots shows who's at the table as a small group of faces floating softly (filled circles, names under them,
 > evenly spaced on equal columns, a same-sized dashed Add button at the end), not a list and not a drawn table, so the
 > game card stays on screen; new bots pop in, and a bot's menu (tap or long press) takes it out. The online lobbies' Players section is the same group, with an "Add Bot" button; a tap on a person opens their menu. People come first and wear a solid white ring (you, gold); bots follow with a faint ring. The LIVE tag on Rejoin has a pulsing dot.

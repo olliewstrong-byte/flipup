@@ -16,6 +16,6 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["worker", "src/game", "src/train/ranges/daily.ts"],
+  "include": ["worker", "src/game"],
   "exclude": ["src/game/**/*.test.ts", "worker/**/*.test.ts"]
 }

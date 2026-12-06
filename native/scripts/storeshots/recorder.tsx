@@ -66,7 +66,6 @@ async function run(): Promise<void> {
   // A first-time player's prompts would cover the screens: the rules card, the hand tools tip, the rating prompt.
   save('flipup.rulesseen', VARIANTS.map((v) => v.id));
   save('flipup.handtoolstip', true);
-  save('flipup.rangetip', true);
   save('flipup.reviewasked', true);
   save('flipup.muted', true);
   save('flipup.talk', 'chatty');
@@ -106,8 +105,8 @@ async function run(): Promise<void> {
   if (wanted('04')) await page('04-lobby', () => router.push({ pathname: '/play-friends', params: { variant: 'holdem' } }), 6000);
   // 4b. Play bots: the same lobby page with four bots already seated (no code), to pick from with 04.
   if (wanted('04')) await page('04b-play-bots', () => router.push({ pathname: '/play-bots', params: { variant: 'holdem' } }), 3500);
-  // 6. Range training's daily hand.
-  if (wanted('06')) await page('06-daily-hand', () => router.push({ pathname: '/range-session', params: { daily: '1' } }), 4000);
+  // 6. Play the hand (the Train tab's trainer).
+  if (wanted('06')) await page('06-play-the-hand', () => router.push('/hand-play'), 4000);
   await call('/done');
 }
 

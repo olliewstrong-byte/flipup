@@ -27,7 +27,7 @@ import { forgetParty, usePartyRef } from '@/state/party';
 import { usePremium } from '@/state/premium';
 import { unlockToHost } from '@/state/unlock';
 import { useProfile } from '@/state/profile';
-import { useRangeHistory } from '@/state/range-history';
+import { handTotals, useHandRuns } from '@/state/hand-play';
 import { usePokerRecord } from '@/state/record';
 import { maybeAskForReview } from '@/state/review';
 import { me as myDevice, useTable } from '@/state/session';
@@ -61,9 +61,9 @@ export default function Home() {
   const reduce = useReduceMotion();
   const profile = useProfile();
   const record = usePokerRecord();
-  // After a good moment (three finished games or ten best plays) iOS may ask for a rating, once.
+  // After a good moment (three finished games or ten good training decisions) iOS may ask for a rating, once.
   const games = record.games.length;
-  const bestPlays = useRangeHistory().filter((a) => a.grade === 'best').length;
+  const bestPlays = handTotals(useHandRuns()).good;
   useEffect(() => {
     const t = setTimeout(() => void maybeAskForReview(games, bestPlays), 2500);
     return () => clearTimeout(t);

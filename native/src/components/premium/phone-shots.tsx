@@ -61,8 +61,6 @@ export function PerkScreen({ id }: { id: PerkId }) {
       return <ReviewScreen />;
     case 'botlab':
       return <BotLabScreen />;
-    case 'range':
-      return <RangeScreen />;
     case 'gold':
       return <GoldScreen />;
     case 'packs':
@@ -196,38 +194,6 @@ function GamesScreen() {
   );
 }
 
-/** A range hand answered: the board, your cards, the plays, and the verdict. */
-function RangeScreen() {
-  return (
-    <Page title="Daily hand">
-      <View style={{ gap: 4 }}>
-        <Text style={{ fontSize: 15, fontWeight: '600', color: 'rgba(255,255,255,0.7)' }}>RIVER · CHECKED TO YOU</Text>
-        <Text style={{ fontFamily: ROUNDED, fontSize: 28, fontWeight: '800', color: '#ffffff' }}>Your move</Text>
-      </View>
-      <View style={[{ height: 170, borderRadius: 85, alignItems: 'center', justifyContent: 'center', gap: 10, borderWidth: 6, borderColor: '#0a1636' }, gradient('radial-gradient(circle at 50% 40%, #2b5fd9 0%, #163a9e 70%, #0d2668 100%)')]}>
-        <View style={{ flexDirection: 'row', gap: 5 }}>
-          {(['Kh', 'Td', '7c', '4s', '2h'] as const).map((c) => (
-            <PlayingCard key={c} card={c} size="md" />
-          ))}
-        </View>
-        <View style={{ paddingHorizontal: 12, paddingVertical: 4, borderRadius: 12, backgroundColor: 'rgba(0,0,0,0.35)' }}>
-          <Text style={{ fontSize: 14, fontWeight: '700', color: '#ffffff' }}>Pot 18 bb</Text>
-        </View>
-      </View>
-      <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 8 }}>
-        <PlayingCard card="Ks" size="xl" />
-        <PlayingCard card="Qd" size="xl" />
-      </View>
-      <View style={{ borderRadius: 22, padding: spacing.md, gap: 6, backgroundColor: 'rgba(245,183,0,0.16)', borderWidth: 1, borderColor: 'rgba(245,183,0,0.5)' }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-          <Icon name="checkmark.circle.fill" size={22} color={brand.gold} />
-          <Text style={{ fontFamily: ROUNDED, fontSize: 22, fontWeight: '800', color: brand.gold }}>Best play: Bet ¾</Text>
-        </View>
-        <Text style={{ fontSize: 16, color: 'rgba(255,255,255,0.9)' }}>Top pair is ahead of every hand that calls.</Text>
-      </View>
-    </Page>
-  );
-}
 
 /** A sample hand's review at a bots table, from the replay's own pieces: the board, the line on a river fold, and the Review card. */
 const SAMPLE_REVIEW: ReviewedMove[] = [
