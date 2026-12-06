@@ -31,12 +31,6 @@ export const botsNeedPremium = (names: readonly string[]): boolean => names.some
 export const botsFor = (premium: boolean): typeof BOTS => (premium ? BOTS : BOTS.filter((b) => isFreeBot(b.name)));
 
 /**
- * Range training: without Premium you get the daily quiz, the same five hands for everyone each day. Every other set
- * (a plain set of five, practice on chosen spots or your misses) is Premium.
- */
-export const rangeSetNeedsPremium = (daily: boolean): boolean => !daily;
-
-/**
  * Whether this action is the host opening a Premium game: changing a table's mode to one, or playing again in one.
  * The table room refuses it from a phone that hasn't shown it owns Premium, the same rule as opening a table.
  */

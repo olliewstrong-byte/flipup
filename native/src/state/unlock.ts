@@ -3,7 +3,7 @@
 // The server checks this too (worker/index.ts), so this is the polite version: it asks before trying.
 import { router } from 'expo-router';
 
-import { gamesNeedPremium, rangeSetNeedsPremium, variantNeedsPremium, type Variant } from '@/engine';
+import { gamesNeedPremium, variantNeedsPremium, type Variant } from '@/engine';
 
 /** Whether hosting these games needs Premium that this phone doesn't have. */
 export const needsUnlock = (games: readonly Variant[], premium: boolean): boolean => !premium && gamesNeedPremium(games);
@@ -19,12 +19,3 @@ export function unlockToHost(games: readonly Variant[], premium: boolean): boole
   return false;
 }
 
-/**
- * The gate before a Range training set. The daily quiz is free for everyone; any other set (a plain set of five, or
- * practice on chosen spots and misses) opens the Premium offer without Premium, and this returns false.
- */
-export function unlockToTrain(daily: boolean, premium: boolean): boolean {
-  if (premium || !rangeSetNeedsPremium(daily)) return true;
-  router.push({ pathname: '/premium', params: { reason: 'training' } });
-  return false;
-}

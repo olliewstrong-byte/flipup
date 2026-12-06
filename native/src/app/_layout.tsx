@@ -1,8 +1,7 @@
 import '@/polyfills';
-import { Color, DarkTheme, DefaultTheme, router, Stack, ThemeProvider, usePathname, type ErrorBoundaryProps } from 'expo-router';
+import { Color, DarkTheme, DefaultTheme, Stack, ThemeProvider, usePathname, type ErrorBoundaryProps } from 'expo-router';
 import { setStatusBarStyle } from 'expo-status-bar';
 
-import { useReminderTaps } from '@/state/reminder';
 import { useEffect } from 'react';
 import { Appearance, useColorScheme } from 'react-native';
 
@@ -41,8 +40,8 @@ void startStore();
 
 /** Every screen that opens as a bottom sheet: each gets a light tap as it rises and as it goes, and a tick when its detent changes. */
 const SHEETS = new Set([
-  'game/[id]', 'lobby-game', 'premium-perk', 'share-card', 'table-menu', 'table-standings', 'table-theme', 'table-settings', 'range-breakdown',
-  'range-how', 'hand-rankings', 'table-log', 'card-packs', 'blocked', 'your-name', 'emoji', 'join', 'party-sheet',
+  'game/[id]', 'lobby-game', 'premium-perk', 'share-card', 'table-menu', 'table-standings', 'table-theme', 'table-settings',
+  'hand-rankings', 'table-log', 'card-packs', 'blocked', 'your-name', 'emoji', 'join', 'party-sheet',
 ]);
 
 // The root: the tab bar, and the sheets that open over it. Sheets are real iOS form sheets with detents and a
@@ -69,8 +68,6 @@ function StatusBarFollower({ dark }: { dark: boolean }) {
 export default function RootLayout() {
   const appearance = useAppearance();
   useEffect(() => applyAppearance(appearance), [appearance]);
-  // The daily quiz reminder opens the Train tab.
-  useReminderTaps((url) => router.navigate(url as never));
   const dark = useColorScheme() === 'dark';
   const reduce = useReduceMotion();
   const colors = useColors();
@@ -141,7 +138,6 @@ export default function RootLayout() {
         <Stack.Screen name="game/[id]" options={{ ...sheet, sheetAllowedDetents: [1], title: 'Game', headerShown: false, contentStyle: { backgroundColor: '#05070f' } }} />
         {/* Play with friends' Change on the game card: every game in a list, Premium under a gold line. */}
         <Stack.Screen name="lobby-game" options={{ ...sheet, sheetAllowedDetents: [0.6, 1], headerShown: false, title: 'Change the game' }} />
-        {/* Range training's table: its own night room over the tabs, like Play with bots, so nothing covers the answers. */}
         {/* Premium is a full page (the owner, 17 Nov 2026: not a pull-up sheet); its round X closes it. */}
         <Stack.Screen name="premium" options={{ presentation: 'fullScreenModal', headerShown: false, title: 'FlipUp Premium', gestureEnabled: false }} />
         {/* A perk sheet is only as tall as what it says (the games list is long, so it gets the two detents). */}
@@ -155,13 +151,7 @@ export default function RootLayout() {
         <Stack.Screen name="table-standings" options={{ ...sheet, title: 'Standings' }} />
         <Stack.Screen name="table-theme" options={{ ...menuSheet, title: 'Table theme' }} />
         <Stack.Screen name="table-settings" options={{ ...menuSheet, sheetAllowedDetents: [0.75, 1], title: 'Table settings' }} />
-        {/* Range training: a set of five hands, full screen over the tabs (Back and the set's progress on top). */}
-        <Stack.Screen name="range-session" options={{ headerShown: false, title: 'Range training' }} />
         <Stack.Screen name="hand-play" options={{ headerShown: false, title: 'Play the hand', gestureEnabled: false }} />
-        {/* Range training: the full breakdown of the hand you just answered (the result card's Breakdown). */}
-        <Stack.Screen name="range-breakdown" options={{ ...sheet, sheetAllowedDetents: [0.75, 1], title: 'Breakdown' }} />
-        {/* Range training explained in four steps (the Train tab's How it works). */}
-        <Stack.Screen name="range-how" options={{ ...sheet, sheetAllowedDetents: [0.75, 1], title: 'How it works' }} />
         <Stack.Screen name="hand-rankings"options={{ ...sheet, sheetAllowedDetents: [0.75, 1], title: 'Hand rankings' }} />
         <Stack.Screen name="table-log" options={{ ...sheet, sheetAllowedDetents: [0.75, 1], title: 'Hand log' }} />
         <Stack.Screen name="card-packs" options={{ ...sheet, sheetAllowedDetents: [0.75, 1], title: 'Card packs' }} />

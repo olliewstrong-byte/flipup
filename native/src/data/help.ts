@@ -37,7 +37,7 @@ export const HELP: HelpSection[] = [
       },
       {
         q: 'Do I need internet?',
-        a: 'Only for online tables, parties and joining by code. Playing against bots and Range training both work offline.',
+        a: 'Only for online tables, parties and joining by code. Playing against bots and the Train tab both work offline.',
       },
     ],
   },
@@ -87,7 +87,7 @@ export const HELP: HelpSection[] = [
       },
       {
         q: 'What does Premium unlock?',
-        a: 'Premium is a subscription, monthly or yearly, bought through your Apple Account. It unlocks hosting every mini game, Bot Lab and every bot, every Range training hand, the gold name and the card backs. Texas Hold’em with ten bots, Saved hands and Replay, share cards and Range training’s daily hand are free. Only the person hosting a table needs Premium; friends who join play every game free.',
+        a: 'Premium is a subscription, monthly or yearly, bought through your Apple Account. It unlocks hosting every mini game, Bot Lab and every bot, the gold name and the card backs. Texas Hold’em with ten bots, Saved hands and Replay, share cards and the Train tab are free. Only the person hosting a table needs Premium; friends who join play every game free.',
       },
       {
         q: 'How do I cancel Premium?',
@@ -105,28 +105,24 @@ export const HELP: HelpSection[] = [
   },
   {
     id: 'train',
-    title: 'Range training',
+    title: 'Training',
     icon: 'graduationcap.fill',
     items: [
       {
         q: 'What is the Train tab?',
-        a: 'Poker hands to practise. You see the table and the action, choose a play, then see why it’s best and how often each play wins.',
+        a: 'Play the hand: real poker hands from expert breakdowns, dealt out on a table move by move. It stops on every street, preflop, flop, turn and river, and you choose your move.',
       },
       {
-        q: 'What are the ways to train?',
-        a: 'Daily hand is one free hand a day, the same for everyone. With Premium: Endless deals hand after hand until you stop, Sets are five hands scored at the end, and Gaps builds a set from the spots you miss. New here? Tap How it works on the Train tab.',
+        q: 'What happens after I choose?',
+        a: 'You see whether it was a good decision, the move made in the real hand, and why that was right on that street, with what they could have. When the hand ends, Street by street goes over every decision again.',
       },
       {
-        q: 'What do Best play, Also good and Missed mean?',
-        a: 'Best play is the play that wins the most on average. Also good is close to it. Missed is the rest. A miss is never a failure: it shows you what they could have had so you can spot it next time.',
+        q: 'Can I play a hand again?',
+        a: 'Yes. Hands you’ve played are listed under Your hands on the Train tab, with how many of your decisions were good. Tap one to play it again.',
       },
       {
-        q: 'Can I get a hint?',
-        a: 'Yes. Tap Hint under your cards for a clue about each street, one at a time. It never costs you anything.',
-      },
-      {
-        q: 'Where are my stats?',
-        a: 'On the Train tab: your day streak, best-play rate and best run, how many hands you’ve mastered, and Work on, the kinds of spot you miss most. Everything stays on your phone.',
+        q: 'Is it free?',
+        a: 'Yes, every hand is free. Your results stay on your phone.',
       },
     ],
   },
