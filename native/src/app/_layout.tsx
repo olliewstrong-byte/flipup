@@ -157,6 +157,7 @@ export default function RootLayout() {
         <Stack.Screen name="table-settings" options={{ ...menuSheet, sheetAllowedDetents: [0.75, 1], title: 'Table settings' }} />
         {/* Range training: a set of five hands, full screen over the tabs (Back and the set's progress on top). */}
         <Stack.Screen name="range-session" options={{ headerShown: false, title: 'Range training' }} />
+        <Stack.Screen name="hand-play" options={{ headerShown: false, title: 'Play the hand', gestureEnabled: false }} />
         {/* Range training: the full breakdown of the hand you just answered (the result card's Breakdown). */}
         <Stack.Screen name="range-breakdown" options={{ ...sheet, sheetAllowedDetents: [0.75, 1], title: 'Breakdown' }} />
         {/* Range training explained in four steps (the Train tab's How it works). */}

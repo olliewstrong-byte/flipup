@@ -7,6 +7,16 @@
 > detailed icons were tried and dropped), fewer spinners and faster screens. Everything below this box is the paper, ink and
 > red direction from the interview: **parked, not in effect**. Don't build it unless the owner asks again.
 >
+> **December 2026 (owner): Play the hand.** The Train tab opens on a blue `LivingCard`, "Play the hand", with a fanned
+> ace and king and one white capsule (Deal me in, then Play the next hand). The hand screen is always dark on the
+> training background: first the setting (the game line, your seat and cards, the players and how they play), then a
+> drawn oval table with every seat's position, stack and move label, chips sliding to the pot and the board dealt
+> street by street, a narration line under the table, and a panel pinned at the bottom with your choices. Once you
+> pick, the panel turns into the coach's card (Best play gold, a fine play blue, a miss grey, the reasoning and their
+> range) and the table shrinks from the top so it stays whole above it. At the end: the cards, who won, the title,
+> the lesson and your good decisions. Motion follows `docs/MOTION.md` (`popIn`, `enter`/`exit`, ease-out, nothing
+> under Reduce Motion but fades).
+>
 > **23 Nov 2026 (owner): lessons from EasyPoker, in our own look** (mock-ups on the owner's canvas, then built). The
 > table menu opens with a gold **Your turn** bar while it's your move (the seconds left and a draining line; a tap goes
 > back to the table) and is cut to what matters mid-hand: the action tiles, This hand (Hand rankings with your hand as

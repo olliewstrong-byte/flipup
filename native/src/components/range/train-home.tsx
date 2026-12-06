@@ -29,6 +29,8 @@ import { unlockToTrain } from '@/state/unlock';
 import { brand, cardColors, radius, ROUNDED, spacing } from '@/theme';
 import type { Grade } from '@train/ranges/model';
 
+import { PlayHandCard } from '@/components/hands/play-hand-card';
+
 import { ModeTiles } from './mode-tiles';
 
 const NUM = { fontVariant: ['tabular-nums' as const] };
@@ -267,6 +269,7 @@ export function TrainHome({ history, grades }: { history: Answer[]; grades: Reco
 
   return (
     <View style={{ gap: spacing.xl }}>
+      <PlayHandCard />
       <DailyCard q={q} premium={premium} first={first} reminderOn={reminder.on} />
       {history.length < 3 && <HowItWorks />}
       <ModeTiles
