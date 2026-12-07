@@ -410,7 +410,7 @@ export const B11: PlayHand[] = [
         range: 'Draws, nines, some eights and the odd full house.',
       },
       {
-        why: 'You made jacks full and only fours full beat you. An easy call.',
+        why: 'You made jacks full and only pocket eights, four of a kind, beat you. An easy call.',
         range: 'Full houses or busted draws.',
       },
     ],

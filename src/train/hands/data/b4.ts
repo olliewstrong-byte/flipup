@@ -117,7 +117,7 @@ export const B4: PlayHand[] = [
       },
       {
         why: 'The board hits your 3-bet range. He easily has a queen or a straight draw, and all of those call, so a small bet is fine.',
-        range: 'Queens, straight draws like AT, KT and T8, and pairs.',
+        range: 'Queens, straight draws like AT and AK, the odd straight like KT or T8, and pairs.',
       },
       {
         why: 'Any ten now makes a straight. A shove folds his pairs and bluffs and gets called only by straights. A check lets him bluff or bet his kings, and you can still fill up.',
@@ -224,7 +224,7 @@ export const B4: PlayHand[] = [
   },
   {
     id: 'kk-top-set-river-lead',
-    title: 'Top set and a jack on the river',
+    title: 'Top set and a queen on the river',
     theme: 'Bluff-catching',
     format: 'tournament',
     table: 9,
@@ -256,7 +256,7 @@ export const B4: PlayHand[] = [
       },
       {
         why: 'A great card. Aim at tens, queens and jacks, and set up a river shove: a pot of about 25,000 with 18,000 behind.',
-        range: 'Tens, queens, jacks and draws like J8 and QJ.',
+        range: 'Tens, queens, jacks and draws like A8 and Q8.',
       },
       {
         why: 'Any jack now makes a straight, and jacks called the turn with a double gutshot. You need to win about one time in four. Without reads you don’t know if he only leads the nuts; folding would be folding almost everything.',

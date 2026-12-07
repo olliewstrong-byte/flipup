@@ -128,7 +128,7 @@ export const B6: PlayHand[] = [
         range: 'Overpairs, nines and eights.',
       },
       {
-        why: 'You lose only to threes and nines. He’ll call with overpairs, and he thinks you’re wild enough to do something crazy.',
+        why: 'You lose only to a three, pocket nines or 9-8. He’ll call with overpairs, and he thinks you’re wild enough to do something crazy.',
         range: 'Overpairs and nines.',
       },
     ],
@@ -294,7 +294,7 @@ export const B6: PlayHand[] = [
         range: 'Pairs, draws and ace-high.',
       },
       {
-        why: 'Your full house plays the board, so you lose to overpairs, which most would check. A small bet often means a weak hand. With a great price and every draw missed, call.',
+        why: 'Your full house uses only your eight, so you lose to pocket nines or better and the last jack, which most would check. A small bet often means a weak hand. With a great price and every draw missed, call.',
         range: 'Small pairs, eights, sixes and busted draws.',
       },
     ],

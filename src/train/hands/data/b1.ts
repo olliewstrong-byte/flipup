@@ -101,7 +101,7 @@ export const B1: PlayHand[] = [
         range: 'Flushes, AK, KQ, full houses. Very few bluffs left.',
       },
     ],
-    result: 'You folded. She showed A♣K♥: trip kings with a better kicker, and the nut flush.',
+    result: 'You folded. She showed A♣K♥: trip kings with a better kicker.',
     takeaway: 'Judge your hand against their range for that line and size. When a big bet beats you with all its value, fold even trips.',
   },
   {
@@ -328,11 +328,11 @@ export const B1: PlayHand[] = [
         range: 'Good pairs, broadways and suited aces.',
       },
       {
-        why: 'Low, connected boards favour you, the caller, and a good player knows it, so his bet means something. Still, top pair with an open-ended draw never folds.',
+        why: 'Low, connected boards favour you, the caller, and a good player knows it, so his bet means something. Still, top pair with a gutshot (a five) never folds.',
         range: 'Overpairs, sets, some A5 and high-card c-bets.',
       },
       {
-        why: 'Now it is middle pair with an open-ender (a five). You win sometimes when he gives up and sometimes when you hit. Against a regular, make the calls the theory says unless you have a strong reason not to.',
+        why: 'Now it is middle pair with a gutshot (a five). You win sometimes when he gives up and sometimes when you hit. Against a regular, make the calls the theory says unless you have a strong reason not to.',
         range: 'Overpairs, queens, sets, two pairs, some draws and bluffs.',
       },
       {
@@ -388,7 +388,7 @@ export const B1: PlayHand[] = [
       },
     ],
     shown: { UTG1: 'KhKs' },
-    result: 'He showed KK and won. Your ace-high lost, as planned.',
+    result: 'He showed KK and won. Your pair of fours lost, as planned.',
     takeaway: 'Barrel when you don’t block the hands that fold, and give up when what is left can’t fold.',
   },
   {
@@ -429,7 +429,7 @@ export const B1: PlayHand[] = [
         range: 'Medium kings, some strong hands, some bluffs.',
       },
       {
-        why: 'His value is narrow (AA, KJ, two pairs) and a flush would bet even bigger, while missed broadways and clubs are easy bluffs. Call.',
+        why: 'His value is narrow (AA, KJ, two pairs) and no flush is possible, while missed broadways and spade draws are easy bluffs. Call.',
         range: 'Narrow value and plenty of missed bluffs.',
       },
     ],
@@ -624,7 +624,7 @@ export const B1: PlayHand[] = [
       },
       {
         why: 'Go big for value, but not so big that trip queens find a fold. Big enough to get paid, small enough to get called.',
-        range: 'AQ, QJ, QT, and KQ, which now has a smaller full house.',
+        range: 'AQ, QJ and QT with trip queens. KQ has queens full and beats you, but it is rare.',
       },
     ],
     winner: 'LJ',

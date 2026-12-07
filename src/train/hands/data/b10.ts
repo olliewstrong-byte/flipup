@@ -202,7 +202,7 @@ export const B10: PlayHand[] = [
         range: 'Worse aces, club draws and wheel draws.',
       },
       {
-        why: 'Only a four beats you, and he has few. He has far more worse aces, and loose players call down with any ace. Shove.',
+        why: 'Only a four, two pair or a set beats you, and he has few of those. He has far more worse aces, and loose players call down with any ace. Shove.',
         range: 'Worse aces, missed club draws and now and then a four.',
       },
     ],

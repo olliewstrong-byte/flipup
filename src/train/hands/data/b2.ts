@@ -85,7 +85,7 @@ export const B2: PlayHand[] = [
   },
   {
     id: '74dd-flush-overbet',
-    title: 'A backdoor flush, an overbet',
+    title: 'A flush draw, an overbet',
     theme: 'River overbets',
     format: 'tournament',
     table: 2,
@@ -122,7 +122,7 @@ export const B2: PlayHand[] = [
       },
     ],
     shown: { BB: 'KhJd' },
-    result: 'He called the overbet with a pair of kings, and your backdoor flush won a pot of about 24,000.',
+    result: 'He called the overbet with a pair of kings, and your flush won a pot of about 24,000.',
     takeaway: 'When his range is capped, overbet your strong hands on the river: a polarised bet gets called by his best bluff-catchers.',
   },
   {
