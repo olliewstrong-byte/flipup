@@ -245,7 +245,7 @@ export const B7: PlayHand[] = [
         range: 'Big pairs, A-K, A-Q, A-J, K-Q and some suited broadways.',
       },
       {
-        why: 'This board hits your range far harder than an early raiser’s: you can have sets, two pairs and straights. Turn some hands into bluffs. A gutshot and an ace is a fine one.',
+        why: 'This board hits your range far harder than an early raiser’s: you can have sets, two pairs and straights. Turn some hands into bluffs. An open-ended straight draw and an ace is a fine one.',
         range: 'Overpairs, tens, A-T, a few sets and some overcards.',
       },
       {
@@ -332,7 +332,7 @@ export const B7: PlayHand[] = [
       },
       {
         why: 'You’d usually check-raise a set, but he might not bet. Leads are hard to play against: good players raise their bluffs, so a call means a real hand.',
-        range: 'Overpairs, sixes and draws like 9-8 or 8-5.',
+        range: 'Overpairs, sixes and draws like 9-8 or A-5.',
       },
       {
         why: 'His call should be a real hand that calls again. A check-raise looks very strong and could fold even an overpair. Bet, and plan a river shove.',
@@ -382,7 +382,7 @@ export const B7: PlayHand[] = [
         range: 'Kings and two pairs, but mostly bluffs: J-T, Q-T, 6-4, A-4 and air.',
       },
       {
-        why: 'The seven only makes 6-4. Check and call any bet: jacks beat most of his bluffs, and a check gives him one more chance to bluff.',
+        why: 'The seven only makes a straight for 6-4 and 9-6. Check and call any bet: jacks beat most of his bluffs, and a check gives him one more chance to bluff.',
         range: 'Busted draws and air, plus a few made hands.',
       },
     ],
@@ -431,7 +431,7 @@ export const B7: PlayHand[] = [
       },
       {
         why: 'An overbet is usually a straight, a full house or nothing. Your sixes block most straights, a five would have raised the turn, and sets rarely slow down. Count the bluffs: J-T, J-8 and overcards.',
-        range: 'A few value hands like 4-4, and many bluffs: J-T, J-8, 8-6 and overcards.',
+        range: 'A few value hands like 4-4 and 8-6, and many bluffs: J-T, J-8 and overcards.',
       },
     ],
     result: 'He had J-T for nothing and your sixes won the pot.',

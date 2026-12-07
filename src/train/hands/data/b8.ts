@@ -160,7 +160,7 @@ export const B8: PlayHand[] = [
         range: 'Draws, a few threes and some fours.',
       },
       {
-        why: 'Every straight draw missed and there was never a real flush draw. A raise is pointless: he only calls with a three. Being pot committed is a myth, but the call is good.',
+        why: 'Every straight draw missed, and so did the few diamond draws from the turn. A raise is pointless: he only calls with a three. Being pot committed is a myth, but the call is good.',
         range: 'Missed draws and some threes.',
       },
     ],
@@ -247,7 +247,7 @@ export const B8: PlayHand[] = [
         range: 'Kings, plus many unpaired hands and weak pairs barrelling.',
       },
       {
-        why: 'The six barely helps him. Your hand looks like a weak made hand, the perfect target for a third barrel. He only beats you with a king or better, and he looked unhappy on the turn.',
+        why: 'The six barely helps him. Your hand looks like a weak made hand, the perfect target for a third barrel. He only beats you with a king, an overpair or better, and he looked unhappy on the turn.',
         range: 'Kings, a few sets or two pairs, and many unpaired bluffs.',
       },
     ],
@@ -287,7 +287,7 @@ export const B8: PlayHand[] = [
         range: 'Overpairs, tens and some draws.',
       },
       {
-        why: 'A raise risks a re-raise from a bigger flush, and you don’t want to play your stack with a five-high flush. Call, and fold if a fourth club comes and he bets.',
+        why: 'A raise risks a re-raise from a bigger flush, and you don’t want to play your stack with the lowest flush. Call, and fold if a fourth club comes and he bets.',
         range: 'Overpairs, tens and some flushes.',
       },
       {
@@ -338,10 +338,10 @@ export const B8: PlayHand[] = [
       },
       {
         why: 'Which hands would be excited to shove here? Only full houses. Smaller flushes mostly call. On the bubble, you keep about 20 big blinds by folding.',
-        range: 'Full houses: Q-Q, J-J and Q-J.',
+        range: 'Full houses and better: Q-Q, Q-J and J-J.',
       },
     ],
-    result: 'He later said he had J-J: trips on the flop and a full house on the river. You kept your stack and went deep.',
+    result: 'He later said he had J-J: a set on the flop and four jacks on the river. You kept your stack and went deep.',
     takeaway: 'Plan your turn bet so the river shove fits. And on later streets, trust a strong live read, even with a big hand.',
   },
   {
@@ -420,7 +420,7 @@ export const B8: PlayHand[] = [
       },
       {
         why: 'Which worse hands call a bet? Almost none. In a tournament, chips you lose in a big pot with a middling hand are worth more than chips you win. Check.',
-        range: 'Weak pairs like 5-5, 6-6 and 7-7, A-K and some overpairs.',
+        range: 'Weak pairs like 6-6, 7-7 and 9-9, A-K and some overpairs.',
       },
     ],
     result: 'He had 6-6 and your tens won the pot.',

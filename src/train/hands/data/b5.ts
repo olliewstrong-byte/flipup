@@ -124,7 +124,7 @@ export const B5: PlayHand[] = [
         range: 'Weaker aces, jacks, eights and draws.',
       },
       {
-        why: 'You lose only to A5 and A4: he would raise two pairs on the flop. He rarely raises the river. Too big folds jacks, too small leaves chips behind, so bet about 60%.',
+        why: 'Of the hands that called twice, only A5, A4, a set of fives or fours and the odd 7-6 or 3-2 that made a straight beat you: he would raise two pairs and sets on the flop. He rarely raises the river. Too big folds jacks, too small leaves chips behind, so bet about 60%.',
         range: 'Weaker aces and jacks.',
       },
     ],
@@ -383,7 +383,7 @@ export const B5: PlayHand[] = [
         range: 'Single diamonds, kings and sets.',
       },
       {
-        why: 'A bit smaller, to keep draws calling. Only K9 worries you, and a diamond on the river.',
+        why: 'A bit smaller, to keep draws calling. Bigger flushes already beat you but are rare; K9 filling up and a diamond on the river are the worries.',
         range: 'Kings, diamond draws and two pairs.',
       },
       {

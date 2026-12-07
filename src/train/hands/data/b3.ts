@@ -36,7 +36,7 @@ export const B3: PlayHand[] = [
         range: 'Kings, tens, weak pairs and single spades.',
       },
       {
-        why: 'The 3 changes nothing. A raise might fold a ten, and the other player almost never has a king. Slowplay only when what they can improve to still loses to you, which is true here bar one card, so call.',
+        why: 'The 3 changes nothing. A raise might fold a ten, and the other player almost never has a king. Slowplay only when what they can improve to still loses to you, which is true here bar a few cards, so call.',
         range: 'The bettor has a ten or a weak king; the caller a ten or a single spade like the jack.',
       },
       {
@@ -44,7 +44,7 @@ export const B3: PlayHand[] = [
         range: 'Tens, weak kings, small pairs and single spades.',
       },
     ],
-    result: 'Both of them called the small bet and your queen-high flush took a pot several times your starting stack.',
+    result: 'Both of them called the small bet and your king-high flush took a pot several times your starting stack.',
     takeaway: 'Size your river value bet to what their likely hands can pay, not to what you have left.',
   },
   {
@@ -300,10 +300,10 @@ export const B3: PlayHand[] = [
       },
       {
         why: 'A pair with three clean outs to a straight is barely good enough against a third of the pot. At that price he bets wide, sometimes with AK, AT or small pairs.',
-        range: 'Queens, flushes, nine straights, overpairs and club bluffs.',
+        range: 'Queens, flushes, straights like T9, overpairs and club bluffs.',
       },
       {
-        why: 'Every draw missed. Your two tens block T9, JT and QT, so his clear value bets are only AQ and KQ. Check, and if he bets, call more against a player who over-bluffs.',
+        why: 'The 2 changes nothing. Your two tens block T9, JT and QT, so his clear value bets are flushes, trip jacks, AQ and KQ, and those bet for themselves. Check, and if he bets, call more against a player who over-bluffs.',
         range: 'Overpairs, missed flush draws and queens that check back.',
       },
     ],
@@ -420,7 +420,7 @@ export const B3: PlayHand[] = [
         range: 'Kings that checked back, underpairs and ace-high.',
       },
       {
-        why: 'Very few sixes beat you. Bet what a pair will call, around two thirds of the pot, the same size you would bluff with, since some players read small bets as strength.',
+        why: 'Only a six, the last five or pocket kings beats you, and he rarely has one after checking back. Bet what a pair will call, around two thirds of the pot, the same size you would bluff with, since some players read small bets as strength.',
         range: 'Kings, underpairs and ace-high.',
       },
     ],

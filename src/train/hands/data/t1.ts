@@ -28,11 +28,11 @@ export const T1: PlayHand[] = [
         range: 'Queens, overpairs, diamond draws, AK and AJ.',
       },
       {
-        why: 'The 7 changes nothing for your story, so keep it going. A small bet keeps his ace-highs and draws in, which means you will need to finish the bluff on the river.',
+        why: 'The king is a good card for your story, since AK just got there for you. A small bet keeps his ace-highs and draws in, which means you will need to finish the bluff on the river.',
         range: 'Queens, overpairs, draws and sticky ace-highs.',
       },
       {
-        why: 'The king is a good card for your range, since AK just got there for you. You would bet AA, KK, QQ and the sets here, so bluff with your worst hands. The aim is to fold out queens and everything worse.',
+        why: 'The 7 changes nothing for your story. You would bet AA, KK, QQ and the sets here, so bluff with your worst hands. The aim is to fold out queens and everything worse.',
         range: 'Queens, overpairs, kings and missed draws.',
       },
     ],
