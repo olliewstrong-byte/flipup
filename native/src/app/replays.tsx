@@ -6,12 +6,13 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { GRAIN_NIGHT, GrainBackground } from '@/components/grain-background';
 import { haptic } from '@/components/haptics';
-import { SavedHandRow } from '@/components/saved-hand-row';
+import { SavedHandRow, SavedPlayRow } from '@/components/saved-hand-row';
 import { Icon } from '@/components/icon';
 import { PressableScale } from '@/components/pressable-scale';
 import { PlayingCard } from '@/components/table/playing-card';
 import { ThemedText } from '@/components/themed-text';
 import { clearReplays, KEEP, removeReplay, restoreReplay, useReplays, useStars, type Replay } from '@/state/replays';
+import { clearSavedPlays, removeSavedPlay, restoreSavedPlay, useSavedPlays, type SavedPlay } from '@/state/saved-plays';
 import { offerUndo } from '@/state/undo';
 import { brand, ForceScheme, radius, ROUNDED, spacing } from '@/theme';
 
@@ -21,7 +22,8 @@ const BLEED_BOTTOM = 200;
 
 /**
  * Saved hands (free): every hand you saved at the table with Save hand, newest first, starred ones on top.
- * A tap plays it back (`replay/[id]`); a long press offers Share and Remove.
+ * A tap plays it back (`replay/[id]`); a long press offers Share and Remove. Under them, the Play the hand hands you
+ * saved at the end of one (`state/saved-plays.ts`); a tap plays that hand again.
  */
 export default function HandBank() {
   return (
@@ -36,15 +38,27 @@ function Bank() {
   const replays = useReplays();
   const stars = useStars();
   const list = [...replays.filter((r) => stars.includes(r.id)), ...replays.filter((r) => !stars.includes(r.id))];
+  const plays = useSavedPlays();
+  const total = list.length + plays.length;
   // Edit: a red remove button on every row, and Delete all at the top.
   const [editing, setEditing] = useState(false);
   const remove = (r: Replay) => {
     haptic.select();
     removeReplay(r.id);
   };
+  const removePlay = (p: SavedPlay) => {
+    haptic.select();
+    removeSavedPlay(p.id);
+    offerUndo('Hand removed', () => restoreSavedPlay(p));
+  };
+  const openPlay = (p: SavedPlay) => {
+    if (editing) return;
+    haptic.tap();
+    router.push({ pathname: '/hand-play', params: { id: p.id } });
+  };
   const removeAll = () =>
-    Alert.alert('Delete all saved hands?', `This removes all ${list.length} saved ${list.length === 1 ? 'hand' : 'hands'} from this phone. It can't be undone.`, [
-      { text: 'Delete all', style: 'destructive', onPress: () => (haptic.success(), clearReplays(), setEditing(false)) },
+    Alert.alert('Delete all saved hands?', `This removes all ${total} saved ${total === 1 ? 'hand' : 'hands'} from this phone. It can't be undone.`, [
+      { text: 'Delete all', style: 'destructive', onPress: () => (haptic.success(), clearReplays(), clearSavedPlays(), setEditing(false)) },
       { text: 'Cancel', style: 'cancel' },
     ]);
   const open = (r: Replay) => {
@@ -79,12 +93,12 @@ function Bank() {
       {/* The page's blue reaches past the list on every side: up under the see-through bar, down past a short list and out into
           the rubber band, so there's no seam under the header and no darker band below. */}
       <GrainBackground style={{ position: 'absolute', top: -BLEED_TOP, left: 0, right: 0, bottom: -BLEED_BOTTOM }} />
-      {list.length > 0 && (
+      {total > 0 && (
           <ThemedText variant="callout" tone="secondaryLabel">
-            {list.length ? `${list.length} of ${KEEP} saved. ${editing ? 'Tap the red button to remove a hand.' : 'Tap one to watch it back.'}` : undefined}
+            {editing ? 'Tap the red button to remove a hand.' : list.length ? `${list.length} of ${KEEP} table hands saved. Tap one to watch it back.` : 'Tap one to play it again.'}
           </ThemedText>
         )}
-        {list.length > 0 && (
+        {total > 0 && (
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: -spacing.sm }}>
             <PressableScale accessibilityRole="button" accessibilityLabel={editing ? 'Done editing' : 'Edit saved hands'} onPress={() => (haptic.select(), setEditing((e) => !e))} style={{ paddingVertical: spacing.xs, paddingRight: spacing.md }}>
               <ThemedText variant="headline" style={{ color: brand.violetDark }}>
@@ -100,14 +114,14 @@ function Bank() {
             )}
           </View>
         )}
-        {!list.length && (
+        {!total && (
           <View style={{ padding: spacing.lg, gap: spacing.sm, borderRadius: radius.lg, backgroundColor: 'rgba(255,255,255,0.06)', alignItems: 'center' }}>
             <Icon name="film.stack.fill" size={28} color={brand.violetDark} />
             <ThemedText variant="headline" style={{ textAlign: 'center' }}>
               No saved hands yet
             </ThemedText>
             <ThemedText variant="callout" tone="secondaryLabel" style={{ textAlign: 'center' }}>
-              After a hand at any table, tap the bookmark in the table bar. It comes here to watch back and share.
+              After a hand at any table, tap Save or the bookmark in the table bar. It comes here to watch back and share. Training hands you save at the end of Play the hand come here too.
             </ThemedText>
             {/* What one looks like once it's here: a saved hand row, marked as an example. */}
             <View accessible accessibilityLabel="Example: a saved hand, a flush in Texas Hold'em, up 420 chips" style={{ alignSelf: 'stretch', gap: spacing.xxs, marginTop: spacing.xs }}>
@@ -141,6 +155,16 @@ function Bank() {
             <SavedHandRow key={r.id} replay={r} starred={stars.includes(r.id)} editing={editing} onPress={() => open(r)} onLongPress={() => more(r)} onRemove={() => remove(r)} />
           ))}
         </View>
+        {plays.length > 0 && (
+          <View style={{ gap: spacing.xs }}>
+            <ThemedText variant="title3" accessibilityRole="header" style={{ fontFamily: ROUNDED, fontWeight: '800' }}>
+              Training hands
+            </ThemedText>
+            {plays.map((p) => (
+              <SavedPlayRow key={p.id} play={p} editing={editing} onPress={() => openPlay(p)} onRemove={() => removePlay(p)} />
+            ))}
+          </View>
+        )}
     </ScrollView>
   );
 }

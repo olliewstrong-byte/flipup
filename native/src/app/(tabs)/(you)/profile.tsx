@@ -144,7 +144,7 @@ export default function ProfileScreen() {
         <View style={{ paddingHorizontal: spacing.md, gap: spacing.xl }}>
           <YourLook />
           <MenuSection inset={spacing.md + 28 + spacing.sm}>
-            <MenuRow icon="bookmark.fill" title="Saved hands" subtitle="Hands you bookmarked at the table" onPress={() => router.push('/replays')} />
+            <MenuRow icon="bookmark.fill" title="Saved hands" subtitle="Hands you saved at a table or in training" onPress={() => router.push('/replays')} />
             <MenuRow icon="photo.fill" title="Share cards" subtitle="Your stats, top hands and games as pictures" onPress={() => router.push('/share')} />
           </MenuSection>
           <MenuSection inset={spacing.md + 28 + spacing.sm}>

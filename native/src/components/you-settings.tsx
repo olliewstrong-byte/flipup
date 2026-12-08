@@ -4,6 +4,7 @@ import { CARD_PACKS } from '@/engine';
 import { usePremium } from '@/state/premium';
 import { setGoldName, useGoldName, useProfile, wornLook } from '@/state/profile';
 import { useReplays } from '@/state/replays';
+import { useSavedPlays } from '@/state/saved-plays';
 import { setAppearance, setCalm, setFast, setHaptics, setMuted, setTalkLevel, useAppearance, useCalm, useFast, useHaptics, useMuted, useTalkLevel, type AppearancePref, type TalkLevel } from '@/state/prefs';
 
 import type { MenuGroup } from './native-menu.types';
@@ -24,7 +25,7 @@ export function useYouGroups({ header, online = false, atTable = false }: { head
   const worn = wornLook(useProfile(), premium);
   const pack = CARD_PACKS.find((p) => p.id === worn.cardPack)?.name ?? 'Classic';
   const gold = useGoldName();
-  const bank = useReplays().length;
+  const bank = useReplays().length + useSavedPlays().length;
   const sound = { kind: 'toggle', id: 'sound', title: 'Sound', symbol: 'speaker.wave.2.fill', value: !muted, onChange: (on: boolean) => setMuted(!on) } as const;
   const feel = { kind: 'toggle', id: 'haptics', title: 'Haptics', symbol: 'iphone.radiowaves.left.and.right', value: haptics, onChange: setHaptics } as const;
   const talkRow = {

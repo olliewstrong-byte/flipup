@@ -11,10 +11,11 @@ import { brand, minTap, radius, spacing, useColors, usePlainColors, useShadows }
 
 import { haptic } from '../haptics';
 import { Icon } from '../icon';
-import { Swap } from '../swap';
+import { Swap, SwapIcon } from '../swap';
 import { PressableScale } from '../pressable-scale';
 import { ThemedText } from '../themed-text';
 import { Dot } from './bubbles';
+import { useSaveHand } from './hand-tools';
 import { RaiseSlider } from './raise-slider';
 import { useTableNow } from './use-now';
 import { Spot, type SpotId } from '@/components/demo/spots';
@@ -231,9 +232,13 @@ export function ActionArea({ game, me, seat, myTurn, sending, pre, setPre, onRai
   // Your cards stayed hidden (you folded, won without a showdown, or mucked): once the hand is over you can turn
   // them over. Tapping sends the `show` action; the greyed cards turn white as the answer. Never during play.
   const canShow = !!seat && !seat.shown && seat.cards.length > 0;
-  if (!canShow && !review) return next;
+  // Save: the hand that just finished goes in Saved hands (the table bar's bookmark does the same). With Review on,
+  // the Review card has it instead, so four buttons never crowd a small phone.
+  const canSave = !review && lastHand()?.number === hand.number;
+  if (!canShow && !review && !canSave) return next;
   return (
     <View style={{ flexDirection: 'row', gap: spacing.xs }}>
+      {canSave && <SaveHand />}
       {review && <View>{review}</View>}
       {canShow && (
       <View>
@@ -249,6 +254,27 @@ export function ActionArea({ game, me, seat, myTurn, sending, pre, setPre, onRai
       )}
       <View style={{ flex: 1 }}>{next}</View>
     </View>
+  );
+}
+
+/** The bookmark left of Next hand: saves the hand that just finished, gold once it's in; a tap again takes it back out. */
+function SaveHand() {
+  const colors = useColors();
+  const { saved, save, unsave } = useSaveHand();
+  return (
+    <PressableScale
+      accessibilityRole="button"
+      accessibilityLabel={saved ? 'Saved. Tap to remove it from Saved hands.' : 'Save hand to Saved hands'}
+      onPress={saved ? unsave : save}
+      style={{ width: 60, minHeight: 60, borderRadius: radius.md, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center', gap: 2, backgroundColor: colors.cell }}
+    >
+      <SwapIcon name={saved ? 'bookmark.fill' : 'bookmark'} size={18} color={saved ? brand.gold : (colors.secondaryLabel as string)} />
+      <Swap id={saved ? 'saved' : 'save'} kind="text">
+        <Text maxFontSizeMultiplier={1.2} style={{ color: saved ? brand.gold : (colors.secondaryLabel as string), fontSize: 12, fontWeight: '700' }}>
+          {saved ? 'Saved' : 'Save'}
+        </Text>
+      </Swap>
+    </PressableScale>
   );
 }
 
