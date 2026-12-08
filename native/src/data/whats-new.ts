@@ -31,7 +31,7 @@ export const RELEASES: Release[] = [
       { icon: 'party.popper.fill', title: 'Party nights', text: 'Line up 4 to 12 games, play a short table of each, and see who tops the board at the end.' },
       { icon: 'play.fill', title: 'Play the hand', text: 'Real hands from expert breakdowns, dealt out on the table move by move. You decide on every street, preflop to river, see why the right move was right, and go over every street at the end. Free.' },
       { icon: 'person.fill', title: 'The You tab', text: 'Your name and face, your stats, Saved hands, Share cards and Settings, all in one tab.' },
-      { icon: 'film.stack.fill', title: 'Saved hands', text: 'Save any hand from the table (up to 50) and watch it back move by move. Tap the bookmark again to un-save it, or delete hands from the list. Once it’s over, you see what every bot had.' },
+      { icon: 'film.stack.fill', title: 'Saved hands', text: 'Tap Save when a hand ends (up to 50) and watch it back move by move. Once it’s over, you see what every bot had. Hands from Play the hand can be saved too, to play again later.' },
       { icon: 'house.fill', title: 'Home game rules', text: 'Antes, a straddle and a bomb pot every few hands, in the house rules of any table you host.' },
       { icon: 'flame.fill', title: 'Run it twice', text: 'When players are all in at a Texas Hold’em table, everyone in the hand can agree to deal the rest twice and split the pot.' },
       { icon: 'lightbulb.fill', title: 'Hand review', text: 'Open a Texas Hold’em hand in Saved hands and see your odds at every move. Against bots it counts their real cards; online, it does when everyone showed. Part of Premium.' },

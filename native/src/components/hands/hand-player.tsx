@@ -12,6 +12,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { haptic } from '@/components/haptics';
 import { Icon } from '@/components/icon';
 import { PressableScale } from '@/components/pressable-scale';
+import { SwapIcon } from '@/components/swap';
 import { playSound } from '@/components/table/sounds';
 import { ThemedText } from '@/components/themed-text';
 import { EASE_OUT, enter, exit, popIn } from '@/motion/presets';
@@ -162,6 +163,20 @@ function WhiteButton({ title, onPress, quiet }: { title: string; onPress: () => 
   );
 }
 
+/** The bookmark beside Done: saves the hand to Saved hands, gold once it's in; a tap again takes it back out. */
+function SaveButton({ saved, onPress }: { saved: boolean; onPress: () => void }) {
+  return (
+    <PressableScale
+      accessibilityRole="button"
+      accessibilityLabel={saved ? 'Saved. Tap to remove it from Saved hands.' : 'Save to Saved hands'}
+      onPress={onPress}
+      style={{ width: 54, height: 54, borderRadius: 27, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.14)' }}
+    >
+      <SwapIcon name={saved ? 'bookmark.fill' : 'bookmark'} size={20} color={saved ? brand.gold : '#ffffff'} />
+    </PressableScale>
+  );
+}
+
 /** The panel at the bottom: a dark glass card that holds the setting, the choices, the reasoning or the end. */
 function Panel({ children, k }: { children: React.ReactNode; k: string }) {
   const reduce = useReduceMotion();
@@ -272,10 +287,16 @@ export function HandPlayer({
   onNext,
   onFinish,
   header,
+  saved,
+  onSave,
 }: {
   hand: PlayHand;
   onDone: () => void;
   onNext: () => void;
+  /** The hand is in Saved hands: the bookmark at the end is gold. */
+  saved?: boolean;
+  /** The bookmark at the end: puts the hand in Saved hands, or takes it back out. */
+  onSave?: () => void;
   /** Called once with how many decisions were good. */
   onFinish: (good: number, of: number) => void;
   /** Drawn above the table, given the decisions so far. */
@@ -556,6 +577,7 @@ export function HandPlayer({
                 </View>
               </ScrollView>
               <View style={{ flexDirection: 'row', gap: spacing.xs }}>
+                {onSave && <SaveButton saved={!!saved} onPress={onSave} />}
                 <WhiteButton title="Done" onPress={onDone} quiet />
                 <WhiteButton title="Next hand" onPress={onNext} />
               </View>

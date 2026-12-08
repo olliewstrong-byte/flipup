@@ -2,7 +2,10 @@ import { View } from 'react-native';
 
 import { variantInfo } from '@/engine';
 import type { Replay } from '@/state/replays';
+import type { SavedPlay } from '@/state/saved-plays';
 import { brand, radius, ROUNDED, spacing } from '@/theme';
+import { handById } from '@train/hands';
+import { cardsOf } from '@train/hands/play';
 
 import { Icon } from './icon';
 import { PressableScale } from './pressable-scale';
@@ -45,6 +48,45 @@ export function SavedHandRow({ replay: r, starred, editing, onPress, onLongPress
       <ThemedText style={{ fontFamily: ROUNDED, fontSize: 19, fontWeight: '800', color: r.net > 0 ? brand.gold : '#ffffff' }}>{signed(r.net)}</ThemedText>
       {editing && onRemove ? (
         <PressableScale accessibilityRole="button" accessibilityLabel={`Remove hand ${r.number}`} onPress={onRemove} hitSlop={8} style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: '#ff453a', alignItems: 'center', justifyContent: 'center' }}>
+          <Icon name="trash.fill" size={15} color="#ffffff" />
+        </PressableScale>
+      ) : (
+        <SwapIcon name="play.fill" size={14} color="rgba(255,255,255,0.6)" />
+      )}
+    </PressableScale>
+  );
+}
+
+/**
+ * A Play the hand hand you saved, as a row like a table hand: your two cards, the hand's title, "Play the hand", how
+ * many of your decisions were good and the day, and a play mark. A tap plays the hand again.
+ */
+export function SavedPlayRow({ play, editing, onPress, onRemove }: { play: SavedPlay; editing?: boolean; onPress: () => void; onRemove?: () => void }) {
+  const hand = handById(play.id);
+  if (!hand) return null;
+  const good = play.of ? `${play.good} of ${play.of} good` : 'Not finished';
+  return (
+    <PressableScale
+      accessibilityRole="button"
+      accessibilityLabel={`${hand.title}. Play the hand, ${good}. Play it again.`}
+      onPress={onPress}
+      style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, padding: spacing.sm, borderRadius: radius.lg, backgroundColor: 'rgba(255,255,255,0.08)' }}
+    >
+      <View style={{ flexDirection: 'row', gap: 2 }}>
+        {cardsOf(hand.cards).map((c) => (
+          <PlayingCard key={c} card={c} size="sm" width={30} />
+        ))}
+      </View>
+      <View style={{ flex: 1 }}>
+        <ThemedText variant="callout" numberOfLines={1} style={{ fontWeight: '700' }}>
+          {hand.title}
+        </ThemedText>
+        <ThemedText variant="caption1" tone="secondaryLabel" numberOfLines={1}>
+          Play the hand · {good} · {new Date(play.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}
+        </ThemedText>
+      </View>
+      {editing && onRemove ? (
+        <PressableScale accessibilityRole="button" accessibilityLabel={`Remove ${hand.title}`} onPress={onRemove} hitSlop={8} style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: '#ff453a', alignItems: 'center', justifyContent: 'center' }}>
           <Icon name="trash.fill" size={15} color="#ffffff" />
         </PressableScale>
       ) : (

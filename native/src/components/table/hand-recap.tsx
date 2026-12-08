@@ -6,6 +6,7 @@ import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { haptic } from '@/components/haptics';
 import { Icon } from '@/components/icon';
 import { PressableScale } from '@/components/pressable-scale';
+import { SwapIcon } from '@/components/swap';
 import { ThemedText } from '@/components/themed-text';
 import { popIn } from '@/motion/presets';
 import { useReduceMotion } from '@/motion/use-reduce-motion';
@@ -13,6 +14,8 @@ import { summaryLine, useHandReview } from '@/state/hand-review';
 import { usePremium } from '@/state/premium';
 import { useLastHand, winnersOf } from '@/state/replays';
 import { closeReview, releaseRecap, useTable } from '@/state/session';
+
+import { useSaveHand } from './hand-tools';
 import { brand, motion, radius, ROUNDED, spacing, useReduceTransparency } from '@/theme';
 
 const chips = (n: number) => Math.abs(Math.round(n)).toLocaleString('en-US');
@@ -23,6 +26,22 @@ const chips = (n: number) => Math.abs(Math.round(n)).toLocaleString('en-US');
  * what you won or lost and who took the pot, Replay (opens the hand in the replay screen; closing that comes back
  * here), Next hand (deals) and the X (back to the table, countdown still stopped).
  */
+/** Top left of the card, across from the X: saves the hand to Saved hands, gold once it's in. */
+function RecapSave() {
+  const { saved, save, unsave } = useSaveHand();
+  return (
+    <PressableScale
+      accessibilityRole="button"
+      accessibilityLabel={saved ? 'Saved. Tap to remove it from Saved hands.' : 'Save hand to Saved hands'}
+      hitSlop={10}
+      onPress={saved ? unsave : save}
+      style={{ position: 'absolute', top: 10, left: 10, width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.1)' }}
+    >
+      <SwapIcon name={saved ? 'bookmark.fill' : 'bookmark'} size={14} color={saved ? brand.gold : '#ffffff'} />
+    </PressableScale>
+  );
+}
+
 export function HandRecap() {
   const t = useTable();
   const hand = useLastHand();
@@ -75,6 +94,7 @@ export function HandRecap() {
         <PressableScale accessibilityRole="button" accessibilityLabel="Back to the table" hitSlop={10} onPress={() => (haptic.tap(), closeReview())} style={{ position: 'absolute', top: 10, right: 10, width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.1)' }}>
           <Icon name="xmark" size={14} color="#ffffff" />
         </PressableScale>
+        <RecapSave />
         <View accessible accessibilityLabel={`Hand ${hand.number}. ${net === 0 ? 'You broke even' : net > 0 ? `You won ${chips(net)}` : `You lost ${chips(net)}`}.`} style={{ alignItems: 'center', gap: 2 }}>
           <ThemedText variant="caption1" style={{ color: 'rgba(255,255,255,0.55)', fontWeight: '700', letterSpacing: 0.6, textTransform: 'uppercase' }}>
             Hand {hand.number}
