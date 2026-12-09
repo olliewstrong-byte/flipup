@@ -3916,7 +3916,7 @@
 ### Result
 - The river was K♦. The opponent showed 9-9 and hero won a pot of about 5,450. Concepts covered: trapping with premium pairs at 20 big blinds, adjusting to the raiser's range (tight = shove, loose = call), multiway equity myths, accepting variance to build a stack.
 
-## REVISIT: Weekly Poker Hand, Episode 163: Getting frisky with the nut flush draw on the flop
+## Weekly Poker Hand, Episode 163: Getting frisky with the nut flush draw on the flop
 - Link: https://www.youtube.com/watch?v=3sMp_O9Zh3A
 - Channel and expert: Jonathan Little; he explains his own hand and is hero.
 - Status: KEEP
@@ -3962,7 +3962,7 @@
 ### Result
 - Hero folded. The big blind had 9♦8♦ (top pair). Hero kept about 1,600 chips to play more pots. Concepts covered: min-raising versus shoving at 20 big blinds, small c-bets for leverage, preserving fold equity and a playable stack.
 
-## REVISIT: Weekly Poker Hand, Episode 160: Lucky raise on the flop
+## Weekly Poker Hand, Episode 160: Lucky raise on the flop
 - Link: https://www.youtube.com/watch?v=yVTna2xkzig
 - Channel and expert: Jonathan Little; he explains his own hand and is hero.
 - Status: KEEP. Sizing changed per Jonathan's stated preference: the real hand was a 3-bet to 1,450 (Jonathan said he'd rather make it about 1,600-1,700), a flop bet of 3,000 into 4,400 and a raise to 6,500. Later sizes are rescaled by the same pot fractions.
@@ -4282,7 +4282,7 @@
 ### Result
 - Fan called with A♠J♥ and lost to the full house (tens full of threes). Spasov rose to about 14 million and went on to win the bracelet. Concepts covered: small opens at final tables, ICM-driven slow-playing, under-bluffed river raises, value-raise sizing.
 
-## REVISIT: Weekly Poker Hand, Episode 138: Almost folding Q-Q
+## Weekly Poker Hand, Episode 138: Almost folding Q-Q
 - Link: https://www.youtube.com/watch?v=Nx_EaNRVRfU
 - Channel and expert: Jonathan Little, playing and explaining his own hand; he is hero.
 - Status: KEEP
@@ -4333,7 +4333,7 @@
 ### Result
 - The maniac showed 5♠3♠ for nothing (a busted spade draw and wheel draw). Hero won the pot. Little: he won most of this pot because he limped preflop and under-represented his hand on the flop, which convinced the maniac he didn't have a jack. Concepts covered: playing against maniacs, under-representing strong hands, calling instead of raising to keep bluffs in, when not to raise the river for value.
 
-## REVISIT: Weekly Poker Hand, Episode 95: Fighting fire with fire in a WSOP event
+## Weekly Poker Hand, Episode 95: Fighting fire with fire in a WSOP event
 - Link: https://www.youtube.com/watch?v=6-BYGs_f1ig
 - Channel and expert: Jonathan Little, playing and explaining his own hand; he is hero.
 - Status: KEEP
@@ -4454,7 +4454,7 @@
 ### Result
 - The weak player showed 5♥5♦ and hero won. The big blind said he folded 8-7 and the small blind said he folded nines, both of which would have won. Little: the raise did exactly its job, folding out hands with equity (and even the best hand) and getting called by worse. Concepts covered: raising to deny equity in multiway pots, pot control with top pair, weak kicker, when betting the river makes no sense.
 
-## REVISIT: Weekly Poker Hand, Episode 94: Facing an all-in in the WSOP Main Event
+## Weekly Poker Hand, Episode 94: Facing an all-in in the WSOP Main Event
 - Link: https://www.youtube.com/watch?v=NtzdyiZm3y4
 - Channel and expert: Jonathan Little, playing and explaining his own hand; he is hero. (The episode title says Main Event; in the video he says it was a $1,500 WSOP event, day 2.)
 - Status: KEEP
@@ -4535,3 +4535,214 @@
 
 ### Result
 - The big blind showed Q-10 offsuit (a worse ten) and hero won the pot of about 1,145. Concepts covered: betting the turn with pair plus draw, counting value combos versus bluffs, using pot odds as a ratio, calling river donk bets from fish.
+## Weekly Poker Hand with Jonathan Little, Episode 4: Trips versus A-A
+- Link: https://www.youtube.com/watch?v=w4IrLEFNGe8
+- Channel and expert: Jonathan Little, playing and explaining his own hand; he is hero.
+- Status: KEEP. Sizing changed per Little's stated preference: the real turn bet was 2,900 into 5,775. He says that was a little too big for his exact hand and that about 2,200 would be best to get value from an eight, so 2,200 is used.
+- Game: No-limit hold'em tournament, early stage, Jacksonville. Blinds 100/200 with antes. Hero about 43,000; loose-aggressive kid about 11,000. Effective stack about 11,000 (about 55 big blinds).
+- Players in the hand: A good loose-aggressive kid (hijack); the small blind; Hero (button).
+- Hero: Button, J♦ 8♦
+
+### Preflop
+- Action in order, with every size: The loose-aggressive kid raises to 450. Hero calls. The small blind calls. The big blind folds. Pot about 1,775.
+- Hero's decision: Call with a speculative hand in position; don't 3-bet.
+- Why: At about 55 big blinds against a loose-aggressive player, 3-betting J-8 suited invites a 4-bet or shove that puts hero in a miserable spot. Calling keeps the pot small with a hand that has lots of post-flop potential.
+- Their range: A wide loose-aggressive opening range.
+
+### Flop: K♥ 8♥ 8♠, pot about 1,775
+- Action in order, with every size: The small blind checks. The loose-aggressive kid bets 750. Hero raises to 2,000. The small blind folds. The kid calls. Pot about 5,775.
+- Hero's decision: Raise trips to make them look like a draw.
+- Why: On boards with draws, make your nut hands look like draws: you get paid far better than when you make them look like the nuts. Hero's flop-raising range is good draws, eights and some bluffs (he'd mostly just call with kings and weaker flush draws). Against loose-aggressive players, flop raises look much weaker than turn or river raises. Against this raise, a king or even aces becomes a pure bluff catcher. Players should fold K-J or nines here, but rarely do.
+- Their range: Kings, aces, flush draws, some air.
+
+### Turn: 7♦, pot about 5,775
+- Action in order, with every size: The kid checks. Hero bets 2,200. The kid moves all-in for about 8,525. Hero calls.
+- Hero's decision: Keep betting with a size that looks like it's trying to push him off a hand.
+- Why: Hero is playing his whole range, eights and flush draws together. A modest bet that threatens the opponent's stack without committing him looks weak to a good loose-aggressive kid, and doesn't let a king find a hero fold the way a very large bet might. Little says his opponent's best play is probably to call and fold to a flush river; his shove lets hero play perfectly, folding the flush draws (about 20% equity anyway) and snap-calling with an eight.
+- Their range: Kings and aces that won't fold, plus some draws.
+
+### Result
+- The kid showed A♥A♦ and was drawing almost dead. Hero won the pot of about 22,800. Little wouldn't play the hand any differently. Concepts covered: disguising nut hands as draws, flop raises as bluff catchers' nightmare, choosing bet sizes the opponent reads as weak, letting opponents commit with one-pair hands.
+
+## Weekly Poker Hand, Episode 85: Getting tricky with pocket Aces
+- Link: https://www.youtube.com/watch?v=KWU436RlnjQ
+- Channel and expert: Jonathan Little, playing and explaining his own hand; he is hero.
+- Status: KEEP
+- Game: No-limit hold'em tournament, live. Blinds 150/300 with a 25 ante. Hero about 17,000 (about 55 big blinds); under-the-gun limper about 15,000 (50 big blinds); third-position raiser about 10,000 (35 big blinds). Effective stack about 15,000.
+- Players in the hand: A 50-year-old player (under the gun); a 50-year-old player (third position); Hero (hijack).
+- Hero: Hijack, A♦ A♣
+
+### Preflop
+- Action in order, with every size: The under-the-gun player limps for 300. The third-position player raises to 1,600. Folds to hero, who calls. The blinds fold. The under-the-gun player moves all-in for about 15,000. The third-position player folds. Hero calls.
+- Hero's decision: Flat the raise with aces instead of 3-betting, then call the limp-shove.
+- Why: Many players think you must always re-raise aces. Here, the limper is probably loose-passive, and players like these fold a huge range to aggression. A raise to about 3,500 makes both fold often, or the raiser calls and check-folds most flops. Calling keeps the hand disguised, so hero can stack an overpair on a low board or let someone shove into him. Amateurs often limp-raise with their very best hands, so a limp followed by a big raise behind is a great spot to just call and let them act. The danger of slow-playing aces is refusing to fold them later: if several players call and there is big action on the flop, be willing to get out of the way.
+- Their range: Limp-shove from an amateur: big pairs and A-K.
+
+### Result
+- The limper showed A♥K♦, and the third-position raiser had folded J-J. The board ran 8♠7♣4♠4♥3♦ and hero won the pot of 32,225. Little: the limper should simply have raised; facing a raise and a cold 4-bet, he would likely have folded A-K. Concepts covered: flatting aces against limp-raise-prone players, disguising strength, reading amateur limp-raise ranges, being willing to fold a slow-played overpair.
+## Weekly Poker Hand, Episode 2: 3-betting light from the small blind against a tight-aggressive opener
+- Link: https://www.youtube.com/watch?v=S1pr8_vqNkY
+- Channel and expert: Jonathan Little, playing and explaining his own hand; he is hero.
+- Status: KEEP
+- Game: No-limit hold'em cash game, live, $2/$5. Everyone has $500 (100 big blinds).
+- Players in the hand: A tight-aggressive player (cutoff); Hero (small blind).
+- Hero: Small blind, K♠ 5♠
+
+### Preflop
+- Action in order, with every size: Folds to the cutoff, who raises to $15. The button folds. Hero 3-bets to $50. The big blind folds. The cutoff calls. Pot $105.
+- Hero's decision: 3-bet K♠5♠ to $50 instead of calling or folding.
+- Why: Against a tight-aggressive opener your options are 3-bet or fold, not call. Most live players only call or fold here, so a re-raise applies a lot of pressure, both before the flop and on every later street where you keep betting. Small-stakes live players rarely fold to a 3-bet before the flop, but they will fold a lot on the flop and turn, because few want to put their whole stack in with middle pair. Being suited matters: with K-5 offsuit, fold. The suit gives you flush draws and backdoor flush draws that let you keep betting happily. Don't do this too often (about once every two or three orbits). If you 3-bet constantly, opponents start 4-betting you, but almost no live opponent has that dynamic.
+- Their range: About 14% of hands: pairs below jacks (he would 4-bet big pairs), suited connectors, A-Q, A-J, A-T, K-Q, K-J, K-T and similar Broadway hands.
+
+### Flop: Q♦ 7♦ 2♣, pot $105
+- Action in order, with every size: Hero bets $65. The cutoff calls. Pot $235.
+- Hero's decision: Continuation bet with king-high.
+- Why: Check-folding is atrocious. This board is not good for his range unless he has exactly a queen, and the king is sometimes an out even then. Plan to keep betting on most turns to fold out everything except a queen or better. He folds 3-3 to 6-6, 9-8, T-9, J-9, J-T, A-T, A-J, K-J and K-T, which takes him from about 14% of hands to about 7%. So the bet works about half the time, more than the third to half it needs, since you are not betting the pot.
+- Their range: Queens, J-J to 7-7, 2-2, 8-7, 7-6, and a few diamond draws.
+
+### Turn: Q♦ 7♦ 2♣ A♣, pot $235
+- Action in order, with every size: Hero bets $125. The cutoff folds.
+- Hero's decision: Fire a second barrel.
+- Why: Even on a blank, a turn bet is right. On an ace it is close to mandatory, because many straightforward small-stakes players will fold most of their queens and all their pairs below. That cuts his range to about 2.5% of hands. Size can be modest: $115–$125 is enough to fold marginal hands. If he calls the turn, give up: his range is then mostly A-Q, 7-7 and 2-2, which never fold. Against a thinking player who would call a queen on the ace turn, a river shove becomes an option, but it is high-variance.
+- Their range: After calling: A-Q, sets. Folds: queens, pocket pairs, draws.
+
+### Result
+- The cutoff folded and hero won the $235 pot. Concepts covered: 3-bet-or-fold against tight-aggressive openers, suited hands as light 3-bets, range narrowing by street, continuation bet fold equity, double-barrelling scare cards, frequency of light aggression.
+
+## Weekly Poker Hand, Episode 1: Thin value with pocket jacks against tight-passive limpers
+- Link: https://www.youtube.com/watch?v=HUgfuTb4ZWI
+- Channel and expert: Jonathan Little, reviewing a student's hand that he says was played "about as perfectly as possible"; told from the hero's seat.
+- Status: KEEP (sizes adjusted to Little's preferred flop bet of about $45, with later bets kept at the same pot fractions. Real sizes: flop $35, turn $75, river $100.)
+- Game: No-limit hold'em cash game, live, $2/$5. Effective stack $500 (100 big blinds).
+- Players in the hand: A tight-passive player (under the gun); a tight-passive player (second position); Hero (cutoff).
+- Hero: Cutoff, J♣ J♦
+
+### Preflop
+- Action in order, with every size: Under the gun limps for $5. Second position limps for $5. Folds to hero, who raises to $25. The button and both blinds fold. Both limpers call. Pot $82.
+- Hero's decision: Raise to about $25 (5x) over two limpers.
+- Why: $25 is a good size, and $30 is fine too, because limpers seldom plan to fold to a raise. Don't go to $40: that folds out many worse hands. With jacks the goal is to get value, not to win a tiny pot, so you want to be called.
+- Their range: Tight-passive limp-callers: small and medium pairs, suited Broadway hands, suited aces.
+
+### Flop: 8♠ 4♣ 3♦, pot $82
+- Action in order, with every size: Both players check. Hero bets $45. Both call. Pot $217.
+- Hero's decision: Value bet the overpair on a dry low board.
+- Why: Jacks are happy to bet here. About $45 beats a smaller bet, because anyone who calls $35 will call $45, and that gets more money in. If a genuinely tight-passive player check-raises, fold: they check-call marginal hands and check-raise only sets and big overpairs. On 8-4-3 you beat T-T and 9-9, but lose to slow-played A-A, K-K, Q-Q and every set.
+- Their range: Calls: pairs like 9-9 to 5-5, 8-x, and some overcards with backdoor draws. Strong hands would check-raise.
+
+### Turn: 8♠ 4♣ 3♦ T♦, pot $217
+- Action in order, with every size: Both players check. Hero bets $87. Under the gun calls. Second position folds. Pot $391.
+- Hero's decision: Bet small for value instead of checking for pot control.
+- Why: Many players check here to control the pot because they fear being blown off the hand. Jacks are still in very good shape, and you can be called by worse hands like 9-9, 8-x, and A-T or K-T. A big bet (around the pot) folds all those marginal hands, so bet about 40% of the pot, a size they can realistically call. Their marginal hands have about five outs at best. A turn check-raise from a tight-passive player is again usually a set, so fold to it.
+- Their range: Mostly 9-9, 7-7, 6-6, 8-x and some T-x.
+
+### River: 8♠ 4♣ 3♦ T♦ Q♦, pot $391
+- Action in order, with every size: Under the gun checks. Hero bets $117. Under the gun calls. Pot $625.
+- Hero's decision: Make a small value bet even though the queen means hero no longer has an overpair.
+- Why: Ask whether he can really have a queen. J-9 (the nuts) is almost impossible with two jacks in hero's hand. Tight-passive players don't limp Q-8 under the gun, and they rarely limp T-8, so very few hands that check-called the flop and turn contain a queen. Hero is usually ahead of 9-8, 8-7, 9-9, 7-7 and 6-6, which will hero-call a small bet. About 30% of the pot is right around perfect. Very few small- and mid-stakes players bet here, and that leaves a lot of money on the table: a 20-big-blind bet that wins often is worth a lot when a good live player wins about 10 big blinds per hour. Sometimes he shows a slow-played set, but betting big lets him play well; betting small lets worse hands pay.
+- Their range: 9-9, 8-x, small pairs; occasionally a slow-played set or overpair.
+
+### Result
+- Under the gun called with 9♣9♠ and hero won the pot. Little's only notes were that the preflop raise and the flop bet could each be a little bigger. Concepts covered: isolating limpers with value-sized raises, sizing value bets so worse hands can call, folding to tight-passive check-raises, thin river value when the overpair is lost, range reading of tight-passive players.
+## Weekly Poker Hand, Episode 57: Checking and folding pocket kings on 9-9-7 in a four-way pot
+- Link: https://www.youtube.com/watch?v=qRIuTVAywJM
+- Channel and expert: Jonathan Little, playing and explaining his own hand; he is hero.
+- Status: KEEP [READ]
+- Game: No-limit hold'em tournament, live, high-stakes, deep in the event. Blinds 2,000/4,000 with a 500 ante. Hero about 400,000 (100 big blinds); cutoff about 300,000; small blind about 150,000; big blind about 250,000.
+- Players in the hand: Hero (under the gun); an unknown 35-year-old who likes to call (cutoff); a very good tight-aggressive player (small blind); a loose-aggressive young player (big blind).
+- Hero: Under the gun, K♥ K♦
+
+### Preflop
+- Action in order, with every size: Hero raises to 8,000. Folds to the cutoff, who calls. The small blind calls. The big blind calls. Pot 36,500.
+- Hero's decision: Standard open with kings.
+- Why: With a big stack, hero opens a wider range than normal against straightforward opponents, and kings are an obvious raise.
+- Their range: Wide calling ranges in a deep, multiway pot: pairs, suited connectors, suited Broadway hands.
+
+### Flop: 9♣ 9♠ 7♣, pot 36,500
+- Action in order, with every size: The small blind checks. The big blind checks. Hero checks. The cutoff bets 14,000. The small blind calls. The big blind raises to 42,000. Hero folds.
+- Hero's decision: Check instead of continuation betting, then fold kings to the bet, call and raise.
+- READ: The tight-aggressive small blind looked clearly excited about the flop, not checked out the way players are when they miss.
+- Why: If an opponent is excited on 9-9-7, he has either a nine or a good draw, and kings are in poor shape against that range. So check to get closer to showdown. If a club comes, play very cautiously on the turn. If a non-club comes and it is checked to you, bet for value and accept the read was probably wrong. After a bet, a call and a raise in a four-way pot, folding is about the easiest fold in the world. Amateurs think "I have kings, I'm all-in", but that would be a huge error: one of the three players almost certainly has a nine, and if not, they have strong club draws like T♣8♣ or A♣K♣, which kings are not thrilled to flip against. Automatically continuation betting here just burns chips; even 14,000 is a big piece of tournament equity.
+- Their range: Trips (nines), 7-x full of hands and two pair, and strong club draws.
+
+### Result
+- The cutoff folded, the small blind moved all-in for 141,000 total, and the big blind folded. No hands were shown. Concepts covered: abandoning an overpair on a paired board in a multiway pot, using live tells to check instead of c-betting, multiway range reading, preserving a big tournament stack.
+
+## Weekly Poker Hand, Episode 49: Folding top pair, top kicker to a flop check-raise
+- Link: https://www.youtube.com/watch?v=zt8QZscaRjo
+- Channel and expert: Jonathan Little, playing and explaining his own hand; he is hero.
+- Status: KEEP
+- Game: No-limit hold'em tournament, live. Blinds 800/1,600 with a 200 ante. Hero about 220,000 (over 130 big blinds); hijack about 80,000 (about 50 big blinds); small blind about 160,000 (100 big blinds).
+- Players in the hand: Hero (early position); a tight-passive player (hijack); a good tight-aggressive young player (small blind).
+- Hero: Early position, A♥ Q♥
+
+### Preflop
+- Action in order, with every size: Hero raises to 3,800. The hijack calls. The small blind calls. The big blind folds. Pot 14,800.
+- Hero's decision: Raise A-Q suited from early position.
+- Why: A-Q suited is always a raise in early position; there is no other real option. A little over two big blinds is standard unless stacks are very deep. The small blind's call with 9-9 is a good, standard choice: against an early-position raise you don't want to 3-bet out of position with a hand that has good implied odds.
+- Their range: Hijack: pairs, suited Broadway hands, suited connectors. Small blind: medium pairs, suited Broadway hands, suited connectors.
+
+### Flop: Q♠ 9♠ 6♦, pot 14,800
+- Action in order, with every size: The small blind checks. Hero bets 7,000. The hijack calls. The small blind check-raises to 24,000. Hero folds.
+- Hero's decision: Bet top pair for value on a wet board, then fold it instantly to the check-raise.
+- Why: Hero is likely ahead, and almost every turn card (any spade, K, J, T, 8, 7, 5) can hurt, so bet about half the pot or a little more. The hijack's call doesn't worry hero much: worse queens, nines, and draws; tight-passive players usually raise sets. But a check-raise from a good tight-aggressive player, with someone already calling behind, is mostly sets, two pair and premium draws. Top pair is crushed by sets and two pair and only slightly ahead of premium draws. If he has a draw 60% of the time and a made hand 40% of the time, the reward isn't worth the risk. Few tournament players play for 100 big blinds without a very strong hand, and preserving a big stack matters. Little would fold pocket aces here too. Even the best case, two players on draws, is roughly a coin flip; average equity is about 25%, too little to risk the stack.
+- Their range: Small blind check-raise: sets (9-9, 6-6), Q-9, and semi-bluffs like J♠T♠. Few pure bluffs from a good player.
+
+### Result
+- The hijack held 6♣6♥ and the small blind 9♠9♦: hero was drawing nearly dead. Little added that the tight-passive player should have moved all-in with his set rather than just calling. Concepts covered: value betting top pair on wet boards, reading check-raise ranges, folding top pair top kicker, stack preservation in tournaments, equity against strong ranges.
+## Weekly Poker Hand, Episode 46: Light 4-bet against a loose-aggressive 3-bettor
+- Link: https://www.youtube.com/watch?v=4AA64G6TI-A
+- Channel and expert: Jonathan Little, playing and explaining his own hand; he is hero.
+- Status: KEEP [READ]
+- Game: No-limit hold'em tournament, live, World Poker Tour main event, early levels. Blinds 50/100. Hero 40,000 (400 big blinds); lowjack about 25,000; hijack about 25,000.
+- Players in the hand: A random player (lowjack); a loose-aggressive woman who 3-bets a lot (hijack); Hero (cutoff).
+- Hero: Cutoff, Q♦ 3♦
+
+### Preflop
+- Action in order, with every size: The lowjack raises to 350. The hijack 3-bets to 1,000. Hero 4-bets to 2,600. The button and both blinds fold. The lowjack folds. The hijack calls. Pot 5,700.
+- Hero's decision: 4-bet Q♦3♦ as a bluff rather than folding (never call).
+- READ: Over 40–45 minutes, the hijack had been 3-betting very often, apparently with a wide range or every playable hand.
+- Why: Against a player who 3-bets a wide range, apply pressure by 4-betting before the flop and attacking on the flop. The 4-bet doesn't need to be huge (some players make it 4,500 to maximise fold equity). Even a 20% 3-bettor holds a premium hand about a quarter of the time, so a big 4-bet risks too much against those hands and against her occasional 5-bet bluff. Fold to any 5-bet; call only a min-raise. The 4-bet also handcuffs the original raiser: he cannot call 2,250 more out of position with medium pairs, because he will have to check-fold most flops, and almost nobody bluffs off their stack in the first hour of a big event. The loose-aggressive player will call fairly often but then check-fold most flops.
+- Their range: The hijack calls with medium pairs and Broadway hands that missed her 5-bet range; she 5-bets premiums.
+
+### Flop: J♦ 6♣ 2♠, pot 5,700
+- Action in order, with every size: The hijack checks. Hero bets 2,800. The hijack folds.
+- Hero's decision: Continuation bet with nothing but a backdoor flush draw.
+- Why: Bet exactly as you would with A-A or A-K. About half the pot is the standard size here. A bigger bet, like 5,000, aims to fold everything but top pair, but she won't call often even with T-T at this size. The goal isn't to fold a jack, which never folds; it's to fold all the hands worse than a jack, which should be most of her range.
+- Their range: Pairs below jacks and unpaired Broadway hands fold; jacks and better call.
+
+### Result
+- The hijack folded and hero won the 5,700 pot. The original raiser said afterwards he had folded J-J preflop and would have flopped a set. Little: opponents overrate their implied odds against this play, since when he is bluffing he simply folds to a check-raise and pays nothing off. Concepts covered: light 4-bet bluffing against wide 3-bettors, 4-bet sizing, handcuffing the original raiser, continuation betting a 4-bet pot, implied odds against a polarised aggressor.
+## Weekly Poker Hand, Episode 44: Shoving a set over a flop raise on a draw-heavy board
+- Link: https://www.youtube.com/watch?v=35oKGe4F9DA
+- Channel and expert: Jonathan Little, playing and explaining his own hand; he is hero.
+- Status: KEEP
+- Game: No-limit hold'em tournament, live. Blinds 50/100. Hero 7,500 (75 big blinds); the lowjack about 15,000. Effective stack 7,500.
+- Players in the hand: Hero (third position); a splashy player who mostly likes to call (lowjack).
+- Hero: Third position, T♥ T♦
+
+### Preflop
+- Action in order, with every size: Hero raises to 250. The lowjack calls. Everyone else folds. Pot 650.
+- Hero's decision: Standard open with tens.
+- Why: Routine open; the splashy player calls wide.
+- Their range: Wide: pairs, Broadway hands, suited connectors, suited aces.
+
+### Flop: J♠ T♠ 3♦, pot 650
+- Action in order, with every size: Hero bets 375. The lowjack raises to 875. Hero moves all-in for 7,250. The lowjack calls.
+- Hero's decision: Continuation bet as with the whole range, then shove over the raise instead of calling or making a small 3-bet.
+- Why: Hero bets as he would with his whole range (smaller if stacks were shorter). Facing the raise, many players call or re-raise small to about 2,000; both are clearly worse than shoving. Hero would shove all his good draws here (any flush draw with a straight draw or overcards, e.g. A♠4♠), so he should shove his premium made hands too. This splashy player usually calls with good-but-not-great hands, so his raise means a big draw or a very strong made hand. Against a big draw like 8♠7♠ a fold is fine because the draw has so much equity; against hands like 3-3 you don't want a call or small raise that lets him escape when a bad spade comes. Opponents read the shove as a draw and call it off with top pair like Q-J, which is crushed by a range of premium made hands and premium draws. With the shove only about seven or eight times his raise, don't slow-play: you don't know which turns are bad for you. This works best at cash-game depths; in tournaments players fold marginal top pairs more often.
+- Their range: Big spade draws, two pair (J-T), sets, and some top pairs.
+
+### Turn: J♠ T♠ 3♦ 5♠, pot 15,150 (all-in)
+- Action in order, with every size: No further action.
+- Hero's decision: None.
+- Why: The spade was exactly the card hero didn't want. Had he just called the flop, the turn would go check-check and he'd only get one more value bet, never the full stack.
+- Their range: Not applicable.
+
+### River: J♠ T♠ 3♦ 5♠ 6♣, pot 15,150
+- Action in order, with every size: No further action.
+- Hero's decision: None.
+- Why: Not applicable.
+- Their range: Not applicable.
+
+### Result
+- The lowjack showed J-T (two pair, no spade). Hero's set held and he doubled to 15,150. Concepts covered: shoving value hands and draws together over flop raises, avoiding slow-plays on wet boards, stack-to-raise ratio, exploiting opponents who read shoves as draws.
