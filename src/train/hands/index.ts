@@ -10,11 +10,12 @@ import { B8 } from './data/b8';
 import { B9 } from './data/b9';
 import { B10 } from './data/b10';
 import { B11 } from './data/b11';
+import { B12 } from './data/b12';
 import { T1 } from './data/t1';
 import { playHand, STREETS, type PlayHand } from './play';
 
 /** Every hand written, including ones that end before the river or skip a street of yours. */
-export const ALL_HANDS: PlayHand[] = [...B1, ...B2, ...B3, ...B4, ...B5, ...B6, ...B7, ...B8, ...B9, ...B10, ...B11, ...T1];
+export const ALL_HANDS: PlayHand[] = [...B1, ...B2, ...B3, ...B4, ...B5, ...B6, ...B7, ...B8, ...B9, ...B10, ...B11, ...B12, ...T1];
 
 /** True when the hand asks you something before the flop, on the flop, the turn and the river. */
 export function asksEveryStreet(hand: PlayHand): boolean {

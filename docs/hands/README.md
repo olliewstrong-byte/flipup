@@ -25,7 +25,7 @@ Not shipped. The app never shows a hand's source: no coach, channel, player, sho
 
 ## The upload
 
-`upload-notes.md` is the research file the owner's other session made (127 breakdowns, with links, channels and
+`upload-notes.md` is the research file the owner's other session made (135 breakdowns, with links, channels and
 the expert's reasoning). The hands were turned into data in the file's order:
 
 | File | Hands |
@@ -36,6 +36,7 @@ the expert's reasoning). The hands were turned into data in the file's order:
 | `b9.ts` | Crush (top pair and the nut flush draw), Carrel's review of Jonathan Little (two hands), Weekly Poker Hand 194, 214, 25, Upswing (Rezaei's A-5 shove), Crush (running into top pair, pocket aces on the flush card), Weekly Poker Hand 188, 186, Crush (top set multiway) |
 | `b10.ts` | Weekly Poker Hand 22, Crush (Q-Q check-raised, overbetting the river), Weekly Poker Hand 175, Crush (A-K three streets), Upswing (Blom's final table hand), Weekly Poker Hand 17, 163, 16, 160, 12, Crush (bottom set, Garrett's K-K bluff, trips sizing) |
 | `b11.ts` | Crush (K-Q bluff, three-street bluff, A-Q board-changing turn), Upswing (ten-high all in, Spasov's final table hand), Weekly Poker Hand 138, 10, 95, 9, Crush (J-J overpair raised), Weekly Poker Hand 8, 94, 7, Crush (river donk bet) |
+| `b12.ts` | Weekly Poker Hand 4 (trips against aces), 85, 2, 1, 57, 46: the eight added in December 2026, less 49 and 44 (below). Only Weekly Poker Hand 1 asks on every street, so it's the only one offered |
 | `t1.ts` | The first test hand, from before the upload (Weekly Poker Hand 134; the upload's copy was skipped) |
 
 ## Left out
@@ -43,6 +44,9 @@ the expert's reasoning). The hands were turned into data in the file's order:
 - Weekly Poker Hand 166 (K-2 offsuit): the breakdown doesn't say how the all-in ended.
 - Weekly Poker Hand 140 (the 6-6 lead): the result isn't shown.
 - Weekly Poker Hand 134: the same hand as `t1.ts`.
+- Weekly Poker Hand 49 (A-Q folded to a check-raise): the hijack called the check-raise and the breakdown stops there,
+  so who won isn't known.
+- Weekly Poker Hand 44 (tens shoved over a flop raise): the result is blank in the upload.
 
 ## Changed to fit the engine
 
@@ -55,3 +59,7 @@ the expert's reasoning). The hands were turned into data in the file's order:
   hearts here.
 - Weekly Poker Hand 38 (`ato-ace-high-paired-board`): the turn jack is a diamond, so the board never offers a flush
   draw, as the breakdown says.
+- Weekly Poker Hand 1 (`jj-thin-value-tight-limpers`): the upload's river is the queen of diamonds, which puts three
+  diamonds on the board, yet the breakdown calls J-9 the nuts. The river is the queen of hearts here, so no flush is
+  possible and J-9 really is the nuts. Sizes follow the expert's preferred flop bet, as the Status line says.
+- Weekly Poker Hand 4 (`j8s-trips-look-like-a-draw`): the river isn't given; the two of clubs changes nothing.
