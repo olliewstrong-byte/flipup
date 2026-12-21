@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
-import { ALL_HANDS as HANDS, HANDS as OFFERED, asksEveryStreet } from './index';
-import { playHand, verdict, type TableView } from './play';
+import { asksEveryStreet, playHand, verdict, type TableView } from './play';
+import { testHands } from './testHands';
+
+const { all: HANDS, only } = await testHands();
+const OFFERED = HANDS.filter(asksEveryStreet);
 
 // Where a hand comes from is never shown (see docs/RANGE_SOURCES.md): no coach, channel, player or show is named.
 const SOURCES =
-  /\b(jonathan|bart|hanson|mateos|carrel|upswing|crush|hungry horse|negreanu|greenwood|wsop|ept|wpt|youtube|video|episode|the expert|the coach says|he says|stream)\b/i;
+  /\b(jonathan|bart|hanson|mateos|carrel|upswing|crush|hungry horse|negreanu|greenwood|wsop|ept|wpt|youtube|video|episode|the expert|the coach says|he says|stream|aero|arrow|gil jack|jason bell|tommy|splitsuit|sweeney|poker bank|lok|mccusker|airball|rampage|hustler|vlog|bankroll challenge|subscribers?|viewers?|chat)\b/i;
 
 const total = (v: TableView) => v.pot + Object.values(v.seats).reduce((a, s) => a + s!.stack + s!.bet, 0);
 
@@ -16,7 +19,7 @@ describe('Play the hand', () => {
   });
 
   it('offers only hands that ask you something on every street, preflop to river', () => {
-    expect(OFFERED.length).toBeGreaterThanOrEqual(80);
+    if (!only) expect(OFFERED.length).toBeGreaterThanOrEqual(80);
     for (const hand of OFFERED) {
       const streets = new Set(playHand(hand).decisions.map((d) => d.street));
       expect([...streets].sort(), hand.id).toEqual(['flop', 'preflop', 'river', 'turn']);

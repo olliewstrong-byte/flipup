@@ -7,8 +7,10 @@
 import { describe, it } from 'vitest';
 import { rankOf, RANKS, suitOf, type Card } from '../../game/cards';
 import { describeHand } from '../../game/evaluate';
-import { ALL_HANDS } from './index';
 import { cardsOf, playHand, type PlayHand, type Street } from './play';
+import { testHands } from './testHands';
+
+const ALL_HANDS = (await testHands()).all;
 
 const BOARD_LEN: Record<Street, number> = { preflop: 0, flop: 3, turn: 4, river: 5 };
 const PREV: Record<Street, Street | null> = { preflop: null, flop: null, turn: 'flop', river: 'turn' };

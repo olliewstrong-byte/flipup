@@ -531,6 +531,12 @@ export function playHand(hand: PlayHand): PlayedHand {
   return { hand, seats: order, events, views, start, decisions };
 }
 
+/** True when the hand asks you something before the flop, on the flop, the turn and the river. */
+export function asksEveryStreet(hand: PlayHand): boolean {
+  const asked = new Set(playHand(hand).decisions.map((d) => d.street));
+  return STREETS.every((s) => asked.has(s));
+}
+
 /** Your choices at a move, and the one made in the hand. */
 function decide(
   hand: PlayHand,
