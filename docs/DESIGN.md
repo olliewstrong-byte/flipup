@@ -7,6 +7,15 @@
 > detailed icons were tried and dropped), fewer spinners and faster screens. Everything below this box is the paper, ink and
 > red direction from the interview: **parked, not in effect**. Don't build it unless the owner asks again.
 >
+> **December 2026 (owner): Theory.** Under the Play the hand card, a Theory group (the next chapter to read, All
+> chapters, Glossary). Theory's pages sit in the Train tab's stack on the same always-dark training field, with
+> "‹ Back" and a small centred title (`TheoryPage`, like the lobbies): the contents (17 chapter rows, a lock on the
+> Premium ones without Premium, a tick once read, the best quiz score), a chapter as one scrolling page (big rounded
+> title and summary, five sections as headed text with bullets and bold, the Remember line in a gold callout, three
+> example panels whose cards are real cards and whose answer opens under Show answer in a gold box, the quiz with
+> each option a row that turns gold with a tick when right and grey with a cross when picked wrongly, then a blue
+> Practise this bar and the next chapter), and a searchable Glossary. Cards inside running text are coloured by suit.
+>
 > **December 2026 (owner): Play the hand.** The Train tab opens on a blue `LivingCard`, "Play the hand", with a fanned
 > ace and king and one white capsule (Deal me in, then Play the next hand). The hand screen is always dark on the
 > training background: first the setting (the game line, your seat and cards, the players and how they play), then a

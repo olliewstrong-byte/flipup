@@ -20,6 +20,7 @@ import { brand, gradient, ROUNDED, spacing } from '@/theme';
 import { PANEL_RADIUS } from '../grouped-list';
 import { Icon } from '../icon';
 import type { PerkId } from './perks';
+import { CHAPTERS } from '@train/theory';
 
 /** The screen the pictures are laid out on: an iPhone 17 Pro, in points. */
 const SCREEN_W = 402;
@@ -59,6 +60,8 @@ export function PerkScreen({ id }: { id: PerkId }) {
       return <GamesScreen />;
     case 'review':
       return <ReviewScreen />;
+    case 'theory':
+      return <TheoryScreen />;
     case 'botlab':
       return <BotLabScreen />;
     case 'gold':
@@ -169,6 +172,32 @@ function GoldScreen() {
           onGone={noop}
         />
       </Panel>
+    </Page>
+  );
+}
+
+/** Theory's contents with every chapter open, and a chapter's Remember line. */
+function TheoryScreen() {
+  return (
+    <Page title="Theory">
+      <Heading title="Chapters" detail={`${CHAPTERS.length} chapters`} />
+      <Panel pad={0}>
+        {CHAPTERS.slice(2, 9).map((c, i) => (
+          <View key={c.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: spacing.md, paddingVertical: 12, borderTopWidth: i ? 0.5 : 0, borderColor: EDGE }}>
+            <Icon name="book.fill" size={22} color="#cfe0ff" />
+            <View style={{ flex: 1 }}>
+              <Text style={{ fontSize: 17, fontWeight: '600', color: '#ffffff' }}>{`${c.id}. ${c.title}`}</Text>
+              <Text numberOfLines={1} style={{ fontSize: 15, color: 'rgba(255,255,255,0.7)' }}>
+                {c.summary}
+              </Text>
+            </View>
+          </View>
+        ))}
+      </Panel>
+      <View style={{ padding: spacing.md, borderRadius: 24, backgroundColor: 'rgba(245,183,0,0.12)', borderWidth: 1, borderColor: 'rgba(245,183,0,0.4)', gap: 4 }}>
+        <Text style={{ fontSize: 12, fontWeight: '800', letterSpacing: 0.6, color: brand.gold }}>REMEMBER</Text>
+        <Text style={{ fontSize: 20, fontWeight: '600', color: '#ffffff' }}>{CHAPTERS[2].remember}</Text>
+      </View>
     </Page>
   );
 }

@@ -2,6 +2,7 @@
 // of your decisions were good out of how many, and when. Which hand comes next is the first one you haven't played,
 // in the order they're offered, then the one you played longest ago.
 import { HANDS } from '@train/hands';
+import type { PlayHand } from '@train/hands/play';
 
 import { read, save, useStored } from './storage';
 
@@ -33,12 +34,12 @@ export function noteHandRun(id: string, good: number, of: number): void {
   save(KEY, { ...readHandRuns(), [id]: { good, of, at: Date.now() } });
 }
 
-/** The hand to play next, never `after` itself when there's another. */
-export function nextHandId(runs: Runs, after?: string): string {
-  const fresh = HANDS.find((h) => !runs[h.id] && h.id !== after);
+/** The hand to play next from `pool` (every hand, or a Theory chapter's topics), never `after` itself when there's another. */
+export function nextHandId(runs: Runs, after?: string, pool: readonly PlayHand[] = HANDS): string {
+  const fresh = pool.find((h) => !runs[h.id] && h.id !== after);
   if (fresh) return fresh.id;
-  const oldest = HANDS.filter((h) => h.id !== after).sort((a, b) => (runs[a.id]?.at ?? 0) - (runs[b.id]?.at ?? 0))[0];
-  return (oldest ?? HANDS[0]).id;
+  const oldest = pool.filter((h) => h.id !== after).sort((a, b) => (runs[a.id]?.at ?? 0) - (runs[b.id]?.at ?? 0))[0];
+  return (oldest ?? pool[0] ?? HANDS[0]).id;
 }
 
 /** How many hands you've played and how many decisions you got right over them. */

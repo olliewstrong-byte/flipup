@@ -111,6 +111,7 @@ const WEB = {
   'arrow.down.right.and.arrow.up.left': 'compress',
   'lightbulb.fill': 'lightbulb',
   'book.fill': 'menu_book',
+  'text.book.closed.fill': 'dictionary',
   'square.grid.2x2.fill': 'grid_view',
   'forward.fill': 'fast_forward',
   'arrow.counterclockwise': 'replay',

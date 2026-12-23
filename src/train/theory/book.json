@@ -1,0 +1,2860 @@
+{
+ "chapters": [
+  {
+   "id": 1,
+   "title": "Position",
+   "premium": false,
+   "summary": "Why acting last is a big edge, and why you play more hands the closer you sit to the button.",
+   "topics": [
+    "Pot control",
+    "Hand reading"
+   ],
+   "sections": [
+    {
+     "heading": "The seats at the table",
+     "body": "Every hand, the button (the dealer chip) moves one seat to the left. The two players after it post forced bets called blinds: the small blind and the big blind. At a 6-player table the other seats are, in order: under the gun (first to act before the flop), the hijack, the cutoff and the button. A 9-player table adds three earlier seats before the hijack: under the gun, under the gun plus one, and the lojack. Before the flop, the player under the gun acts first and the big blind acts last. On every street after the flop, the small blind acts first and the button acts last. That order never changes during a hand. So where you sit decides how much you know when it's your turn."
+    },
+    {
+     "heading": "Why acting last is worth so much",
+     "body": "Being in position means acting after your opponent. Being out of position means acting first. In position, you see what your opponent does before you decide. A check usually means they don't love their hand, so you can bet, or check behind and see the next card for free. A bet tells you what it costs before you choose to call, raise or fold. You also have the final say on how big the pot gets: you can keep it small with a medium hand by checking behind, or build it with a strong one. Out of position, you have to commit to a plan before you know what your opponent will do. That makes you easier to bluff and harder to get paid. You'll also face more tough guesses, especially on the river."
+    },
+    {
+     "heading": "Realising your equity",
+     "body": "Equity is your share of the pot if all the cards were dealt out with no more betting. Real hands have more betting, so you don't always get to see every card. Realising your equity means turning that share into chips won. In position, you realise more of it. You can check behind with medium hands to reach a cheap showdown, take free cards with draws, and bet when your opponent shows weakness. Out of position, you realise less. Bets often push you off hands that would have won, and you can't stop your opponent from betting when you check. This is why the same two cards earn more on the button than in the blinds. It's also why many hands are worth calling a raise in position but not out of position."
+    },
+    {
+     "heading": "Play more hands the later you sit",
+     "body": "When you open under the gun at a 6-player table, five players still act after you. The chance that at least one of them holds a very strong hand (Q-Q or better, or A-K) is about 12%. From the button, with only the blinds left, it's about 5%. And on the button you're guaranteed to act last after the flop. Both effects point the same way: open few hands early and many hands late. Strong players open roughly 15% of hands under the gun and around 40% on the button. Position also matters compared with the raiser: if you call someone's raise, you want to act after them on later streets. The big blind is a special case. It already has a chip in the pot and gets a good price, so it defends lots of hands even though it will be out of position."
+    },
+    {
+     "heading": "Playing out of position",
+     "body": "You can't always be in position, so learn to limit the damage. Before the flop, call raises less often out of position. Prefer re-raising your strong hands or folding, so you either take the lead or stay out of trouble. After the flop, keep pots smaller with medium hands, and check more often, including some strong hands. If you only check weak hands, an observant opponent bets every time you check. Mixing in strong hands lets you check-raise and makes your checks harder to attack. Choose hands that make strong, clear hands, like big pairs and big suited cards, over weak offsuit hands that often make second-best pairs. Hands that win small pots and lose big ones are at their worst out of position."
+    }
+   ],
+   "remember": "The later you act, the more hands you can play and the more money you make with each one.",
+   "examples": [
+    {
+     "number": 1,
+     "title": "The same draw, in and out of position",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Button, 9♠ 8♠ (version A); big blind, 9♠ 8♠ (version B)",
+     "opponents": "One opponent in each version",
+     "action": "Version A: you raise to 5 on the button, the small blind folds, and the big blind calls. The pot is 11. Version B: the button raises to 5, the small blind folds, and you call in the big blind. The pot is 11.",
+     "board": "J♦ 7♣ 2♥",
+     "question": "How does position change what you can do with this draw?",
+     "answer": "In version A, the big blind checks to you. You can check behind and see the turn for free, or bet. In version B, you have to act first. You check, and the button bets 8. You can't see the turn without paying, and you should fold.",
+     "why": "Your hand is a gutshot straight draw: only a 10 makes your straight (7-8-9-10-J). There are 4 tens among the 47 cards you can't see, so you hit on the next card about 8.5% of the time (4 ÷ 47). In version B, you must call 8 to win 19 (the 11 in the pot plus the 8 bet), so you need 8 ÷ 27 = about 30%. A gutshot is nowhere near that. In version A, nobody makes you pay. If the turn and river both check through, you see two cards for free and hit a 10 by the river about 16.5% of the time."
+    },
+    {
+     "number": 2,
+     "title": "Small blind against a button raise",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Small blind, A♦ J♣",
+     "opponents": "The button",
+     "action": "Preflop: everyone folds to the button, who raises to 5. You're next, and the big blind is still to act.",
+     "board": "No flop yet",
+     "question": "Call, 3-bet or fold?",
+     "answer": "3-bet (re-raise) to about 22. Most good players rarely just call from the small blind here.",
+     "why": "If you call, you'll act first on every street, and the big blind can still raise or come along and make it a three-way pot. A re-raise ends that problem: often you win the 8 chips already in the pot straight away, and when the button calls, you're playing heads-up with the stronger range. Ace-jack is a good hand against a button range, which is wide, so it's a clear 3-bet. Re-raising also makes up for your bad position, because a bigger pot with fewer players and a stronger range is easier to play out of position."
+    },
+    {
+     "number": 3,
+     "title": "Using the information from acting last",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Button, K♥ 10♥",
+     "opponents": "The big blind",
+     "action": "Preflop: you raise to 5, the small blind folds, and he calls. The pot is 11. Flop K♣ 7♦ 3♠: he checks, you bet 4, and he calls. The pot is 19. Turn 2♥: he checks, and you check behind. River 5♣: he checks.",
+     "board": "K♣ 7♦ 3♠ 2♥ 5♣",
+     "question": "Check behind or bet?",
+     "answer": "Bet small, about 10.",
+     "why": "Acting last gave you two advantages here. On the turn you checked behind to keep the pot small with top pair and a medium kicker, which you can only do safely in position. On the river, his two checks tell you a lot. Most strong hands, like sets and two pair, would often have raised or bet by now, so his range leans towards weaker kings, sevens and small pairs. Many of those call a small bet, and you beat them. Only A-4 and 6-4 make a straight, and they're a tiny part of his range. Out of position, you'd have to bet first without seeing any of this."
+    }
+   ],
+   "quiz": [
+    {
+     "number": 1,
+     "question": "At a 6-player table, which seat acts last on the flop, turn and river?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Small blind"
+      },
+      {
+       "letter": "B",
+       "text": "Big blind"
+      },
+      {
+       "letter": "C",
+       "text": "Under the gun"
+      },
+      {
+       "letter": "D",
+       "text": "Button"
+      }
+     ],
+     "correct": "D",
+     "why": "The button acts last on every street after the flop, which is why it's the best seat at the table."
+    },
+    {
+     "number": 2,
+     "question": "Everyone folds to you at a 6-player table and you hold K♦ 9♣. In a standard opening strategy, where is this hand a raise?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Every seat"
+      },
+      {
+       "letter": "B",
+       "text": "Under the gun and later"
+      },
+      {
+       "letter": "C",
+       "text": "Cutoff and button"
+      },
+      {
+       "letter": "D",
+       "text": "Button only"
+      }
+     ],
+     "correct": "D",
+     "why": "King-nine offsuit is too weak to open with players still to act behind you. On the button only the blinds are left, and you'll have position after the flop, so it becomes a raise."
+    },
+    {
+     "number": 3,
+     "question": "Out of position, why should you check some strong hands as well as weak ones?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Strong hands never need to bet"
+      },
+      {
+       "letter": "B",
+       "text": "If you only check weak hands, observant opponents can bet every time you check"
+      },
+      {
+       "letter": "C",
+       "text": "Checking always wins bigger pots"
+      },
+      {
+       "letter": "D",
+       "text": "It stops your opponent from betting"
+      }
+     ],
+     "correct": "B",
+     "why": "Mixing strong hands into your checks lets you check-raise and makes your checks harder to attack."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "title": "Starting hands and opening ranges",
+   "premium": false,
+   "summary": "Which hands to play from each seat, why, and how to open the betting.",
+   "topics": [
+    "Range thinking",
+    "3-bet bluffing"
+   ],
+   "sections": [
+    {
+     "heading": "Counting starting hands",
+     "body": "There are 169 different starting hands if you ignore exact suits. Each type comes in a set number of ways, called combinations or \"combos\":\n- A pair like 7-7 can be dealt 6 ways.\n- A suited hand like A♠ K♠ can be dealt 4 ways, one per suit.\n- An offsuit hand like A-K with different suits can be dealt 12 ways.\nAltogether there are 1,326 two-card combinations. Combos matter because an opponent is far more likely to hold some offsuit hand than a specific pair. Your own cards change the count too, which is called card removal. If you hold the A♠, only 3 combos of A-A are left instead of 6, and only 12 combos of A-K instead of 16."
+    },
+    {
+     "heading": "What makes a starting hand good",
+     "body": "- **High cards win:** an ace or king high often wins small pots, and top pair with a good kicker (side card) wins bigger ones.\n- **Pairs** start ahead of two unpaired cards and can make three of a kind, called a set.\n- **Suited cards** can make flushes, which adds about 2 to 3% equity: A♠ K♠ wins about 67% against a random hand, A♠ K♦ about 65%.\n- **Connected cards** like 7♠ 6♠ make straights.\nGood hands can also make the nuts, the best possible hand. A suited ace makes the best flush, while a suited 7-2 makes flushes that lose to higher ones. The biggest danger is domination: holding a hand like A-9 against A-J. You share the ace, so you mostly win only when your 9 pairs, and you have only about 26% equity."
+    },
+    {
+     "heading": "Raise or fold, don't limp",
+     "body": "When nobody has entered the pot, the standard play is to raise or fold. Limping means just calling the big blind. Raising lets you win the blinds straight away when everyone folds, and it gives you the lead in the hand when someone calls. A normal opening raise is 2 to 3 big blinds, and 2.5 is common online. Live games often use 3 to 5 big blinds, because players call more. Use the same size with every hand you open from a seat, so the size doesn't give your hand away. If players have limped in front of you, raise bigger. This is called an isolation raise, because you want to play the limper heads-up. A common rule is your normal open plus 1 big blind for each limper."
+    },
+    {
+     "heading": "Opening ranges by seat",
+     "body": "These are sensible ranges for a 6-player cash game with 100 big blinds, when everyone folds to you:\n- **Under the gun (about 15%):** 5-5 and up; all suited aces; K-9 suited and better; Q-10 suited, Q-J suited, J-10 suited, 10-9 suited, 9-8 suited; A-J offsuit and better; K-Q offsuit.\n- **Hijack (about 20%):** add 3-3, 4-4, K-8 suited, Q-9 suited, J-9 suited, 8-7 suited, 7-6 suited, A-10 offsuit, K-J offsuit and Q-J offsuit.\n- **Cutoff (about 26%):** all pairs, more suited hands, A-9 offsuit and better, and K-10, Q-10 and J-10 offsuit.\n- **Button (about 41%):** all pairs, all suited aces and kings, most suited queens, jacks and connectors, every offsuit ace, and K-9, Q-9, J-9, 10-9 and 9-8 offsuit.\nAt a 9-player table, the first seats play tighter, around 10 to 12%. Charts from different sources differ by a few hands."
+    },
+    {
+     "heading": "Facing a raise",
+     "body": "When someone has already raised, play tighter than you'd open, because their range is stronger than a random hand. You have three options. You can fold. You can call, which works best in position or from the big blind. Or you can 3-bet (re-raise), which works best out of position, because a 3-bet often wins the pot straight away and avoids playing a weak position. A 3-bet range can be **linear**: your best hands, like strong pairs, A-K, A-Q and strong suited broadway cards. Use this against players who call 3-bets a lot. Or it can be **polarised**: your best hands plus some bluffs that block strong hands, like A-5 suited. Use this against players who fold to 3-bets often. A typical 3-bet is about 3 times the raise in position and about 4 times out of position."
+    }
+   ],
+   "remember": "Open tight from early seats and wide on the button, always with a raise, and fold hands that are easily dominated.",
+   "examples": [
+    {
+     "number": 1,
+     "title": "Same hand, two seats",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Hijack, A♦ 9♣ (version A); cutoff, A♦ 9♣ (version B)",
+     "opponents": "Unknown players still to act",
+     "action": "Preflop: everyone folds to you.",
+     "board": "No flop yet",
+     "question": "Raise or fold?",
+     "answer": "Fold in the hijack. Raise to 5 in the cutoff.",
+     "why": "From the hijack, four players act after you. When one of them has a better ace, such as A-J, you have only about 26% equity, and you'll often be out of position too. From the cutoff, only three players are left, and the button is the only player who can have position on you. Fewer players behind means fewer dominating hands and more folds. So weak offsuit aces move into your range one seat later."
+    },
+    {
+     "number": 2,
+     "title": "Stealing from the button",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Button, 7♠ 6♠",
+     "opponents": "The small blind and the big blind",
+     "action": "Preflop: everyone folds to you.",
+     "board": "No flop yet",
+     "question": "Raise or fold?",
+     "answer": "Raise to 5.",
+     "why": "You risk 5 to win the 3 chips in the blinds. That shows an instant profit if both blinds fold more than 5 ÷ 8 = about 62% of the time, before you count your cards at all. When they don't fold, you have a suited connector that can make straights and flushes, and you'll act last on every street. Against two blinds who rarely re-raise, you could profitably open even wider than this."
+    },
+    {
+     "number": 3,
+     "title": "Defending the big blind",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Big blind, 9♥ 7♥",
+     "opponents": "The button, who opens a wide range",
+     "action": "Preflop: everyone folds to the button, who raises to 5. The small blind folds.",
+     "board": "No flop yet",
+     "question": "Call or fold?",
+     "answer": "Call.",
+     "why": "The pot is 8 (5 + 1 + 2). You call 3 more to win 8, so you need 3 ÷ 11 = about 27% equity. Against a button opening range, nine-seven suited has about 39% equity. You'll be out of position, so you won't realise all of that, but there's plenty of room above 27%. Suited, connected hands also make straights and flushes that can win big pots. That helps make up for playing out of position."
+    }
+   ],
+   "quiz": [
+    {
+     "number": 1,
+     "question": "How many ways can you be dealt a specific pair, such as 8-8?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "4"
+      },
+      {
+       "letter": "B",
+       "text": "6"
+      },
+      {
+       "letter": "C",
+       "text": "12"
+      },
+      {
+       "letter": "D",
+       "text": "16"
+      }
+     ],
+     "correct": "B",
+     "why": "There are four eights, and six different ways to pick two of them."
+    },
+    {
+     "number": 2,
+     "question": "At a 6-player table, everyone folds to you under the gun and you hold K♣ J♦. What's the standard play?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Raise"
+      },
+      {
+       "letter": "B",
+       "text": "Limp"
+      },
+      {
+       "letter": "C",
+       "text": "Fold"
+      }
+     ],
+     "correct": "C",
+     "why": "King-jack offsuit is often dominated by the hands that call or re-raise an early raise, like A-K, A-J and K-Q. It becomes an open from the hijack onwards."
+    },
+    {
+     "number": 3,
+     "question": "Against a player who calls almost every 3-bet, which 3-bet range is best?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "A linear range of your strongest hands"
+      },
+      {
+       "letter": "B",
+       "text": "A polarised range with many bluffs"
+      },
+      {
+       "letter": "C",
+       "text": "Only bluffs"
+      },
+      {
+       "letter": "D",
+       "text": "Never 3-bet"
+      }
+     ],
+     "correct": "A",
+     "why": "Bluffs only work when players fold. Against someone who calls a lot, 3-bet hands that are ahead of the hands they call with."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "title": "Pot odds and equity",
+   "premium": true,
+   "summary": "Work out the price of a call and compare it with how often you'll win.",
+   "topics": [
+    "Pot odds",
+    "Pricing out draws"
+   ],
+   "sections": [
+    {
+     "heading": "Equity: your share of the pot",
+     "body": "Equity is how often your hand would win if all the remaining cards were dealt with no more betting. If you have 40% equity in a 100-chip pot, your hand is \"worth\" about 40 of those chips on average. You almost never know your opponent's exact cards, so you work out your equity against the whole group of hands they could have. This group is called their range. A hand can be in great shape against some of their hands and terrible against others. What matters is the mix. Equity also changes with every card. A flush draw might have about 35% on the flop, jump to 100% when the flush card comes, or drop to nothing when the river misses."
+    },
+    {
+     "heading": "Pot odds: the price of a call",
+     "body": "Pot odds tell you how much equity you need to call profitably. Divide the amount you have to call by the total pot after your call. If the pot is 100 and your opponent bets 50, you call 50 to win 150, so the total pot after your call is 200. You need 50 ÷ 200 = 25%. Common bet sizes give these prices:\n- A third of the pot: you need 20%.\n- Half the pot: you need 25%.\n- Two-thirds of the pot: you need about 29%.\n- The size of the pot: you need about 33%.\n- Twice the pot: you need 40%.\nSome players say prices as odds. \"3 to 1\" means you win 3 for every 1 you pay, so you need 1 ÷ (3 + 1) = 25%."
+    },
+    {
+     "heading": "Expected value",
+     "body": "Expected value, or EV, is the average result of a decision if you made it many times. Suppose you call 20 into a pot that will be 60 after your call, and you win 40% of the time. You win 60 chips 40% of the time and nothing the other 60%. Each time, you've paid 20. So your average return is 0.4 × 60 − 20 = +4 chips per call. If your equity is higher than the price, the call has positive EV. Check which cards your call actually buys, though. When the money is all in, one call sees every remaining card. With more betting to come, a flop call only guarantees the turn. Good decisions sometimes lose and bad ones sometimes win, so judge by EV, not results."
+    },
+    {
+     "heading": "Implied odds",
+     "body": "Implied odds are the extra chips you expect to win later when you hit your hand. They let you call with less equity than the price asks for. Here's how to work out how much extra you need: divide the call by your chance of hitting, then subtract the pot after your call. Say the pot is 20, your opponent bets 10, and you have a gutshot with one card to come: 4 outs from 46 cards, about 8.7%. 10 ÷ 0.087 is about 115, and the pot after your call is 40, so you need to win about 75 more on average when you hit. That's only realistic when your opponent has the chips, the draw is well hidden, and they'll pay you off. When someone is all in, there are no implied odds."
+    },
+    {
+     "heading": "Reverse implied odds and realising equity",
+     "body": "Reverse implied odds are the opposite: when you hit your hand but still lose a big pot. Low flush draws can lose to bigger flushes. A straight card can also complete your opponent's flush, and the low end of a straight can lose to a higher one. If many of your outs are like that, the pot gets bigger exactly when you're behind. Equity can also be hard to collect. A hand with 30% equity out of position, facing more bets, often has to fold before the river and wins less than 30% of the pot. That's why weak offsuit hands that are often dominated, like 9-5 offsuit, should fold even when the price looks cheap. Equity you can't realise isn't worth paying for."
+    }
+   ],
+   "remember": "Call when your equity is bigger than the price, and only count extra winnings later when your opponent has chips left and will really pay you.",
+   "examples": [
+    {
+     "number": 1,
+     "title": "The nut flush draw facing an all-in",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 50 chips (25 big blinds)",
+     "you": "Big blind, A♠ 4♠",
+     "opponents": "The button, who holds a strong king (A♦ K♣)",
+     "action": "Preflop: the button raises to 5, the small blind folds, and you call. The pot is 11. Flop K♠ 9♦ 2♠: you check, the button bets 4, and you call. The pot is 19. Turn 7♣: you check, and the button goes all in for his last 41.",
+     "board": "K♠ 9♦ 2♠ 7♣",
+     "question": "Call or fold?",
+     "answer": "Fold.",
+     "why": "You call 41 to win 60 (the 19 in the pot plus his 41), so you need 41 ÷ 101 = about 41%. You have the nut flush draw: any of the 9 remaining spades gives you the best possible flush. An ace makes a pair of aces, but he'd make two pair, so aces don't help. That's 9 outs from 46 unseen cards: about 20%. He's all in, so there's no money to win later to make up the gap. Calling would lose about 21 chips on average (0.2 × 101 − 41)."
+    },
+    {
+     "number": 2,
+     "title": "Same kind of draw, but now the price is right",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 50 chips (25 big blinds)",
+     "you": "Button, K♥ Q♥",
+     "opponents": "The big blind, a solid player who only check-raises all in with top pair or better",
+     "action": "Preflop: you raise to 5, the small blind folds, and the big blind calls. The pot is 11. Flop: the big blind checks, you bet 6, and the big blind check-raises all in for his last 45.",
+     "board": "J♥ 7♥ 2♣",
+     "question": "Call or fold?",
+     "answer": "Call.",
+     "why": "You call 39 more to win a pot of 62 (the 11 already there, your 6 and his 45), so you need 39 ÷ 101 = about 39%. Here both remaining cards come for this one call. Against his jacks, you have the flush draw (9 hearts) plus a king or queen for a better pair (6 more cards): 15 outs. Against two pair and sets, only your flush cards help. Against his whole range, your equity is about 47%, so it's a call. If he only ever did this with sets and two pair, your equity would drop to about 31% and you should fold."
+    },
+    {
+     "number": 3,
+     "title": "Calling for implied odds",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Button, 5♣ 5♦",
+     "opponents": "The cutoff, who has 200 chips",
+     "action": "Preflop: the cutoff raises to 5. You're next.",
+     "board": "No flop yet",
+     "question": "Is calling to try to flop a set worth it?",
+     "answer": "Yes, call.",
+     "why": "You'll flop a set or better about 12% of the time, roughly 1 time in 8.5. Using the implied odds method: 5 ÷ 0.12 is about 42, and the pot after your call is 13 (his 5, the blinds' 3 and your 5). So you need to win about 29 more on average each time you hit. With 195 chips behind and a set that's very hard to spot, that's realistic, and you'll also win some pots without a set. A common rule of thumb is that set-mining needs stacks of at least 15 to 20 times the call. Against a short stack with 30 chips, it would be a fold."
+    }
+   ],
+   "quiz": [
+    {
+     "number": 1,
+     "question": "The pot is 100 and your opponent bets 50. How much equity do you need to call?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "20%"
+      },
+      {
+       "letter": "B",
+       "text": "25%"
+      },
+      {
+       "letter": "C",
+       "text": "33%"
+      },
+      {
+       "letter": "D",
+       "text": "50%"
+      }
+     ],
+     "correct": "B",
+     "why": "You call 50 to win 150, so you need 50 ÷ 200, which is 25%."
+    },
+    {
+     "number": 2,
+     "question": "You're getting 3 to 1 on a call. How much equity do you need?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "20%"
+      },
+      {
+       "letter": "B",
+       "text": "25%"
+      },
+      {
+       "letter": "C",
+       "text": "33%"
+      },
+      {
+       "letter": "D",
+       "text": "75%"
+      }
+     ],
+     "correct": "B",
+     "why": "You pay 1 to win 3, so the total is 4 shares and you need 1 of them: 1 ÷ 4 = 25%."
+    },
+    {
+     "number": 3,
+     "question": "On the turn you have a flush draw with 9 outs and no other way to win. Your opponent goes all in for the size of the pot. What should you do?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Call: a flush draw is always worth it"
+      },
+      {
+       "letter": "B",
+       "text": "Fold: you have about 20% and need about 33%"
+      },
+      {
+       "letter": "C",
+       "text": "Call: you'll hit about 35% of the time"
+      }
+     ],
+     "correct": "B",
+     "why": "With one card to come, 9 outs from 46 unseen cards is about 20%. The 35% figure is for two cards, but only one is left. No more betting can happen, so there are no implied odds."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "title": "Outs and drawing hands",
+   "premium": true,
+   "summary": "Count your outs correctly, and turn them into a percentage at the table.",
+   "topics": [
+    "Semi-bluffing",
+    "Pot odds",
+    "Pricing out draws"
+   ],
+   "sections": [
+    {
+     "heading": "What an out is",
+     "body": "An out is a card that would give you the best hand. A draw is a hand that needs one or more cards to improve, usually to a straight or a flush. To count outs:\n1. Decide what your opponent probably has.\n2. Count the cards that improve you to a hand that beats it.\n3. Count each card only once, even if it improves you in two ways. If the 10♥ gives you both a straight and a flush, it's still one out.\nOuts only make sense against a hand or range, never on their own. The same nine hearts are 9 outs against top pair, fewer against a set that can make a full house, and zero against a bigger flush draw. When you're unsure, count the clean outs and give doubtful ones half value."
+    },
+    {
+     "heading": "Common draws and their outs",
+     "body": "- Flush draw: four cards of one suit, with at least one in your hand. 9 outs.\n- Open-ended straight draw: four cards in a row that can be completed at either end, like 8-7 on 6-5-K (a 9 or a 4). 8 outs.\n- Gutshot: you need one rank in the middle, like K-Q on J-9-3 (a 10). 4 outs.\n- Double gutshot: two different inside cards both work, like 9-7 on J-8-5 (a 10 or a 6). 8 outs.\n- Flush draw plus open-ended straight draw: 15 outs.\n- Flush draw plus gutshot: 12 outs.\n- Two overcards: both your cards are higher than every card on the board. Up to 6 outs, if pairing one would win.\n- A pocket pair hoping for a set: 2 outs.\nTwo draws at once make a combo draw, which is often a favourite even against a made hand."
+    },
+    {
+     "heading": "From outs to a percentage",
+     "body": "After the flop you can't see 47 cards. After the turn you can't see 46. With one card to come, your chance is your outs divided by 46 (or 47). A quick shortcut is outs × 2. When the money is all in on the flop, so you'll see both the turn and river, use outs × 4. For more than 8 outs, × 4 runs high: subtract one point for each out above 8. Some exact figures from the flop to the river:\n- 4 outs: about 16.5%\n- 8 outs: about 31.5%\n- 9 outs: about 35%\n- 12 outs: about 45%\n- 15 outs: about 54%\nOnly use the two-card figures when you're sure to see both cards, usually because someone is all in. Otherwise the turn bet decides whether you see the river."
+    },
+    {
+     "heading": "When outs aren't really outs",
+     "body": "Dirty outs are cards that improve your hand but still lose. Take 8♣ 7♣ on 6♠ 5♠ K♦ against A♠ K♠. You have 8 straight cards, but the 4♠ and 9♠ also give him the nut flush. That leaves 6 clean outs, and your equity is only about 20%. Against a set, a flush draw can lose to a full house: A♥ 4♥ on 9♥ 7♣ 2♥ has about 46% against K-Q but only about 26% against 9-9. A low flush draw can lose to a higher one. On a paired board, your flush may lose to a full house. Before trusting your outs, ask whether the cards you want also help the hands that beat you."
+    },
+    {
+     "heading": "Backdoor draws and playing draws",
+     "body": "A backdoor draw needs two more cards, like three cards to a flush on the flop. A backdoor flush draw gets there about 4% of the time ((10 ÷ 47) × (9 ÷ 46)). Many players count it as roughly one extra out. Backdoor draws also give you good turn cards to keep betting on. Draws can be played two ways:\n- Passively, by calling, when the price and your implied odds are good enough.\n- Aggressively, by betting or raising, which is called semi-bluffing.\nA semi-bluff wins when your opponent folds straight away, and it can still win when you hit. That's why strong draws often prefer to bet: they have two ways to win. Weak draws with few outs usually prefer to call cheaply or fold."
+    }
+   ],
+   "remember": "Count only the cards that really win, count each one once, and use × 2 for one card or × 4 for two.",
+   "examples": [
+    {
+     "number": 1,
+     "title": "Counting a monster draw",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Button, J♥ 10♥",
+     "opponents": "The cutoff, who has an overpair (K♠ K♦)",
+     "action": "Preflop: the cutoff raises to 5, you call, and the blinds fold. The pot is 13. Flop: the cutoff bets 8.",
+     "board": "9♥ 8♣ 2♥",
+     "question": "How many outs do you have, and how strong is your draw?",
+     "answer": "15 outs. You're a slight favourite to win by the river.",
+     "why": "Any of the 9 remaining hearts gives you a flush. A queen or a 7 gives you a straight (8-9-10-J-Q or 7-8-9-10-J): that's 8 cards, but the Q♥ and 7♥ are already counted as hearts, so add 6. 9 + 6 = 15. That's about 32% on the turn alone (15 ÷ 47) and about 56% by the river against these exact kings. Because you're ahead even against an overpair, raising to get all the money in is a strong option."
+    },
+    {
+     "number": 2,
+     "title": "Overcards aren't always outs",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Big blind, A♣ Q♣",
+     "opponents": "The button",
+     "action": "Preflop: the button raises to 5, the small blind folds, and you call. The pot is 11. Flop: you check, and the button bets 8.",
+     "board": "8♥ 7♦ 2♠",
+     "question": "How many outs do you have?",
+     "answer": "It depends on his hand: up to 6 against one pair, almost none against two pair or a set.",
+     "why": "Against a hand like 9-7 (middle pair), an ace or a queen gives you a better pair: 3 aces + 3 queens = 6 outs. That's about 20% by the river. Against 8-7 (two pair), pairing your ace or queen still loses, and your equity is only about 3%. You also need 8 ÷ 27 = about 30% to call this bet, and you won't get to see both cards for one price. So overcards alone are usually a fold to a bet this size."
+    },
+    {
+     "number": 3,
+     "title": "Twelve outs on the turn",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Button, Q♠ J♠",
+     "opponents": "The cutoff, who has top pair (K♦ 8♥)",
+     "action": "Preflop: the cutoff raises to 5, you call, and the blinds fold. The pot is 13. Flop K♠ 9♦ 4♠: the cutoff bets 9, and you call. The pot is 31. Turn 6♣: the cutoff bets 15.",
+     "board": "K♠ 9♦ 4♠ 6♣",
+     "question": "Call or fold?",
+     "answer": "Call.",
+     "why": "You call 15 to win 46, so you need 15 ÷ 61 = about 25%. Your flush draw has 9 outs, and a 10 also makes your straight (9-10-J-Q-K). The 10♠ is already counted, so that adds 3 more: 12 outs. 12 ÷ 46 is about 26%, slightly more than you need, and you can win more on the river when you hit. If he held the A♠, your flush cards would be dirty, and the call would get much worse."
+    }
+   ],
+   "quiz": [
+    {
+     "number": 1,
+     "question": "You hold 8♦ 7♦ and the flop is 6♠ 5♣ K♥. What draw do you have?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "A gutshot: 4 outs"
+      },
+      {
+       "letter": "B",
+       "text": "An open-ended straight draw: 8 outs"
+      },
+      {
+       "letter": "C",
+       "text": "A flush draw: 9 outs"
+      },
+      {
+       "letter": "D",
+       "text": "No draw"
+      }
+     ],
+     "correct": "B",
+     "why": "A 9 makes 5-6-7-8-9 and a 4 makes 4-5-6-7-8. That's two ranks of four cards each."
+    },
+    {
+     "number": 2,
+     "question": "You hold A♥ 5♥ and the board on the turn is K♥ 9♥ 3♣ 2♦. How many cards give you a flush or a straight?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "9"
+      },
+      {
+       "letter": "B",
+       "text": "11"
+      },
+      {
+       "letter": "C",
+       "text": "12"
+      },
+      {
+       "letter": "D",
+       "text": "13"
+      }
+     ],
+     "correct": "C",
+     "why": "There are 9 hearts left, and a 4 makes the straight A-2-3-4-5. The 4♥ is already counted, so that's 9 + 3 = 12."
+    },
+    {
+     "number": 3,
+     "question": "You hold 8♣ 7♣ on 6♠ 5♠ K♦, and you're sure your opponent has a spade flush draw. How many clean outs does your straight draw have?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "8"
+      },
+      {
+       "letter": "B",
+       "text": "6"
+      },
+      {
+       "letter": "C",
+       "text": "4"
+      },
+      {
+       "letter": "D",
+       "text": "9"
+      }
+     ],
+     "correct": "B",
+     "why": "A 4 or a 9 makes your straight, but the 4♠ and 9♠ also give him a flush, so only 6 cards are clean."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "title": "Thinking in ranges",
+   "premium": true,
+   "summary": "Stop guessing one hand. Picture every hand they'd play this way, and narrow it down.",
+   "topics": [
+    "Range thinking",
+    "Hand reading",
+    "Range advantage"
+   ],
+   "sections": [
+    {
+     "heading": "One hand is a guess, a range is a plan",
+     "body": "Putting someone on one exact hand (\"he has ace-king\") is almost always wrong, and it leads to bad calls and bad folds. Good players think about a range instead: every hand the opponent could have played this way so far. It helps to sort a range into groups:\n- **Strong value hands** that want to build the pot.\n- **Medium hands** that want to reach showdown cheaply.\n- **Draws** that want to see more cards.\n- **Air**: hands with nothing, which can only win by bluffing.\nThen ask two questions. How does my hand do against the whole range? And what will each group do if I bet, check or raise? A decision is good when it works against the whole range, even if it loses to one particular hand."
+    },
+    {
+     "heading": "Start before the flop",
+     "body": "A range starts with the first action. A player who raises from under the gun has a fairly tight range of strong hands. A player who raises on the button has a much wider one. A player who just calls a raise usually doesn't have the very best hands like A-A, K-K or A-K, because most players re-raise those. A player who re-raises (3-bets) has a stronger range again, and a 4-bet from a cautious player is often only the very top hands. The type of player matters as much as the seat. Many recreational players open the same hands from every seat, limp with medium hands, and only raise their best ones. Watch the showdowns, because each one shows you a hand they chose to play."
+    },
+    {
+     "heading": "Narrow it street by street",
+     "body": "Every action removes some hands and keeps others. For each hand in their range, ask: would they really play it this way? A check usually means they don't have their strongest hands, though some players check strong hands to trap. A call keeps medium hands and draws: good enough to continue, not strong enough to raise. A raise shows strong hands, plus some draws that like to apply pressure. A range with few or no very strong hands left is called **capped**. A range of only very strong hands and bluffs, with few medium hands, is called **polarised**. By the river, a range that started with hundreds of combinations might contain only a few types of hand."
+    },
+    {
+     "heading": "Count the combinations",
+     "body": "Not every hand in a range is equally likely, so weigh them by combinations:\n- A pair can be dealt 6 ways, 3 if one of its cards is on the board, and 1 if two are gone. So sets are rare.\n- An unpaired hand like A-K can be dealt 16 ways, but 12 if a king is on the board.\n- For two pair or a specific hand, multiply the unseen cards of each rank. With a K and a J on the board, K-J can be dealt 3 × 3 = 9 ways.\n- Only 4 of every 16 combinations of a hand are suited, and fewer once suits appear on the board.\nYour own cards count too. A card in your hand is one they can't have, which is called a blocker."
+    },
+    {
+     "heading": "Your range matters too",
+     "body": "Your opponent is reading you the same way. Ask what your actions say about your hand. If you raised before the flop and the board is A-K-3, you have far more aces and kings than a player who just called. Having more strong hands on a board than your opponent is called a range advantage. It's a big reason why the same bet can be good on one flop and bad on another. Think about which hands you would play the same way. If you only ever bet big with the nuts, observant players will fold to your big bets and call your small ones. Playing several kinds of hand the same way keeps you hard to read."
+    }
+   ],
+   "remember": "Never put your opponent on one hand: picture the whole group of hands they'd play this way, and cut it down with every action.",
+   "examples": [
+    {
+     "number": 1,
+     "title": "What's left by the river",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Button, A♦ J♠",
+     "opponents": "The big blind, a solid player",
+     "action": "Preflop: you raise to 5, the small blind folds, and the big blind calls. The pot is 11. Flop J♥ 7♣ 3♦: the big blind checks, you bet 4, and he calls. The pot is 19. Turn 2♠: the big blind checks, you bet 12, and he calls. The pot is 43. River 2♣: the big blind checks.",
+     "board": "J♥ 7♣ 3♦ 2♠ 2♣",
+     "question": "Which hands does he still have, and should you bet?",
+     "answer": "Mostly weaker jacks and middle pairs. Bet small for value, around 15.",
+     "why": "A solid player usually check-raises his strongest hands, like sets and two pair, on the flop or turn, so most of those are gone. Calling twice keeps hands like K-J, Q-J, J-10, J-9 and pairs like 8-8 to 10-10. You beat every one of them, and the river 2♣ changes nothing. A small bet of about a third of the pot gives those hands an easy call. You still lose to the few strong hands he slow-played, but they're a small part of what's left."
+    },
+    {
+     "number": 2,
+     "title": "Counting the hands that beat you",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Big blind, A♠ K♥",
+     "opponents": "A tight player under the gun. His opening range: pairs 5-5 and up; suited aces; K-9 suited and better; Q-10 suited and better; J-10 suited; 10-9 suited; 9-8 suited; A-J offsuit and better; K-Q offsuit.",
+     "action": "Preflop: under the gun raises to 5, and everyone folds to you. You call (re-raising is also fine). The pot is 11. Flop: you check, and he bets 6.",
+     "board": "K♠ 8♦ 3♣",
+     "question": "How worried should you be about a set or an overpair?",
+     "answer": "Not very. Only a handful of his hands beat you, and many more lose to you.",
+     "why": "Kings: one king is on the board and you hold another, so K-K can only be dealt 1 way. Eights: one is on the board, so 8-8 can be dealt 3 ways. Aces: you hold one, so A-A can be dealt 3 ways. That's 7 combinations that beat you. A-K splits the pot (6 ways). You beat K-Q (8 ways), K-J, K-10 and K-9 suited (6 ways), 9-9 to Q-Q (24 ways) and 5-5 to 7-7 (18 ways). Your cards also act as blockers, cutting down his K-K and A-A."
+    },
+    {
+     "number": 3,
+     "title": "The same hand against two different ranges",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Button, Q♠ Q♥",
+     "opponents": "Under the gun, a very tight player",
+     "action": "Preflop: under the gun raises to 5. You 3-bet to 16, the blinds fold, and he goes all in for 200.",
+     "board": "No flop yet",
+     "question": "Call or fold?",
+     "answer": "Against a player who only does this with A-A, K-K and A-K, fold. If he'd also shove J-J, 10-10 or A-Q suited, call.",
+     "why": "You call 184 more to win a final pot of 403 (his 200, your 200 and the 3 in the blinds), so you need about 46%. A-A, K-K and A-K make up 28 combinations. Against them, queens have only about 40%: you're far behind the 12 combos of aces and kings and only slightly ahead of A-K. Add J-J, 10-10 and A-Q suited (14 more combos, since you hold two queens) and your equity rises to about 53%. Your hand didn't change. Only his range did."
+    }
+   ],
+   "quiz": [
+    {
+     "number": 1,
+     "question": "No ace or king is visible anywhere. How many ways can a player be dealt A-K?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "4"
+      },
+      {
+       "letter": "B",
+       "text": "12"
+      },
+      {
+       "letter": "C",
+       "text": "16"
+      },
+      {
+       "letter": "D",
+       "text": "24"
+      }
+     ],
+     "correct": "C",
+     "why": "Each of the 4 aces can go with each of the 4 kings: 4 × 4 = 16. Four of those are suited and twelve are offsuit."
+    },
+    {
+     "number": 2,
+     "question": "The flop is K♦ 9♣ 4♠. How many ways can a player hold K-9 (two pair)?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "3"
+      },
+      {
+       "letter": "B",
+       "text": "6"
+      },
+      {
+       "letter": "C",
+       "text": "9"
+      },
+      {
+       "letter": "D",
+       "text": "16"
+      }
+     ],
+     "correct": "C",
+     "why": "Three kings and three nines are unseen, so there are 3 × 3 = 9 ways."
+    },
+    {
+     "number": 3,
+     "question": "A solid player just calls your preflop raise instead of re-raising. What does that usually tell you about their range?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "It's full of A-A and K-K"
+      },
+      {
+       "letter": "B",
+       "text": "It's capped: it rarely holds the very strongest hands"
+      },
+      {
+       "letter": "C",
+       "text": "It's pure bluffs"
+      },
+      {
+       "letter": "D",
+       "text": "It tells you nothing"
+      }
+     ],
+     "correct": "B",
+     "why": "Most players re-raise their best hands before the flop, so a call leaves medium-strength hands: pairs, suited cards and broadway cards."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "title": "Board texture",
+   "premium": true,
+   "summary": "Read the flop: is it dry or wet, and which player does it help most?",
+   "topics": [
+    "Range advantage",
+    "Paired boards"
+   ],
+   "sections": [
+    {
+     "heading": "Dry, wet, static and dynamic",
+     "body": "Board texture describes how the community cards fit together. A dry board has unconnected cards of different suits, like K♠ 7♦ 2♣. A wet board has connected cards, cards of the same suit, or both, like 9♥ 8♥ 7♣, so straights, flushes, two pairs and draws are all possible. A second idea is how much the board can change. A **static** board keeps the same best hand on most turns and rivers: on K♠ 7♦ 2♣, very few cards change much. A **dynamic** board can change on lots of cards. Even a dry-looking low board like 7♠ 4♦ 2♣ is dynamic, because many turn cards make new straights, overpairs or two pairs. Wet boards are almost always dynamic."
+    },
+    {
+     "heading": "How texture changes your hand's value",
+     "body": "On a dry, static board, hands are often \"way ahead or way behind\". An overpair is in great shape against almost everything, and the hands it beats rarely have more than a few outs. On a wet board, the same overpair runs into straights and sets more often, and even the hands it beats often have 8 to 15 outs. This affects how you play your strong hands. On static boards they can afford to slow down, because free cards rarely hurt. On dynamic boards they usually want to bet now, while worse hands and draws will still pay. Medium hands are hardest to play on wet boards, because many turn and river cards are bad for them and they can't stand big bets."
+    },
+    {
+     "heading": "Range advantage and nut advantage",
+     "body": "Each player's range connects with different boards. High boards with aces and kings usually favour the preflop raiser, who has more A-A, K-K, A-K and big broadway hands. Low, connected boards like 6-5-4 usually favour the caller, especially the big blind, who defends many small and connected hands. Look for two kinds of advantage. A **range advantage** means more equity overall. A **nut advantage** means more of the very strongest hands. The nut advantage often matters more, because it decides who can bet big and raise. Equity alone isn't enough, though. If your bets get called mostly by hands that beat you, a small lead in equity doesn't make betting profitable."
+    },
+    {
+     "heading": "Paired and monotone boards",
+     "body": "A paired board, like K♦ 7♣ 7♠, is usually dry. Three of a kind needs one of the two remaining sevens, so it's rare, and there are few draws. Which card is paired matters. On K-K-6, the preflop raiser has more kings. On a low paired board like J-6-6, the big blind usually holds more sixes, because it defends hands like 7-6, 6-5 and A-6 suited that early raisers fold. A monotone board has three cards of one suit, like Q♠ 8♠ 3♠. A flush is already possible, and any hand with one card of that suit has a draw. Players usually bet smaller and less often on monotone flops. When a fourth card of the suit arrives on the turn, bets become more polarised: very strong hands bet big, and most others check."
+    },
+    {
+     "heading": "What it means for your betting",
+     "body": "Texture is one of the main things that decides how often and how big you bet. On dry, static boards that favour you, betting often with a small size works well: your opponent can't call with much, and your strong hands are rarely in danger. On boards that favour your opponent, check more and bet more selectively. On wet, dynamic boards, bet bigger with the hands that want to charge draws, and check more of the medium hands. \"Always bet big on wet boards\" isn't a reliable rule. A big bet also folds out the weaker hands you'd like to get value from. Ask one question before betting: when they call, will my hand still usually be ahead?"
+    }
+   ],
+   "remember": "Before you bet, ask two things: how wet is this board, and which of you does it help more?",
+   "examples": [
+    {
+     "number": 1,
+     "title": "The same overpair on a dry and a wet flop",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Button, Q♠ Q♣",
+     "opponents": "The big blind, who defends a wide range of hands",
+     "action": "Preflop: you raise to 5, the small blind folds, and the big blind calls. The pot is 11. Flop: the big blind checks to you.",
+     "board": "Version A: 8♦ 4♣ 2♠. Version B: 9♥ 8♥ 7♣.",
+     "question": "How safe is your overpair on each flop?",
+     "answer": "Very safe on 8-4-2. Much more vulnerable on 9-8-7.",
+     "why": "Against a typical big blind calling range, queens have about 83% equity on 8♦ 4♣ 2♠, and only about 65% on 9♥ 8♥ 7♣. On the wet flop, hands like J-10 and 6-5 have already made straights. Sets and two pairs are possible, and lots of hands have flush or straight draws with 8 to 15 outs. On the dry flop, almost every hand that's behind needs runner-runner help or has only a few outs. So on 8-4-2 you can bet small or even check, while on 9-8-7 you want to bet bigger and charge the draws."
+    },
+    {
+     "number": 2,
+     "title": "Which player the flop helps",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Button (you raised before the flop), Q♣ J♣",
+     "opponents": "The big blind, who called",
+     "action": "Preflop: you raise to 5 (your button range is wide), the small blind folds, and the big blind calls (he re-raises his best hands, so his calling range is wide but has few of the very best hands). The pot is 11. Flop: the big blind checks.",
+     "board": "Version A: A♦ K♠ 3♣. Version B: 6♣ 5♦ 4♠.",
+     "question": "Which player does each flop favour, and what should you do with queen-jack?",
+     "answer": "A-K-3 favours you, so bet small: you have a gutshot to the best possible straight (a 10) and a backdoor flush draw. 6-5-4 favours the big blind, so check behind with your two overcards.",
+     "why": "On A-K-3, your range has about 56% equity against his, and more of the strongest hands: roughly 29 combinations of two pair or better against his 14. He'd have re-raised many A-A, K-K and A-K hands, so he holds fewer of them. On 6-5-4, the ranges are about even (around 50% each). But he has about 16 combinations of straights to your 4, because he defends hands like 8-7 offsuit that you wouldn't open. So you can bet often on A-K-3, and should check more often on 6-5-4."
+    },
+    {
+     "number": 3,
+     "title": "A low paired board from the big blind",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Big blind, 7♠ 6♠",
+     "opponents": "Under the gun, a tight player. His opening range: pairs 5-5 and up; suited aces; K-9 suited and better; Q-10 suited and better; J-10 suited; 10-9 suited; 9-8 suited; A-J offsuit and better; K-Q offsuit.",
+     "action": "Preflop: under the gun raises to 5, everyone folds to you, and you call. The pot is 11. Flop: you check, and he bets 3.",
+     "board": "J♣ 6♦ 6♥",
+     "question": "Call or check-raise?",
+     "answer": "Check-raise, to about 12.",
+     "why": "You have three sixes, and this board suits your range far better than his. With your 6♠ and the two on the board, he can't have 6-6, and A♣ 6♣ is his only possible six. Only that hand and his 3 combos of J-J beat you, out of about 169 combos in his range, and your equity is about 92%. Meanwhile he has plenty of hands that can pay: 18 combos of queens, kings and aces, and lots of jacks like A-J, K-J, Q-J and J-10. Raising now builds the pot while those hands will happily continue."
+    }
+   ],
+   "quiz": [
+    {
+     "number": 1,
+     "question": "Which of these flops is the wettest?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "K♠ 7♦ 2♣"
+      },
+      {
+       "letter": "B",
+       "text": "Q♥ J♥ 10♣"
+      },
+      {
+       "letter": "C",
+       "text": "A♠ A♦ 4♣"
+      },
+      {
+       "letter": "D",
+       "text": "8♣ 3♦ 3♥"
+      }
+     ],
+     "correct": "B",
+     "why": "Queen-jack-ten is connected and two-suited. Straights are already possible, and there are lots of straight and flush draws."
+    },
+    {
+     "number": 2,
+     "question": "The button raised and the big blind called. Which flop favours the big blind most?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "A♠ K♦ 7♣"
+      },
+      {
+       "letter": "B",
+       "text": "7♠ 6♠ 5♦"
+      },
+      {
+       "letter": "C",
+       "text": "K♥ Q♣ 2♦"
+      },
+      {
+       "letter": "D",
+       "text": "A♣ Q♦ 3♠"
+      }
+     ],
+     "correct": "B",
+     "why": "Low, connected boards hit the big blind's many small and connected hands. High boards favour the raiser's big cards."
+    },
+    {
+     "number": 3,
+     "question": "What's the difference between a range advantage and a nut advantage?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "They mean the same thing"
+      },
+      {
+       "letter": "B",
+       "text": "A range advantage is more equity overall; a nut advantage is more of the very strongest hands"
+      },
+      {
+       "letter": "C",
+       "text": "A nut advantage only matters preflop"
+      },
+      {
+       "letter": "D",
+       "text": "A range advantage means you hold the nuts"
+      }
+     ],
+     "correct": "B",
+     "why": "You can be ahead on average but hold fewer of the strongest hands, and the player with more strong hands is the one who can bet big and raise."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "title": "Bet sizing",
+   "premium": true,
+   "summary": "Choose how much to bet by asking which hands you want to call and which you want to fold.",
+   "topics": [
+    "Value sizing",
+    "Reading bet sizes",
+    "Overbets",
+    "Pricing out draws"
+   ],
+   "sections": [
+    {
+     "heading": "Every bet has a job",
+     "body": "Before you choose a size, decide what the bet is for:\n- A **value bet** wants worse hands to call.\n- A **bluff** wants better hands to fold.\n- A **protection bet** wants hands with outs to fold or pay a bad price. This is also called denying equity.\nIf you can't name the worse hands that will call, or the better hands that will fold, think about checking instead. The size is just the tool. Start from your opponent's range: what do they have, and how will each part of it react to a small, medium or big bet? A size that's perfect against one range can be terrible against another. That's why there's no single correct bet size you can use every time."
+    },
+    {
+     "heading": "Sizing for value",
+     "body": "Picture the worse hands you want to call. Ask how big a bet those hands would still call, and bet about that much. Go much bigger and they fold, so you win nothing extra. Go much smaller and you leave chips on the table. A strong hand against a range full of weaker top pairs can bet big. A thin value hand, like a pair that beats only a few hands, should bet small so those few hands can still call. One useful trick is to ask what you'd do if you were bluffing here. If a bluff would need a big bet to fold their hands, those hands are sticky, so your value bets can go big. If a tiny bet would fold them, your value bets must stay small to get called."
+    },
+    {
+     "heading": "Sizing for a bluff",
+     "body": "A bluff works if your opponent folds often enough. To find how often, divide your bet by the total pot after your bet. Bet 50 into 100, and the pot becomes 150. You need folds 50 ÷ 150 = 33% of the time. Common sizes:\n- A third of the pot: folds needed 25%.\n- Half the pot: 33%.\n- Three-quarters of the pot: about 43%.\n- The size of the pot: 50%.\n- Twice the pot: about 67%.\nPick the smallest size that still folds the hands you're targeting. If a half-pot bet and a pot-sized bet fold the same hands, the half-pot bet is better. Use a bigger size only when it folds hands that a smaller one wouldn't."
+    },
+    {
+     "heading": "Small bets, big bets and capped ranges",
+     "body": "Small bets, around a quarter to a third of the pot, work well when the board favours you and your opponent has lots of weak hands. You can bet often with almost your whole range. Medium bets, around half to three-quarters, suit hands that want value and protection on boards with draws. Big bets and overbets (more than the pot) work best when your range is polarised and your opponent's is capped. If they can't have many very strong hands, they can't raise you, and their medium hands face a tough call. If their range is uncapped and full of strong hands, smaller bets often work better. Strong players use the same sizes with value hands and bluffs, so their size gives nothing away. Against players who don't pay attention, many live players size value bets and bluffs differently."
+    },
+    {
+     "heading": "Think about the whole hand",
+     "body": "Bet sizes add up across streets, which is called pot geometry. With a pot of 20 and 180 chips left each, a half-pot bet on the flop, turn and river only puts in 70 chips. To get all 180 in by the river with the same share each time, you need about 83% of the pot on every street. A pot-sized bet on each street gets there sooner: 20, then 60, then the last 100. Small early bets keep more opponents in but leave less room later. Big early bets build a pot quickly but fold out weaker hands. Plan before you bet the flop: with a strong hand, how will the money go in by the river? Preflop size matters too. A bigger opening raise makes a bigger pot on every later street."
+    }
+   ],
+   "remember": "Size your value bets for the worse hands you want to call, and your bluffs for the better hands you want to fold, as cheaply as you can.",
+   "examples": [
+    {
+     "number": 1,
+     "title": "How much will a weaker king pay?",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Cutoff, A♠ K♠",
+     "opponents": "The big blind, a solid player",
+     "action": "Preflop: you raise to 5, the button and small blind fold, and the big blind calls. The pot is 11. Flop K♥ 8♦ 3♣: he checks, you bet 4, and he calls. The pot is 19. Turn 5♠: he checks, you bet 12, and he calls. The pot is 43. River 2♦: he checks.",
+     "board": "K♥ 8♦ 3♣ 5♠ 2♦",
+     "question": "Bet 10, bet 30, or go all in for 179?",
+     "answer": "Bet about 30.",
+     "why": "After calling two bets on a king-high board, his range is mostly weaker kings like K-Q, K-J and K-10, plus some pairs like 8-x and pocket pairs. He'd usually have raised sets and two pairs earlier. His weaker kings are the hands you're paid by, and most players call a bet of around two-thirds of the pot with them, but fold to an all-in. A bet of 10 leaves value behind, because those kings would have called more. Betting 30 asks him to call 30 to win 73: that's a 29% price, which he'll often pay with a king."
+    },
+    {
+     "number": 2,
+     "title": "Picking the cheapest bluff that works",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Button, 8♠ 7♠",
+     "opponents": "The big blind",
+     "action": "Preflop: you raise to 5, the small blind folds, and the big blind calls. The pot is 11. Flop Q♠ 9♠ 3♦: he checks, you bet 7 with your flush draw, and he calls. The pot is 25. Turn 2♣: both check. River K♦: he checks.",
+     "board": "Q♠ 9♠ 3♦ 2♣ K♦",
+     "question": "You missed. Bet 12, bet 25, or give up?",
+     "answer": "Bet about 12.",
+     "why": "With 8-high, you can't win at showdown, so a bluff is your only way to win. He checked twice, so he usually has medium hands: a queen with a weak kicker, a nine, a small pair or a missed draw. The king is a scary card for most of those. A bet of 12 needs folds 12 ÷ 37 = about 32% of the time. A pot-sized bet of 25 needs 50%. The hands that fold to 12 mostly fold to 25 too, and the hands that call 12 mostly call 25 too, so the smaller bet does the same job at a lower cost."
+    },
+    {
+     "number": 3,
+     "title": "Making draws pay with a set",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Cutoff, 10♣ 10♦",
+     "opponents": "The button",
+     "action": "Preflop: you raise to 5, the button calls, and the blinds fold. The pot is 13.",
+     "board": "10♥ 9♥ 5♣",
+     "question": "Bet small (about 4) or big (about 10)?",
+     "answer": "Bet big, about 10.",
+     "why": "You have top set, but the board has lots of draws, and even the draws you're beating have plenty of equity. K♥ Q♥ (a flush draw plus a gutshot to a jack) has about 34%. J♥ 8♥ (a flush draw plus an open-ended straight draw: a queen or a 7) has about 42%. A bet of 4 lets them call 4 to win 17, needing only 19%. A bet of 10 makes them call 10 to win 23, needing 30%. That charges them a lot more for their draws, and most players still call with them. Weaker made hands like 9-x and overpairs keep calling too."
+    }
+   ],
+   "quiz": [
+    {
+     "number": 1,
+     "question": "You bluff 50 into a pot of 100. How often does your opponent need to fold for the bluff to break even?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "25%"
+      },
+      {
+       "letter": "B",
+       "text": "33%"
+      },
+      {
+       "letter": "C",
+       "text": "50%"
+      },
+      {
+       "letter": "D",
+       "text": "67%"
+      }
+     ],
+     "correct": "B",
+     "why": "You risk 50 to win 100, so you need folds 50 ÷ 150 of the time, which is 33%."
+    },
+    {
+     "number": 2,
+     "question": "You raised on the button, the big blind called, and the flop is A♦ 8♣ 3♠. Which plan fits best?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Overbet with your whole range"
+      },
+      {
+       "letter": "B",
+       "text": "Bet small with most of your range"
+      },
+      {
+       "letter": "C",
+       "text": "Check every hand"
+      },
+      {
+       "letter": "D",
+       "text": "Only bet when you have an ace"
+      }
+     ],
+     "correct": "B",
+     "why": "This dry, ace-high board favours the raiser. A small bet with lots of hands puts pressure on the big blind's many weak hands at little risk."
+    },
+    {
+     "number": 3,
+     "question": "Your opponent's range on the turn is capped: they'd have raised all their strong hands on the flop. You have a very strong hand. Which size usually earns most?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "A tiny bet"
+      },
+      {
+       "letter": "B",
+       "text": "A big bet or overbet"
+      },
+      {
+       "letter": "C",
+       "text": "A check"
+      },
+      {
+       "letter": "D",
+       "text": "The minimum bet"
+      }
+     ],
+     "correct": "B",
+     "why": "A capped range can't raise you, so a small bet won't tempt them to add chips. A big bet makes their best remaining hands pay the most."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "title": "Continuation betting",
+   "premium": true,
+   "summary": "When to keep betting after raising before the flop, how much, and when to check instead.",
+   "topics": [
+    "Range advantage",
+    "Semi-bluffing",
+    "Planning a bluff"
+   ],
+   "sections": [
+    {
+     "heading": "What a continuation bet is",
+     "body": "A continuation bet, or c-bet, is a bet on the flop by the player who made the last raise before the flop. It works for two reasons. First, the raiser's range is usually stronger than the caller's. Second, most hands miss most flops: two unpaired cards flop a pair or better only about 32% of the time. Small bets put a lot of pressure on that. A bet of a quarter of the pot needs folds only 20% of the time, so to stop it profiting, the caller has to continue with about 80% of their hands. Most players can't, because so many of their hands have nothing. But c-betting every time is a mistake. Good opponents fight back, and some flops simply suit their range better than yours."
+    },
+    {
+     "heading": "Flops where you can bet often",
+     "body": "C-bet often when the board favours your range: high-card, dry flops like A-7-2, K-8-3 or A-K-x after you raised and the big blind called. Here a small bet, around a quarter to a third of the pot, works with almost every hand. You get value from weaker pairs, you fold out hands with a little equity, and you risk very little when you're bluffing. Being in position and playing heads-up both make betting more attractive. A simple way to think about your hands: **premium** hands (strong made hands), **draws**, **medium** hands, and **junk**. When the board strongly favours you, bet all four groups. When your edge is smaller, bet premium hands, draws and some backdoor draws, and check more medium hands and junk."
+    },
+    {
+     "heading": "Flops where you should check more",
+     "body": "Check more when the board favours the caller: low, connected flops like 7-6-5 or 6-5-4, especially against the big blind, who defends many small connected hands. Check more out of position, against several opponents, and against players who rarely fold. On these flops, checking medium hands like A-K high or an underpair keeps the pot small. It also stops you getting raised off a hand that still had decent equity. Checking doesn't mean giving up. You'll often get a free card, see a cheap showdown, or bet the turn instead. Also check some strong hands on these boards, so that your checks aren't always weak and your opponent can't attack them freely."
+    },
+    {
+     "heading": "Choosing a size",
+     "body": "Size depends on the board and on who holds the strongest hands. On dry, high boards where you have a big range advantage, small bets of a quarter to a third of the pot work best. Your opponent has few strong hands, so a bigger bet just folds out the weak ones you were beating. On wetter boards where you hold more of the very strong hands, bigger bets of half to three-quarters of the pot are better. They charge draws and build a pot for your strong hands, and you bet less often. Stack depth matters too: with shorter stacks, smaller c-bets still get the money in by the river. Many strong players use one small size on most flops, because it's simple and hard to exploit."
+    },
+    {
+     "heading": "The turn: barrels and delayed c-bets",
+     "body": "A c-bet is the start of a plan, not a one-off. Before you bet, think about which turns you'll keep betting on. Betting again on the turn is called a double barrel. Good cards for the raiser are usually overcards like aces and kings, which your range has more of. Cards that complete obvious draws, or that pair low cards the caller likes, are usually bad. If you check the flop instead, you can still bet the turn when your opponent checks again. This is a **delayed c-bet**. Use it with medium hands that wanted a free flop and now want some value, and with bluffs once your opponent has shown weakness twice."
+    }
+   ],
+   "remember": "C-bet often and small on boards that favour you, check more on boards that favour your opponent, and know what you'll do on the turn before you bet.",
+   "examples": [
+    {
+     "number": 1,
+     "title": "A small c-bet with nothing",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Button, Q♣ J♦",
+     "opponents": "The big blind",
+     "action": "Preflop: you raise to 5, the small blind folds, and the big blind calls. The pot is 11. Flop: the big blind checks.",
+     "board": "A♠ 7♦ 2♣",
+     "question": "Check or bet?",
+     "answer": "Bet small, about 4.",
+     "why": "This dry, ace-high board favours you, because you raise more strong aces before the flop than he calls with. Most of his hands missed completely. A bet of 4 only needs him to fold 4 ÷ 15 = about 27% of the time to break even straight away. Even when he calls, your queen-jack has backdoor draws to a straight (a king and a 10) and to clubs or diamonds. Against his whole range, it has about 38% equity."
+    },
+    {
+     "number": 2,
+     "title": "Checking back a big hand on a bad flop",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Button, A♠ K♣",
+     "opponents": "The big blind",
+     "action": "Preflop: you raise to 5, the small blind folds, and the big blind calls. The pot is 11. Flop: the big blind checks.",
+     "board": "7♥ 6♥ 5♣",
+     "question": "Check or bet?",
+     "answer": "Check.",
+     "why": "This low, connected flop favours the big blind. He defends hands like 9-8 and 4-3, which have made straights, plus lots of two pairs, sets and draws. A-K has about 47% equity against his whole range, but if you bet, his weakest hands fold and he continues with the hands that beat you or have strong draws. If he check-raises, you'll have to fold, and your 6 overcard outs are wasted. Checking keeps the pot small and lets you see the turn for free."
+    },
+    {
+     "number": 3,
+     "title": "Keep betting on a good turn card",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Button, Q♦ J♦",
+     "opponents": "The big blind",
+     "action": "Preflop: you raise to 5, the small blind folds, and the big blind calls. The pot is 11. Flop 9♣ 5♥ 2♠: he checks, you bet 4, and he calls. The pot is 19. Turn K♣: he checks.",
+     "board": "9♣ 5♥ 2♠ K♣",
+     "question": "Bet again or give up?",
+     "answer": "Bet again, about 12.",
+     "why": "The king is a great card for you. Your range has more of the best kings, like A-K and K-K, which he'd usually have re-raised before the flop, and it's a scary card for his nines, fives and small pairs. You also picked up a gutshot: a 10 makes 9-10-J-Q-K. A bet of 12 needs folds 12 ÷ 31 = about 39% of the time, and when he calls, you still have 4 outs to the straight. Cards that would have been bad for you are ones like a 4 or a 3, which give his low hands straight draws and two pairs."
+    }
+   ],
+   "quiz": [
+    {
+     "number": 1,
+     "question": "Roughly how often do two unpaired cards flop at least a pair?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "About 1 time in 10"
+      },
+      {
+       "letter": "B",
+       "text": "About 1 time in 3"
+      },
+      {
+       "letter": "C",
+       "text": "About half the time"
+      },
+      {
+       "letter": "D",
+       "text": "About 2 times in 3"
+      }
+     ],
+     "correct": "B",
+     "why": "Two unpaired cards flop a pair or better about 32% of the time. That's why the preflop raiser can bet often on boards that suit them."
+    },
+    {
+     "number": 2,
+     "question": "You raised on the button and the big blind called. On which flop should you c-bet most often?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "8♠ 7♠ 6♦"
+      },
+      {
+       "letter": "B",
+       "text": "K♦ 7♣ 2♠"
+      },
+      {
+       "letter": "C",
+       "text": "6♥ 5♥ 4♣"
+      },
+      {
+       "letter": "D",
+       "text": "9♦ 8♦ 7♥"
+      }
+     ],
+     "correct": "B",
+     "why": "King-seven-two is dry and favours the raiser's range of big cards. The other three are low and connected, which favours the big blind."
+    },
+    {
+     "number": 3,
+     "question": "You raised on the button, c-bet the flop 9♣ 5♥ 2♠, and the big blind called. Which turn card is usually best for betting again?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "A♦"
+      },
+      {
+       "letter": "B",
+       "text": "6♦"
+      },
+      {
+       "letter": "C",
+       "text": "4♥"
+      },
+      {
+       "letter": "D",
+       "text": "3♣"
+      }
+     ],
+     "correct": "A",
+     "why": "Aces favour the raiser, who has many more strong aces. The 6, 4 and 3 help the big blind's low, connected hands: for example, 8-7 makes a straight on the 6, and 4-3 makes one on the 6 too."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "title": "Value betting and thin value",
+   "premium": true,
+   "summary": "Bet when worse hands will call, including the close spots most players miss.",
+   "topics": [
+    "Value betting",
+    "Thin value",
+    "Value sizing"
+   ],
+   "sections": [
+    {
+     "heading": "What makes a bet a value bet",
+     "body": "A value bet is a bet that worse hands will call more often than better hands. That's the whole test, and it's about the hands that call, not your opponent's whole range. Your opponent might hold plenty of hands you beat, but if those all fold and only better hands call, the bet isn't a value bet. On the river, ask: \"If I bet and get called, will I be ahead more than half the time?\" If yes, it's a value bet. It doesn't matter whether your hand \"feels\" strong. Before the river, draws count too: a weaker hand with outs that calls is still paying you, even if it sometimes catches up."
+    },
+    {
+     "heading": "Thick and thin value",
+     "body": "Thick value means you're far ahead of the hands that call, like a set against top pairs. You can bet big and keep betting. Thin value means you're only a little ahead of the calling hands: you beat some of them and lose to others. Thin value bets are usually small, because a small bet keeps more worse hands calling and loses less when you run into a better one. How many streets you can bet depends on this too. Strong hands can often bet three streets. Medium hands usually get two streets, or one bet plus a check. Weak top pairs and second pairs often get just one small bet. Most players miss thin value, and over many hands those missed small bets add up."
+    },
+    {
+     "heading": "Find the worse hands that call",
+     "body": "Before betting, name the worse hands that will call, and the better hands. On the river, missed draws almost never call, so they don't count. Worse pairs, weaker kickers and medium pocket pairs are the usual callers. If you can't name worse hands that call, check. Be careful when your opponent has shown strength, or when a scary card arrives. Their calling range may then be mostly better hands. Betting into that is sometimes called value-owning yourself. Also think about which worse hands would bet if you checked. Against an aggressive player, checking a medium hand can win as much as betting, because their bluffs put money in for you."
+    },
+    {
+     "heading": "When you get raised",
+     "body": "A thin value bet doesn't want a raise. Against most players, a raise on the river after you bet thin means a strong hand. River raises are rarely bluffs at most levels. So plan to fold when you bet thin and get raised, which players call bet-folding. It's not a sign you made a mistake by betting: you still made money from all the times you were called by worse. Out of position, a raise is more likely, so thin bets are riskier. There, checking and calling is often better with medium hands. Against an opponent who raises a lot as a bluff, thin value bets lose some of their appeal, because you can't comfortably fold."
+    },
+    {
+     "heading": "Who you're betting against",
+     "body": "Value betting depends a lot on your opponent:\n- **Loose players who call too much:** bet thinner and bigger, because they pay with weak pairs.\n- **Tight players who fold most medium hands:** your thin bets get called mostly by better hands, so check more and save your bets for stronger hands.\n- **Aggressive players:** check more medium hands and let them bet.\nIn position, it's easier to bet thin, because you've seen your opponent check and you control the pot. Out of position, thin bets risk being raised, and checking can induce bluffs instead."
+    }
+   ],
+   "remember": "Bet whenever worse hands will call more often than better hands, and use a smaller bet when your edge is thin.",
+   "examples": [
+    {
+     "number": 1,
+     "title": "Top pair, weak kicker, on the river",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Button, Q♠ 9♠",
+     "opponents": "The big blind, a solid player",
+     "action": "Preflop: you raise to 5, the small blind folds, and the big blind calls. The pot is 11. Flop Q♥ 6♣ 2♦: he checks, you bet 4, and he calls. The pot is 19. Turn 8♠: both check. River 2♠: he checks.",
+     "board": "Q♥ 6♣ 2♦ 8♠ 2♠",
+     "question": "Check behind or bet?",
+     "answer": "Bet small, about 7.",
+     "why": "Checking the turn kept the pot small with your weak kicker. Now the river pairs the 2, which changes very little. Worse hands that can call a small bet include queens with smaller kickers (Q-7, Q-5, Q-4, Q-3), sixes, eights and pocket pairs like 7-7 or 5-5. Better hands, like Q-J, Q-K or Q-A, are in his range too, but he'd often have raised the flop or bet the river with some of them. He calls 7 to win 26, so he needs only about 21%, and a lot of his medium hands will pay that. A big bet would fold the worse hands and only get called by better ones."
+    },
+    {
+     "number": 2,
+     "title": "Same idea, but against a player who calls too much",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Button, K♥ J♥",
+     "opponents": "The big blind, a loose player who calls down with any pair",
+     "action": "Preflop: you raise to 5, the small blind folds, and the big blind calls. The pot is 11. Flop J♣ 8♦ 4♠: he checks, you bet 6, and he calls. The pot is 23. Turn 2♣: he checks, you bet 15, and he calls. The pot is 53. River 2♥: he checks.",
+     "board": "J♣ 8♦ 4♠ 2♣ 2♥",
+     "question": "How much should you bet?",
+     "answer": "Bet big, about 35 (two-thirds of the pot).",
+     "why": "Against this player, his range after calling twice is full of hands you beat: weaker jacks (J-10, J-9, J-7), eights, fours and pocket pairs like 9-9 and 10-10. He'll pay a big bet with most of them. No straights or flushes are possible on this board. The few hands that beat you, like A-J, sets, two pairs like J-8, or full houses like J-2, aren't a reason to bet small. Against a tight player who folds his weaker pairs, you'd bet less, or even check."
+    },
+    {
+     "number": 3,
+     "title": "When betting isn't value",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Cutoff, A♥ J♥",
+     "opponents": "The big blind, a tight player who only calls river bets with good hands",
+     "action": "Preflop: you raise to 5, the button and small blind fold, and he calls. The pot is 11. Flop Q♣ 7♦ 3♠: he checks, you bet 4, and he calls. The pot is 19. Turn J♦: both check. River 2♣: he checks.",
+     "board": "Q♣ 7♦ 3♠ J♦ 2♣",
+     "question": "Bet or check behind?",
+     "answer": "Check behind.",
+     "why": "You have second pair with the best kicker. His range does hold many hands you beat: sevens, pocket pairs from 8-8 to 10-10, and weaker jacks like J-10. But this player folds most of those to a river bet. The hands that would call are mainly queens, which beat you. So more than half of his calling range is better than you, which means a bet isn't a value bet. Checking wins at showdown against all the weaker hands he checked."
+    }
+   ],
+   "quiz": [
+    {
+     "number": 1,
+     "question": "What makes a river bet a value bet?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "You have a pair or better"
+      },
+      {
+       "letter": "B",
+       "text": "Worse hands will call more often than better hands"
+      },
+      {
+       "letter": "C",
+       "text": "Your opponent checked"
+      },
+      {
+       "letter": "D",
+       "text": "You were the preflop raiser"
+      }
+     ],
+     "correct": "B",
+     "why": "Value comes from being called by worse. If mostly better hands call, the bet loses money however good your hand looks."
+    },
+    {
+     "number": 2,
+     "question": "You make a small, thin value bet on the river, and a tight, solid player raises big. What's usually right?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Re-raise all in"
+      },
+      {
+       "letter": "B",
+       "text": "Fold"
+      },
+      {
+       "letter": "C",
+       "text": "Always call, you've put money in already"
+      }
+     ],
+     "correct": "B",
+     "why": "River raises from solid players are rarely bluffs, and a thin value hand only beats the weaker part of their range, which doesn't raise."
+    },
+    {
+     "number": 3,
+     "question": "Against which opponent should you value bet thinnest?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "A tight player who folds anything but strong hands"
+      },
+      {
+       "letter": "B",
+       "text": "A loose player who calls with any pair"
+      },
+      {
+       "letter": "C",
+       "text": "An aggressive player who raises a lot"
+      }
+     ],
+     "correct": "B",
+     "why": "A player who calls with weak pairs pays you off with many hands you beat, so even medium-strength hands become value bets."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "title": "Bluffing and semi-bluffing",
+   "premium": true,
+   "summary": "Bluff with a purpose: the right hand, the right story, the right opponent.",
+   "topics": [
+    "Bluffing",
+    "Semi-bluffing",
+    "River bluffing",
+    "Planning a bluff"
+   ],
+   "sections": [
+    {
+     "heading": "Why you need to bluff",
+     "body": "If you only bet with strong hands, observant opponents will fold every time you bet and only pay you when they beat you. Bluffs are bets that want better hands to fold. They do two jobs. They win pots you'd otherwise lose. And they get your value bets paid, because opponents can't be sure you're strong. A good bluff starts with a clear answer to one question: which better hands am I trying to fold? If you can't name them, or your opponent rarely folds them, don't bluff. Bluffing isn't about courage or showing that you can't be pushed around. It's a bet that makes money when your opponent folds often enough for the price you pay."
+    },
+    {
+     "heading": "Semi-bluffs: two ways to win",
+     "body": "A semi-bluff is a bet or raise with a hand that's probably behind now but can improve, like a flush draw or a straight draw. It wins when your opponent folds, and it can still win when they call because you hit. That's why semi-bluffs are the most reliable bluffs. The more often your opponent folds, the less equity you need, and the more equity you have, the fewer folds you need. Strong draws with 12 or more outs are often happy to get all the money in, because they're close to even against a made hand. Weak draws like a bare gutshot need much more fold equity, so they work better as small bets or calls."
+    },
+    {
+     "heading": "Choosing which hands to bluff",
+     "body": "The best bluffs usually have three things:\n- **No showdown value.** If checking could win, check. Ace-high is often worth more checking than bluffing.\n- **Some equity before the river,** like a draw, or backdoor draws on the flop.\n- **Good blockers.** These are cards in your hand that make your opponent's strong calling hands less likely. One example is holding the ace of a suit when a flush is possible.\nAvoid bluffing with cards that block the hands you want to fold. If you want your opponent to fold missed flush draws, holding a card of that suit makes those draws less likely. That means they're more likely to hold a hand that calls."
+    },
+    {
+     "heading": "The story and the target",
+     "body": "Your bets tell a story about your hand. A bluff works best when it's a line you'd also take with strong hands, and when the turn or river helped your range more than theirs. On the river, look at the hands your opponent could have and count the ones that fold easily to a bet: missed draws, weak pairs, ace-high. If their range is full of those, bluffing is attractive. If it's mostly medium pairs that feel too strong to fold, choose another spot. Bluff players who can fold. Against players who call with any pair, bluffing is the fastest way to lose chips. Bet your good hands bigger against them instead."
+    },
+    {
+     "heading": "How many bluffs, and how big",
+     "body": "On the river, a sensible balance comes from pot odds. If you bet the size of the pot, your opponent needs to win a third of the time to call. So if your betting range has about two strong hands for every bluff, calling and folding work out about the same for them. Bet smaller and you can bluff less often. Bet bigger and you can bluff more often. Choose the smallest bluff size that still folds the hands you're targeting. Save big bets for when you hold blockers to their strongest hands and the big size folds hands a small one wouldn't. Most players at lower stakes bluff too little in good spots and too often with hopeless hands. The real skill is picking spots, not hitting a number."
+    }
+   ],
+   "remember": "Bluff when you can name the better hands that will fold, your story makes sense, and your hand has equity or good blockers.",
+   "examples": [
+    {
+     "number": 1,
+     "title": "Check-raising a big draw",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Big blind, 8♥ 7♥",
+     "opponents": "The button, who c-bets a lot",
+     "action": "Preflop: the button raises to 5, the small blind folds, and you call. The pot is 11. Flop: you check, and the button bets 4.",
+     "board": "9♥ 6♥ 2♣",
+     "question": "Call or check-raise?",
+     "answer": "Check-raise to about 14.",
+     "why": "You have an open-ended straight draw (a 10 or a 5) plus a flush draw: 15 outs. If he folds, you win the 15 in the pot straight away. When he calls, you're still in great shape. Against his whole range you have about 62% equity, and even against his strong hands, like overpairs and nines, you have about 54%. The raise also builds a pot you'll often win, and on blank turns it lets you keep betting."
+    },
+    {
+     "number": 2,
+     "title": "Knowing when to give up",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Button, K♦ 10♦",
+     "opponents": "The big blind, a loose player who calls down with any pair",
+     "action": "Preflop: you raise to 5, the small blind folds, and he calls. The pot is 11. Flop A♣ 8♠ 3♥: he checks, you bet 4, and he calls. The pot is 19. Turn 7♣: he checks, you bet 12, and he calls. The pot is 43. River 2♠: he checks.",
+     "board": "A♣ 8♠ 3♥ 7♣ 2♠",
+     "question": "Bluff again or check?",
+     "answer": "Check.",
+     "why": "To bluff, you need better hands to fold. This player has called twice, so he has aces, eights, sevens and other pairs, and he doesn't fold any of them. Even a pot-sized bet needs folds half the time, and he won't come close. Your king-high might even win at showdown against a missed draw like 6-5 or 10-9. Against a tight player who folds weak pairs, the same bluff could be fine."
+    },
+    {
+     "number": 3,
+     "title": "A blocker bluff when the flush comes in",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Button, A♠ 3♦",
+     "opponents": "The big blind, a solid player who can fold one pair",
+     "action": "Preflop: you raise to 5, the small blind folds, and he calls. The pot is 11. Flop K♠ 8♠ 4♦: he checks, you bet 4, and he calls. The pot is 19. Turn 2♣: he checks, you bet 12 (you picked up a gutshot: a 5 makes A-2-3-4-5), and he calls. The pot is 43. River 6♠: he checks.",
+     "board": "K♠ 8♠ 4♦ 2♣ 6♠",
+     "question": "Check or bluff?",
+     "answer": "Bluff, about 30.",
+     "why": "You missed, and ace-high rarely wins after he called two bets. The river puts a third spade on the board. You'd often have a flush here, because you'd have bet your flush draws on the flop and turn. Your A♠ means he can't have the best flush, and it removes many of the spade draws that would have called you twice. His range is now mostly kings and pairs like 8-x, and a big bet puts real pressure on them. A bet of 30 needs folds 30 ÷ 73 = about 41% of the time."
+    }
+   ],
+   "quiz": [
+    {
+     "number": 1,
+     "question": "What makes a bet a semi-bluff?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "You bet half the pot"
+      },
+      {
+       "letter": "B",
+       "text": "You bet a hand that's probably behind but can improve"
+      },
+      {
+       "letter": "C",
+       "text": "You bet a medium-strength made hand"
+      },
+      {
+       "letter": "D",
+       "text": "You bluff on the river"
+      }
+     ],
+     "correct": "B",
+     "why": "A semi-bluff wins when they fold now, and can still win later when you hit your draw."
+    },
+    {
+     "number": 2,
+     "question": "You bet the size of the pot on the river. Roughly what mix of value hands to bluffs makes your opponent's calls and folds come out about even?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "One value hand for every bluff"
+      },
+      {
+       "letter": "B",
+       "text": "Two value hands for every bluff"
+      },
+      {
+       "letter": "C",
+       "text": "Four value hands for every bluff"
+      },
+      {
+       "letter": "D",
+       "text": "Only bluffs"
+      }
+     ],
+     "correct": "B",
+     "why": "Against a pot-sized bet, a call needs to win a third of the time. Two value hands for each bluff means a caller wins a third of the time."
+    },
+    {
+     "number": 3,
+     "question": "The river is K♥ 9♣ 4♦ 7♠ 2♣ and your opponent checks to you. Which of these hands is the better one to bluff with?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Q♥ J♥ (a missed straight draw: it needed a 10)"
+      },
+      {
+       "letter": "B",
+       "text": "A♦ 6♦ (ace-high)"
+      }
+     ],
+     "correct": "A",
+     "why": "Queen-jack can't win at showdown, so bluffing is its only way to win. Ace-high sometimes wins by checking, for example against missed draws, so it's better as a check."
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "title": "Bluff catching and showdown value",
+   "premium": true,
+   "summary": "When to call with a hand that only beats bluffs, and when to just check and show down.",
+   "topics": [
+    "Bluff-catching",
+    "Showdown value",
+    "Inducing bluffs"
+   ],
+   "sections": [
+    {
+     "heading": "What a bluff catcher is",
+     "body": "A bluff catcher is a hand that beats your opponent's bluffs but loses to their value bets. Think of a pair of jacks on a board where your opponent either has a better hand or a missed draw. Calling with it is not about your hand being strong. It's about how often your opponent is bluffing. If they bluff often enough, calling makes money. If they almost never bluff, calling loses money, however good your hand looks. One useful thing follows from this. Against a bet that only better hands and bluffs would make, every bluff catcher wins against the same hands. A strong bluff catcher like top pair and a weak one like ace-high both beat only the bluffs. So the choice between them comes down to which of your cards remove more of their value hands."
+    },
+    {
+     "heading": "How often they need to be bluffing",
+     "body": "Use pot odds. If your opponent bets half the pot on the river, you call 1 to win 3, so you need to win 25% of the time. That means a quarter of the hands they'd bet this way need to be bluffs. Against a pot-sized bet you need a third, and against a bet of twice the pot you need 40%. Bigger bets need more bluffs before you call. Then compare that with what you think they have. Start by listing their value hands, and work out how many bluffs that would need. Against a pot-sized bet, you need one bluff for every two value hands. Then ask: is it believable that they have that many bluffs here, and that this player would actually bet them?"
+    },
+    {
+     "heading": "Count their value hands and their bluffs",
+     "body": "Look back at the whole hand. Which strong hands would have played this way on every street? Which hands missed and might bluff? Boards where draws missed, like flush and straight draws that didn't get there, give your opponent natural bluffs. Boards where nothing was ever drawing give them very few. Your own cards matter too:\n- **Good for calling:** holding cards their value hands need. With top pair on the board, holding an ace removes a quarter of their ace-king combos.\n- **Bad for calling:** holding cards their bluffs need, like a card from the missed flush suit, which makes those missed draws less likely.\nThe best bluff catchers block value and leave the bluffs alone."
+    },
+    {
+     "heading": "Minimum defence frequency",
+     "body": "If you fold too often, your opponent can bluff with any two cards and make money. Minimum defence frequency (MDF) is how often you'd need to continue to stop that: pot ÷ (pot + bet). Against a half-pot bet it's about 67%, and against a pot-sized bet it's 50%. It's a useful guide against strong, balanced players, and it reminds you not to fold everything but the nuts. But it's not a rule. Most players, especially at lower stakes, bluff too little when they make big river bets, and big raises from passive players are almost never bluffs. Against them, fold more than MDF says. Against players who bluff too much, call more, even with weaker bluff catchers."
+    },
+    {
+     "heading": "Showdown value: when checking is better",
+     "body": "Showdown value means your hand can win if nobody bets again. With a hand like middle pair or ace-high on the river, betting usually makes worse hands fold and gets called by better ones. That's the worst of both worlds. Checking lets you see a cheap showdown. It also gives opponents a chance to bluff into you, which can be worth more than betting. This is called inducing a bluff. It works best against aggressive players who bet when they sense weakness. If you can't name worse hands that will call a bet, take your showdown. Before the river, a hand with showdown value often prefers checking and calling to betting and facing a raise."
+    }
+   ],
+   "remember": "Call with a bluff catcher when your opponent has enough believable bluffs for the price, and check hands that win at showdown but can't get called by worse.",
+   "examples": [
+    {
+     "number": 1,
+     "title": "Missed draws make a good call",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Big blind, J♦ 10♦",
+     "opponents": "The button, an aggressive regular",
+     "action": "Preflop: the button raises to 5, the small blind folds, and you call. The pot is 11. Flop J♠ 9♠ 4♦: you check, he bets 4, and you call. The pot is 19. Turn 2♣: you check, he bets 12, and you call. The pot is 43. River 2♥: you check, and he bets 30.",
+     "board": "J♠ 9♠ 4♦ 2♣ 2♥",
+     "question": "Call or fold?",
+     "answer": "Call.",
+     "why": "You call 30 to win 73, so you need 30 ÷ 103 = about 29%. His value hands are better jacks (A-J, K-J, Q-J), overpairs and sets. But this board had lots of draws, and none of them got there: spade flush draws, and straight draws like Q-10, 10-8 and K-10. An aggressive player bets many of those on every street, and the river paired the 2, which helps nobody. With plenty of missed draws in his range, he only needs to be bluffing a bit more than a quarter of the time."
+    },
+    {
+     "number": 2,
+     "title": "Take the free showdown",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Button, A♣ 5♣",
+     "opponents": "The big blind",
+     "action": "Preflop: you raise to 5, the small blind folds, and he calls. The pot is 11. Flop K♠ 9♦ 5♥: he checks, and you check behind. Turn 2♣: both check. River 9♣: he checks.",
+     "board": "K♠ 9♦ 5♥ 2♣ 9♣",
+     "question": "Bet or check?",
+     "answer": "Check.",
+     "why": "You have a pair of fives with an ace kicker. That beats hands like ace-high, 4-4 or 3-3, but most of those won't call a bet. Hands that will call, like kings and nines, beat you. Betting turns your hand into a bluff that can only fold out worse hands. Checking lets you win at showdown against all the weaker hands he checked."
+    },
+    {
+     "number": 3,
+     "title": "Your cards block his value",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Big blind, Q♥ J♥",
+     "opponents": "The button, an aggressive regular who barrels his draws",
+     "action": "Preflop: the button raises to 5, the small blind folds, and you call. The pot is 11. Flop Q♣ 8♦ 4♣: you check, he bets 4, and you call. The pot is 19. Turn 9♥: you check, he bets 12, and you call. The pot is 43. River 2♠: you check, and he bets 43, the size of the pot.",
+     "board": "Q♣ 8♦ 4♣ 9♥ 2♠",
+     "question": "Call or fold?",
+     "answer": "Call.",
+     "why": "You call 43 to win 86, so you need 43 ÷ 129 = about 33%: one bluff for every two value hands. Your cards help a lot. Your Q♥ leaves only 8 combos of A-Q instead of 12, and 8 of K-Q instead of 12. Your J♥ leaves 12 combos of the J-10 straight instead of 16. Meanwhile you hold no clubs, so every missed club draw, like A♣5♣, K♣J♣ or J♣10♣, is still in his range, along with missed straight draws like 10-7 and 7-6. Holding Q♣ J♣ instead would remove many of his flush draws, so the same call would be worse."
+    }
+   ],
+   "quiz": [
+    {
+     "number": 1,
+     "question": "What's a bluff catcher?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Any hand that bluffs"
+      },
+      {
+       "letter": "B",
+       "text": "A hand that beats bluffs but loses to value bets"
+      },
+      {
+       "letter": "C",
+       "text": "The best possible hand"
+      },
+      {
+       "letter": "D",
+       "text": "A drawing hand"
+      }
+     ],
+     "correct": "B",
+     "why": "A bluff catcher can only win when the opponent is bluffing, so calling depends on how often they bluff."
+    },
+    {
+     "number": 2,
+     "question": "Your opponent bets half the pot on the river. How often do you need to win to call?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "20%"
+      },
+      {
+       "letter": "B",
+       "text": "25%"
+      },
+      {
+       "letter": "C",
+       "text": "33%"
+      },
+      {
+       "letter": "D",
+       "text": "50%"
+      }
+     ],
+     "correct": "B",
+     "why": "You call 1 to win 3 (the pot of 2 plus their bet of 1), so you need 1 ÷ 4, which is 25%."
+    },
+    {
+     "number": 3,
+     "question": "A very passive player who has only called all hand suddenly raises big on the river. You have top pair, good kicker. What's usually best?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Call: top pair is strong"
+      },
+      {
+       "letter": "B",
+       "text": "Fold: passive players rarely raise the river as a bluff"
+      },
+      {
+       "letter": "C",
+       "text": "Re-raise all in"
+      }
+     ],
+     "correct": "B",
+     "why": "Big river raises from passive players are almost always strong hands. Your top pair only beats bluffs, and they're rare here."
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "title": "Pot control, slow-playing and trapping",
+   "premium": true,
+   "summary": "Keep pots small with medium hands, and know when hiding a big hand works.",
+   "topics": [
+    "Pot control",
+    "Slow-playing",
+    "Trapping",
+    "Fast-playing"
+   ],
+   "sections": [
+    {
+     "heading": "Pot control",
+     "body": "Pot control means keeping the pot small with a hand that's good but not great, like a medium pair or top pair with a weak kicker. A medium hand loses little in a small pot, but it can lose a lot in a big one, because mostly better hands are happy to put lots of money in. There are three main ways to control the pot:\n- **Check a street,** usually the turn, after betting the flop.\n- **Call instead of raising,** so the pot doesn't grow.\n- **Use small bets,** so you don't commit too many chips.\nIn position, checking is easiest: you see the next card for free, and your opponent can't raise you off your hand. Out of position, checking and calling often works better than betting and then facing a raise."
+    },
+    {
+     "heading": "When not to control the pot",
+     "body": "Don't check just because you're nervous. Hands that are usually best but easy to outdraw, like an overpair on a board with draws, often want to bet. Worse pairs and draws will call, and checking gives those draws a free card. Ask two questions. If I bet, will worse hands call? If I check, will free cards often beat me? If the answers are yes and yes, bet. If few worse hands call and free cards rarely hurt, check. Your opponent matters too. Against a player who calls with any pair, you can keep betting medium hands for value. Against a tight player who only continues with strong hands, check more, because your bets get called mostly by better."
+    },
+    {
+     "heading": "Slow-playing",
+     "body": "Slow-playing means checking or just calling with a very strong hand to hide its strength. It works best when:\n- **Your opponent bet big.** Big bets usually mean strong hands or bluffs, and both tend to keep betting on later streets.\n- **You're in position,** so if they check, you can still bet yourself.\n- **The stacks are short compared with the pot,** so you can get them in later anyway.\n- **Free cards rarely help them,** and a raise would fold almost everything.\nIt works badly against small bets. Those come from many medium hands that will check the next street, so the money never goes in. It also works badly against passive players, who happily check behind."
+    },
+    {
+     "heading": "Fast-playing",
+     "body": "Fast-playing means betting and raising your strong hands straight away. It's the right default on wet boards, with deep stacks, and against players who call a lot. With two pair or a set on a board full of draws, your opponent's draws often have 35 to 45% equity against you. Getting money in now, while you're ahead, is worth more than hoping to trap them later. With deep stacks, the pot you win when you get all the money in is huge, so building it early matters most. Strong players even check-raise sets on dry boards against small c-bets, because a call usually leads to a checked turn. Most players slow-play too often, not too little."
+    },
+    {
+     "heading": "Trapping and giving rope",
+     "body": "Sometimes checking is the best way to get money from a player's weak hands. If an opponent bets whenever you check, checking a strong hand lets them bluff into you. Good players call this giving rope. Checking some strong hands also protects your checks: if you only check weak hands, observant opponents attack every check. When you check a strong hand, plan what you'll do when they bet. You can call to let them bluff again, or check-raise. Calling works best when their hand is drawing almost dead and they're likely to keep firing. Check-raising works best when they have many draws, or when the river is the last chance to get paid."
+    }
+   ],
+   "remember": "Check medium hands to keep pots small, bet strong hands that draws can catch, and only slow-play when free cards are harmless and your opponent will bet.",
+   "examples": [
+    {
+     "number": 1,
+     "title": "Checking a medium hand on the turn",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Button, 8♥ 8♦",
+     "opponents": "The big blind",
+     "action": "Preflop: you raise to 5, the small blind folds, and he calls. The pot is 11. Flop 9♠ 5♣ 2♦: he checks, you bet 4, and he calls. The pot is 19. Turn K♥: he checks.",
+     "board": "9♠ 5♣ 2♦ K♥",
+     "question": "Bet again or check?",
+     "answer": "Check.",
+     "why": "If you bet, hands with a nine or a king call or raise, and they beat you. Hands you beat, like fives, twos and ace-high, mostly fold. Few draws are around to charge: just a few straight draws like 7-6 (needing an 8) and 4-3 (needing an ace or a 6). Checking keeps the pot at 19, shows you the river for free, and lets you decide whether to call a river bet against a range that includes some bluffs."
+    },
+    {
+     "number": 2,
+     "title": "Slow-playing a set against a big bet",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Big blind, 7♠ 7♥",
+     "opponents": "The button, an aggressive player who often bets two or three streets as a bluff",
+     "action": "Preflop: the button raises to 5, the small blind folds, and you call. The pot is 11. Flop: you check, and he bets 8.",
+     "board": "K♦ 7♣ 2♥",
+     "question": "Check-raise or call?",
+     "answer": "Call.",
+     "why": "You have middle set on one of the driest boards possible. There are no flush draws and almost no straight draws, so a free card rarely hurts you. Even a hand like A♦ Q♣ has only about 2% equity against you. His big bet means strong kings or bluffs rather than medium hands. Both kinds are likely to bet again on the turn, especially from this player. A check-raise would fold most of his bluffs. Calling keeps them in, and lets him keep putting money in for you."
+    },
+    {
+     "number": 3,
+     "title": "Fast-playing two pair on a wet flop",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Big blind, 9♠ 8♠",
+     "opponents": "The button",
+     "action": "Preflop: the button raises to 5, the small blind folds, and you call. The pot is 11. Flop: you check, and he bets 4.",
+     "board": "9♥ 8♥ 6♣",
+     "question": "Call or check-raise?",
+     "answer": "Check-raise, to about 15.",
+     "why": "You have top two pair, but this board is full of draws. A hand like A♥ K♥ (the nut flush draw) still has about 36% equity against you. J♥ 10♥ (a flush draw plus an open-ended straight draw: a queen or a 7) has about 53%, so it's actually a slight favourite. Many turn cards are bad for you: any heart, any 10, 7 or 5. His small bet also includes many medium hands that would check the turn if you just called. Raising now charges all those draws and builds a pot while you're ahead."
+    }
+   ],
+   "quiz": [
+    {
+     "number": 1,
+     "question": "Which flop is best for slow-playing a set?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "J♥ 10♥ 9♣"
+      },
+      {
+       "letter": "B",
+       "text": "K♦ 7♣ 2♥"
+      },
+      {
+       "letter": "C",
+       "text": "8♠ 7♠ 6♦"
+      },
+      {
+       "letter": "D",
+       "text": "Q♣ J♣ 5♣"
+      }
+     ],
+     "correct": "B",
+     "why": "King-seven-two rainbow has almost no draws, so giving a free card is cheap. The other flops are full of straight and flush possibilities."
+    },
+    {
+     "number": 2,
+     "question": "What does pot control mean?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Always betting the same size"
+      },
+      {
+       "letter": "B",
+       "text": "Checking with medium-strength hands to keep the pot small"
+      },
+      {
+       "letter": "C",
+       "text": "Raising to take control of the pot"
+      },
+      {
+       "letter": "D",
+       "text": "Folding to big bets"
+      }
+     ],
+     "correct": "B",
+     "why": "Medium hands don't want a big pot, because mostly better hands will put lots of money in with them."
+    },
+    {
+     "number": 3,
+     "question": "You flop a set against a passive player who rarely bets when checked to. What's usually best?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Slow-play: check and hope they bet"
+      },
+      {
+       "letter": "B",
+       "text": "Bet: they won't bet for you, so you have to build the pot yourself"
+      }
+     ],
+     "correct": "B",
+     "why": "Slow-playing needs an opponent who will bet. A passive player checks behind, and you win a small pot with a huge hand."
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "title": "Stack-to-pot ratio (SPR) and planning a hand",
+   "premium": true,
+   "summary": "Compare the stacks with the pot to know how committed you are, and plan your bets.",
+   "topics": [
+    "Stack-to-pot planning",
+    "Stack sizes",
+    "Fast-playing"
+   ],
+   "sections": [
+    {
+     "heading": "What SPR is",
+     "body": "The stack-to-pot ratio, or SPR, is the effective stack divided by the pot on the flop. The effective stack is the smaller of the two stacks, because that's the most either player can win or lose. If you have 300 and your opponent has 90, only 90 is really in play. If the pot on the flop is 20 and the shorter stack has 100 left, the SPR is 100 ÷ 20 = 5. An easy way to picture it: how many pots fit in the stack? SPR tells you how much betting room is left compared with what's already in the pot. That tells you how big a hand you need to be happy getting all your chips in. Work it out when the flop lands, before anyone bets, and round it: about 5 is close enough."
+    },
+    {
+     "heading": "Typical SPRs",
+     "body": "How the pot was raised before the flop sets the SPR:\n- **Single-raised pot, 100 big blinds deep:** the pot is about 5 to 6 big blinds, and the SPR is around 15 to 18.\n- **3-bet pot:** the pot is about 18 to 23 big blinds, and the SPR is around 4 to 6.\n- **4-bet pot:** the SPR is usually 2 or less.\n- **Short stacks:** a 20 big blind stack makes even a single-raised pot an SPR of around 3.\nIn tournaments, one raise and one call usually makes a flop pot of about 6 big blinds once antes are included. So a quick estimate is your stack in big blinds divided by 6. At 30 big blinds that's an SPR of about 5, and at 18 big blinds it's about 3."
+    },
+    {
+     "heading": "SPR and commitment",
+     "body": "The lower the SPR, the easier it is to get all the money in, and the weaker the hand you need to do it. A simple plan for one-pair hands against one opponent:\n- **SPR 3 or less:** top pair with a good kicker or an overpair is a big hand. Bet, and usually go with it if raised.\n- **SPR about 4 to 6:** one pair is worth about two bets. Decide in advance which street you'll check.\n- **SPR 7 or more:** one pair is a pot-control hand. Getting all the chips in normally needs two pair, a set or better, because players who put in that much usually have one.\nBefore calling a big raise, work out the SPR after your call. If almost nothing would be left, you're really deciding for your whole stack."
+    },
+    {
+     "heading": "Which hands like which SPR",
+     "body": "Small pairs and suited connectors want high SPRs. They miss most flops, so they need big pots to win when they do hit a set, a straight or a flush. Big pairs and strong aces like low SPRs, where top pair or an overpair can win a big pot without any tricky decisions. That's one reason to 3-bet your big pairs: it shrinks the SPR. Think about this before the flop. Calling a re-raise with 5-5 when the stacks are short leaves too little money behind to make hitting a set worth it. SPR matters for bluffing too. A bluff needs room. At an SPR of 1 or less, your opponent gets such a good price that they'll call with almost any pair. At 4 or more, the threat of a later bet helps make folds."
+    },
+    {
+     "heading": "Planning your bets",
+     "body": "If you want to get all the chips in by the river, plan bet sizes that grow with the pot. Betting the same share of the pot on each street works well, like this:\n- **SPR about 1:** one pot-sized bet gets it all in.\n- **SPR about 4:** two pot-sized bets, or three bets of a bit over half the pot.\n- **SPR about 13:** three pot-sized bets.\nIf you bet too small early, you won't have enough streets left: three bets of a third of the pot at an SPR of 4 leave more than half the stack behind. If you bet too big too early, opponents fold the hands you want to get paid by. Medium-sized bets on every street look normal and make each call easy."
+    }
+   ],
+   "remember": "Check the SPR on the flop: the lower it is, the less you need to commit, so plan your bets to get the money in when your hand is strong enough.",
+   "examples": [
+    {
+     "number": 1,
+     "title": "An overpair in a 3-bet pot",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Button, J♣ J♥",
+     "opponents": "The cutoff, a regular",
+     "action": "Preflop: the cutoff raises to 5, you 3-bet to 16, the blinds fold, and the cutoff calls. The pot is 35, and each of you has 184 left. Flop: the cutoff checks.",
+     "board": "10♠ 6♦ 3♣",
+     "question": "What's the SPR, and how should you plan the hand?",
+     "answer": "The SPR is about 5. Plan to get all in by the river by betting about 60% of the pot on each street.",
+     "why": "184 ÷ 35 is about 5.3. At that SPR, an overpair on a dry board is strong enough to commit against a regular's calling range. Bet 22 on the flop (pot 79, 162 left), about 50 on the turn (pot 179, 112 left), and the last 112 on the river, which is about 63% of the pot. Each bet is a normal size, so his tens, pocket pairs and draws keep calling."
+    },
+    {
+     "number": 2,
+     "title": "Thinking about SPR before the flop",
+     "format": "Cash game, 6 players, blinds 1/2. You have 200 chips; the cutoff has 60 chips.",
+     "you": "Under the gun, 5♥ 5♣",
+     "opponents": "The cutoff, a short-stacked player",
+     "action": "Preflop: you raise to 5. The cutoff re-raises to 18. Everyone else folds.",
+     "board": "No flop yet",
+     "question": "Call or fold?",
+     "answer": "Fold.",
+     "why": "If you call, the pot on the flop is 39 (18 + 18 + 1 + 2), and he has only 42 left, so the SPR is about 1. You'll flop a set only about 12% of the time, and when you do, there's just 42 more to win. That's nowhere near enough to make up for all the flops you miss. Without a set, your fives are rarely good against a re-raising range. Small pairs need deep stacks."
+    },
+    {
+     "number": 3,
+     "title": "A turn check-raise shrinks the SPR",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Cutoff, A♦ Q♠",
+     "opponents": "The big blind, a solid player who rarely bluffs big",
+     "action": "Preflop: you raise to 5, the button and small blind fold, and he calls. The pot is 11. Flop Q♣ 8♥ 4♠: he checks, you bet 7, and he calls. The pot is 25. Turn 2♦: he checks, you bet 17, and he check-raises to 60.",
+     "board": "Q♣ 8♥ 4♠ 2♦",
+     "question": "Call or fold?",
+     "answer": "Fold.",
+     "why": "The call itself is only 43 into a pot of 102, so you'd need about 30%. But look ahead. After calling, the pot would be 145 and each of you would have 128 left, an SPR of under 1. You'd almost never fold the river, so this is really a decision for your whole stack. A solid player check-raises the turn big with two pairs like Q-8 and Q-4, or sets like 8-8, 4-4 and 2-2. His few bluffs are weak draws like 6-5 or J-10. Top pair, top kicker beats very little of that."
+    }
+   ],
+   "quiz": [
+    {
+     "number": 1,
+     "question": "The pot on the flop is 20, and the shorter stack has 100 left. What's the SPR?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "2"
+      },
+      {
+       "letter": "B",
+       "text": "5"
+      },
+      {
+       "letter": "C",
+       "text": "10"
+      },
+      {
+       "letter": "D",
+       "text": "20"
+      }
+     ],
+     "correct": "B",
+     "why": "SPR is the effective stack divided by the pot: 100 ÷ 20 = 5."
+    },
+    {
+     "number": 2,
+     "question": "The SPR is about 1 and you have top pair, good kicker, heads-up. What's usually right?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Get all in happily"
+      },
+      {
+       "letter": "B",
+       "text": "Check and fold to any bet"
+      },
+      {
+       "letter": "C",
+       "text": "Only commit with a set"
+      }
+     ],
+     "correct": "A",
+     "why": "With so little behind compared with the pot, top pair is usually strong enough, and you'd rarely fold anyway."
+    },
+    {
+     "number": 3,
+     "question": "Which hands most want a high SPR (deep stacks)?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "A-A and K-K"
+      },
+      {
+       "letter": "B",
+       "text": "Small pairs and suited connectors"
+      },
+      {
+       "letter": "C",
+       "text": "A-K offsuit"
+      },
+      {
+       "letter": "D",
+       "text": "Any two cards"
+      }
+     ],
+     "correct": "B",
+     "why": "They rarely hit, so they need lots of money behind to win a big pot when they make a set, straight or flush."
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "title": "Multiway pots",
+   "premium": true,
+   "summary": "Three or more players change everything: bluff less, value bet stronger hands, read bets as strong.",
+   "topics": [
+    "Multiway play",
+    "Reading raises"
+   ],
+   "sections": [
+    {
+     "heading": "Why more players changes things",
+     "body": "In a heads-up pot you only need to beat one range. With three or four players, someone is much more likely to have a strong hand or a big draw. Hands that are good heads-up, like top pair with a weak kicker, become medium hands multiway. Draws that aren't to the best hand, like a low flush draw, can run into a bigger one. As a rule, every extra player raises the bar for betting, calling and getting all in. A rough guide:\n- **Three-way:** the weakest hand you'd bet for value might be top pair with a good kicker, and most flush draws are fine to bet.\n- **Five-way:** you'd want an overpair or two pair, and only the best flush draw (the nut flush draw)."
+    },
+    {
+     "heading": "Bluffing gets much harder",
+     "body": "A bluff only works if everyone folds. If each of two opponents folds half the time, both fold only a quarter of the time (0.5 × 0.5). If each of three opponents folds two-thirds of the time, all three fold only about 30% of the time. So most bluffs that work heads-up, like c-betting with nothing, lose money multiway. When you do bluff multiway, use strong semi-bluffs and choose dry boards where people rarely have much. The best multiway bluffs are often check-raises after everyone has shown weakness. Look for a small bet and a few calls on a board where anyone with a strong hand would have bet bigger or raised. A big raise then puts pressure on everyone at once."
+    },
+    {
+     "heading": "Value betting: bet or let someone else bet?",
+     "body": "Bet your strong hands and strong draws, and check more medium hands. More players means more chances someone has a second-best hand, so strong hands still get paid. Sets, two pair and top pair with a top kicker on safe boards want to build the pot. You don't need a big bet to build a big pot, because each extra caller adds money. Before betting a strong hand, ask: if I check, will someone else bet? On wet boards with several players behind you, someone usually will. You can check, see what everyone does, then check-raise. On dry boards, or when you're last to act, nobody may bet, so bet your good hands yourself."
+    },
+    {
+     "heading": "Reading bets and raises multiway",
+     "body": "Players bluff less when several opponents are in the pot, so take their bets more seriously. A player who leads into several players, or raises when others have already called, usually has a strong hand. A player stuck between the bettor and another player still to act is called sandwiched. They need a strong hand to continue, because the player behind can still raise. Bet sizes help too. A tiny bet into several players on a wet board usually means a medium hand or a draw, not a monster, since strong hands want to charge the draws. Folding is cheaper multiway than paying off strong hands, so a medium hand facing a bet and a raise should usually let go."
+    },
+    {
+     "heading": "Position, and leading out",
+     "body": "Acting last multiway is a huge edge. You see what everyone does before you decide, and you can take free cards when everyone checks. Out of position with several players behind you, check more often, even with good hands. If someone bets and others call, you get more information and a bigger pot when you check-raise. Sometimes leading out (betting first as the preflop caller) is better. If loose players sit between you and a solid preflop raiser, they'll usually check to him. He'll often check back multiway, and your strong hand loses a street. Leading with your strong hands lets the loose players call. Lead with strong hands only, and keep checking your medium hands and draws."
+    }
+   ],
+   "remember": "In multiway pots, bluff rarely, bet your strong hands and strong draws, and treat other players' bets as strong.",
+   "examples": [
+    {
+     "number": 1,
+     "title": "No bluff into three players",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Hijack, A♣ Q♣",
+     "opponents": "The button, the small blind and the big blind",
+     "action": "Preflop: you raise to 5, and the button, small blind and big blind all call. The pot is 20. Flop: both blinds check to you.",
+     "board": "J♥ 8♥ 4♠",
+     "question": "C-bet or check?",
+     "answer": "Check.",
+     "why": "You have two overcards, no flush draw (there are no clubs on the board) and only a backdoor straight draw. This flop hits many hands three players call with: jacks, eights, heart draws and straight draws. A bet of 7 needs everyone to fold 7 ÷ 27 = about 26% of the time. Even if each player folded two-thirds of the time on their own, all three together would fold only about 30% of the time. On this wet board, each of them will fold much less than that. Checking costs nothing, and you can still see the turn."
+    },
+    {
+     "number": 2,
+     "title": "Betting a strong hand into several players",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Cutoff, A♦ K♦",
+     "opponents": "The button and the big blind",
+     "action": "Preflop: you raise to 5, and the button and big blind call. The small blind folds. The pot is 16. Flop: the big blind checks.",
+     "board": "K♠ 9♥ 5♥",
+     "question": "Bet or check?",
+     "answer": "Bet, about 10.",
+     "why": "Top pair with the best kicker is strong even three-way on this board. Two players means more ways to get paid: weaker kings, nines, heart draws and straight draws like Q-J or 8-7 can all call. Checking gives two players a free card to beat you with a heart or a straight. If one of them raises big, take it seriously: multiway raises are usually two pair or better."
+    },
+    {
+     "number": 3,
+     "title": "Leading out with a set",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Big blind, 4♠ 4♦",
+     "opponents": "The hijack and the cutoff, two loose players who call too much; the button, a solid regular",
+     "action": "Preflop: the hijack and cutoff call 2 each, the button raises to 10, the small blind folds, and you, the hijack and the cutoff all call. The pot is 41. Flop: you act first.",
+     "board": "Q♠ 10♦ 4♥",
+     "question": "Check or lead?",
+     "answer": "Lead, about 25.",
+     "why": "If you check, the two loose players usually check to the raiser. A solid player often checks back four-way unless he's strong, so your set loses a whole street. If he does bet, a check-raise tends to fold out the loose players, who are the ones most likely to pay you. Leading lets them call with queens, tens and the many straight draws this board gives, like K-J, J-9, A-K and J-8. Your hand isn't fragile, but this board has lots of turn cards that slow the action, so build the pot now."
+    }
+   ],
+   "quiz": [
+    {
+     "number": 1,
+     "question": "You bluff into two opponents, and each would fold half the time on their own. How often do both fold?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "50%"
+      },
+      {
+       "letter": "B",
+       "text": "25%"
+      },
+      {
+       "letter": "C",
+       "text": "75%"
+      },
+      {
+       "letter": "D",
+       "text": "100%"
+      }
+     ],
+     "correct": "B",
+     "why": "Both have to fold: 0.5 × 0.5 = 0.25, or 25%."
+    },
+    {
+     "number": 2,
+     "question": "In a four-way pot on Q♥ 8♣ 3♦, which hand should you bet most confidently?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Q♠ 5♠ (top pair, weak kicker)"
+      },
+      {
+       "letter": "B",
+       "text": "8♥ 8♦ (a set of eights)"
+      },
+      {
+       "letter": "C",
+       "text": "A♣ 10♣ (ace-high)"
+      },
+      {
+       "letter": "D",
+       "text": "6♥ 5♥ (no pair, no draw)"
+      }
+     ],
+     "correct": "B",
+     "why": "A set is strong enough to want a big pot even with three opponents. Top pair with a weak kicker is a medium hand multiway, and the others have very little."
+    },
+    {
+     "number": 3,
+     "question": "In a four-way pot, the first player to act leads out with a big bet on the flop. What does that usually mean?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "A bluff"
+      },
+      {
+       "letter": "B",
+       "text": "A strong hand"
+      },
+      {
+       "letter": "C",
+       "text": "A weak draw"
+      },
+      {
+       "letter": "D",
+       "text": "Nothing"
+      }
+     ],
+     "correct": "B",
+     "why": "Betting into several opponents risks getting called or raised by any of them, so most players only do it with strong hands."
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "title": "Reading raises and big bets",
+   "premium": true,
+   "summary": "What raises, leads and big bets usually mean, and how to answer them.",
+   "topics": [
+    "Reading raises",
+    "River raises",
+    "Reading bet sizes",
+    "Reading small bets"
+   ],
+   "sections": [
+    {
+     "heading": "Raises mean strength more than bets do",
+     "body": "A raise puts in more money than a bet and risks a re-raise. Because of that, most players raise with fewer hands than they bet, and those hands lean towards strong ones. When you bet and get raised, your hand has to get stronger to continue. Top pair that was happy to bet is often just a bluff catcher against a raise. Ask what the raise says: which strong hands raise here, and which draws or bluffs? Then look at the board. On wet boards, raises contain many draws, because draws want to build a pot or win it now. On dry boards there are few draws, so raises are mostly strong hands, plus the occasional pure bluff."
+    },
+    {
+     "heading": "Check-raises by street",
+     "body": "A check-raise is checking, then raising after an opponent bets. On the flop, check-raises include sets, two pair and a lot of strong draws, because the draw can still improve. Some players also check-raise weak hands against opponents who c-bet every flop. On the turn, there are fewer draws left and the raise costs more, so turn check-raises are stronger: often two pair or better, plus the best draws. On the river, nothing is left to draw to, so a raise is either a very strong hand or a pure bluff. Most players, especially passive ones, rarely bluff-raise the river. A big river raise from a player who has only called all hand is close to the nuts."
+    },
+    {
+     "heading": "Leads and donk bets",
+     "body": "A lead, or donk bet, is betting into the player who was the aggressor on the last street. Strong players do it on cards that help their range more than yours, like a low card that completes straights on a board where you were betting high cards. Many less experienced players lead with medium hands they want to protect, or with draws. A lead into several players is more often strong, because the leader has to get through everyone. The card matters: a lead on a card that completes a flush or straight often means that hand was made. A big lead on the river is usually value. Strong hands often lead when they worry that you'll check behind."
+    },
+    {
+     "heading": "Small bets and big bets",
+     "body": "Bet size tells a story:\n- **Small bets** (a quarter to a third of the pot) on the river from less experienced players often mean a medium hand that wants a cheap showdown. This is sometimes called a blocking bet. Strong hands can raise these for value, and medium hands can call.\n- **Big bets and overbets** (more than the pot) are polarised: very strong hands or bluffs, with few medium hands. Medium hands don't bet that big, because only better hands would call.\nIn theory, bigger bets need more bluffs, because each bluff risks more. But many players at lower stakes don't bluff that big. Against them, big bets lean strongly towards value."
+    },
+    {
+     "heading": "How to respond",
+     "body": "When you face a raise:\n1. **Count the price,** as always.\n2. **Name the value hands and the bluffs or draws** that would raise here.\n3. **Adjust for the player.** A passive player's raise is close to the nuts, and an aggressive player's raise has more bluffs.\n4. **Look ahead.** Work out what's left behind after you call. If you'd face another big bet, you need a hand that can handle it.\nYour hand's job changes too. Top pair can call a flop raise if their range has many draws, but should often fold to a passive player's turn or river raise. Folding to big raises is not weak play: good hands lose to better hands."
+    }
+   ],
+   "remember": "Raises, especially later in the hand and from passive players, are usually strong: ask which hands would raise and adjust for who is raising.",
+   "examples": [
+    {
+     "number": 1,
+     "title": "A passive player's turn check-raise",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Cutoff, A♣ Q♦",
+     "opponents": "The big blind, a passive player who mostly calls",
+     "action": "Preflop: you raise to 5, the small blind folds, and he calls. The pot is 11. Flop Q♥ 9♣ 4♦: he checks, you bet 5, and he calls. The pot is 21. Turn 7♠: he checks, you bet 14, and he check-raises to 45.",
+     "board": "Q♥ 9♣ 4♦ 7♠",
+     "question": "Call or fold?",
+     "answer": "Fold.",
+     "why": "You call 31 to win 80, so you need 31 ÷ 111 = about 28%. Against the strong hands that check-raise here (sets of nines, sevens or fours, and two pairs like Q-9, Q-7 and 9-7), you have about 6% equity. Against open-ended straight draws like J-10, 10-8 or 8-6, you're about 82% ahead. You'd need him to have a draw roughly 3 times in 10 for a call to work. A passive player who has only called so far rarely turns a draw into a big raise, so his range is mostly the hands that beat you."
+    },
+    {
+     "number": 2,
+     "title": "Raising a small river lead",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Button, J♦ 10♦",
+     "opponents": "The big blind, a recreational player",
+     "action": "Preflop: you raise to 5, the small blind folds, and he calls. The pot is 11. Flop 10♠ 8♦ 3♣: he checks, you bet 6, and he calls. The pot is 23. Turn 2♥: he checks, you bet 11, and he calls. The pot is 45. River J♠: he leads for 10.",
+     "board": "10♠ 8♦ 3♣ 2♥ J♠",
+     "question": "Fold, call or raise?",
+     "answer": "Raise, to about 40.",
+     "why": "You have top two pair. A small lead of 10 into 45 (less than a quarter of the pot) from a recreational player usually means a hand like a ten or an eight that wants to see a cheap showdown. Those hands will often call a raise. Q-9 and 9-7 now make a straight, but players holding a straight usually bet bigger or check to raise, not lead tiny. Raising gets value from all the medium hands this small bet represents."
+    },
+    {
+     "number": 3,
+     "title": "Calling a flop check-raise on a wet board",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Button, K♠ J♦",
+     "opponents": "The big blind, a solid player who check-raises his draws",
+     "action": "Preflop: you raise to 5, the small blind folds, and he calls. The pot is 11. Flop: he checks, you bet 4, and he check-raises to 14.",
+     "board": "J♥ 9♥ 5♣",
+     "question": "Fold, call or re-raise?",
+     "answer": "Call.",
+     "why": "You call 10 to win 29, so you need 10 ÷ 39 = about 26%. His strong hands, like sets of nines or fives and two pairs like J-9 and 9-5, make up only about 11 combos, and you have about 12% against them. But he also raises heart draws and straight draws like Q-10, 10-8 and 8-7, about 24 combos in a typical range, and against those you have about 54%. Overall that's roughly 40%, well above the price. Re-raising would fold the draws you're ahead of and only get action from hands that beat you or have you close to flipping. On a dry board like J♣ 7♦ 2♠, the same raise would have far fewer draws in it."
+    }
+   ],
+   "quiz": [
+    {
+     "number": 1,
+     "question": "On which street is a check-raise usually the strongest?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "The flop"
+      },
+      {
+       "letter": "B",
+       "text": "The turn"
+      },
+      {
+       "letter": "C",
+       "text": "The river"
+      },
+      {
+       "letter": "D",
+       "text": "They're all the same"
+      }
+     ],
+     "correct": "C",
+     "why": "On the river there are no draws left, so a raise is a made hand or a pure bluff, and most players rarely bluff-raise the river."
+    },
+    {
+     "number": 2,
+     "question": "A recreational player leads small, about a quarter of the pot, on the river. What does that usually mean?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "The nuts"
+      },
+      {
+       "letter": "B",
+       "text": "A medium hand that wants a cheap showdown"
+      },
+      {
+       "letter": "C",
+       "text": "A pure bluff"
+      },
+      {
+       "letter": "D",
+       "text": "A missed draw"
+      }
+     ],
+     "correct": "B",
+     "why": "Strong hands usually bet bigger or check-raise. Small leads are often medium hands trying to set a cheap price."
+    },
+    {
+     "number": 3,
+     "question": "Your opponent bets twice the pot on the river. How often do you need to win to call?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "25%"
+      },
+      {
+       "letter": "B",
+       "text": "33%"
+      },
+      {
+       "letter": "C",
+       "text": "40%"
+      },
+      {
+       "letter": "D",
+       "text": "67%"
+      }
+     ],
+     "correct": "C",
+     "why": "You call 2 to win 3 (the pot of 1 plus their bet of 2), so you need 2 ÷ 5, which is 40%."
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "title": "Player types and adjusting to them",
+   "premium": true,
+   "summary": "Spot how a player makes mistakes, then change your strategy to profit from it.",
+   "topics": [
+    "Player types",
+    "Exploiting a player",
+    "Using your image"
+   ],
+   "sections": [
+    {
+     "heading": "Two questions sort most players",
+     "body": "You can describe most players with two questions:\n- **How many hands do they play?** Tight players play few hands, and loose players play many.\n- **How do they play them?** Passive players mostly check and call, and aggressive players mostly bet and raise.\nThat gives four common types: tight-passive, loose-passive, tight-aggressive and loose-aggressive. Labels are only a starting point. What matters is the mistake each player makes, and how you change your strategy to profit from it. Playing a perfectly balanced game against someone who makes big mistakes leaves money on the table. Adjusting to them is called exploiting a player. The trade-off is that a bigger adjustment makes you easier to counter if you've read them wrong, so adjust more when you're confident."
+    },
+    {
+     "heading": "Passive players",
+     "body": "- **Loose-passive players,** often called calling stations, call too much and rarely raise. Against them, value bet thinner and bigger, because they call with weak hands. Bluff much less, because they won't fold, and don't try clever multi-street bluffs. When they suddenly bet or raise big, believe them.\n- **Tight-passive players** play few hands and fold too much. Steal their blinds, c-bet them often, and bet when they show weakness. When they put lots of money in, they have it, so fold your medium hands without a second thought.\nBoth kinds of passive player share one leak: their bets and raises are much stronger than average. Respecting their aggression saves you a lot of chips."
+    },
+    {
+     "heading": "Aggressive players",
+     "body": "- **Tight-aggressive players** are usually solid regulars. Play a sound, balanced game against them, avoid big pots without a good hand, and save your fancier plays for weaker opponents. They're the hardest to profit from.\n- **Loose-aggressive players,** at the extreme called maniacs, bet and raise a lot of weak hands. Against them, let them bet: check more of your strong and medium hands, and call down lighter. Bluff less, because they'll often raise or call. Your value hands win big pots when they keep firing.\nAgainst aggressive players, it also helps to play more hands in position and fewer out of position. Their pressure is hardest to handle when you act first."
+    },
+    {
+     "heading": "Gathering information",
+     "body": "You learn the most from showdowns: what did they show, and how did they play it? Did they call three streets with a weak pair? Did they bluff with a missed draw? Also watch how often they enter pots and how often they raise. Don't label someone from one hand. Start from how most players at your stakes play, then update as you see more. At lower stakes, the common tendencies are:\n- calling too much before the flop and on the flop;\n- bluffing too little on the river;\n- raising mostly with strong hands;\n- betting strong hands fast on wet boards.\nMany recreational players also rarely fold a hand they like to a single bet, so bluffs against them need a story told over several streets, or shouldn't happen at all."
+    },
+    {
+     "heading": "Your image",
+     "body": "Your image is how others see you. If you've just been caught bluffing, players may call you lighter, so value bet more and bluff less for a while. If you've only shown down strong hands, players may fold more to you, so a few extra bluffs work better. Image matters most against observant players, especially regulars who've played with you before. Many players don't track you at all, so don't overthink it. You can also use image deliberately. Showing a bluff makes future value bets more likely to be called, and a quiet, solid image makes your occasional big bluff more believable. Either way, your image only changes how you adjust. It never turns a bad play into a good one."
+    }
+   ],
+   "remember": "Work out how a player makes mistakes, then bet more for value against callers, bluff more against folders, and let aggressive players bluff into you.",
+   "examples": [
+    {
+     "number": 1,
+     "title": "Value betting a calling station",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Cutoff, A♥ 9♥",
+     "opponents": "The big blind, a loose-passive player who calls down with any pair",
+     "action": "Preflop: you raise to 5, the small blind folds, and he calls. The pot is 11. Flop 9♣ 6♦ 3♠: he checks, you bet 5, and he calls. The pot is 21. Turn K♦: he checks, and you check behind. River 2♣: he checks.",
+     "board": "9♣ 6♦ 3♠ K♦ 2♣",
+     "question": "Check or bet, and how much?",
+     "answer": "Bet, about 14.",
+     "why": "You have second pair with the best kicker. Against a solid player you might just check. But this player calls with any pair, so worse nines, sixes, threes and even some ace-high hands can call. Missed draws like 8-7 or 10-8 can't call, but you don't need them to. 5-4 made a straight on the river, but that's a tiny part of his range. Kings would likely have bet the turn or will call and beat you, but that's a small part of his range after the turn check. Against callers, thin value bets earn the most."
+    },
+    {
+     "number": 2,
+     "title": "Letting a maniac bluff",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Big blind, K♠ J♥",
+     "opponents": "The button, a loose-aggressive player who bets almost every time he's checked to",
+     "action": "Preflop: the button raises to 6, the small blind folds, and you call. The pot is 13. Flop K♦ 8♣ 4♥: you check, he bets 8, and you call. The pot is 29. Turn 2♠: you check.",
+     "board": "K♦ 8♣ 4♥ 2♠",
+     "question": "Why check the turn instead of betting?",
+     "answer": "Because he bets most hands when checked to, checking keeps his weak hands and bluffs betting.",
+     "why": "If you bet, he folds the bluffs and weak hands that make up much of his range, and continues mostly with better kings. If you check, he keeps betting those weak hands, and you can call. Your top pair is good against most of his range, and the board is dry, so free cards rarely hurt you. Let him put the money in."
+    },
+    {
+     "number": 3,
+     "title": "Cashing in on a bluffing image",
+     "format": "Cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds)",
+     "you": "Button, A♠ J♠",
+     "opponents": "The big blind, an observant regular who saw you get caught bluffing in a big pot a few hands ago",
+     "action": "Preflop: you raise to 5, the small blind folds, and he calls. The pot is 11. Flop J♦ 7♣ 3♥: he checks, you bet 4, and he calls. The pot is 19. Turn 5♠: he checks, you bet 13, and he calls. The pot is 45. River 2♦: he checks.",
+     "board": "J♦ 7♣ 3♥ 5♠ 2♦",
+     "question": "How much should you bet?",
+     "answer": "Bet bigger than usual, about 35.",
+     "why": "You have top pair, top kicker. Normally a bet of about 20 to 25 gets called by weaker jacks, sevens and pocket pairs like 8-8 to 10-10. Right now this player suspects you're bluffing again, so those same hands are more likely to call a bigger bet. A few hands beat you: sets, two pairs like J-7, and the straights 6-4 and A-4. They'll call any size, so they're not a reason to bet small. Against a player who wasn't paying attention, you'd go back to your normal size."
+    }
+   ],
+   "quiz": [
+    {
+     "number": 1,
+     "question": "Against a calling station, what should you do more?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Bluff more"
+      },
+      {
+       "letter": "B",
+       "text": "Value bet thinner and bigger"
+      },
+      {
+       "letter": "C",
+       "text": "Fold more"
+      },
+      {
+       "letter": "D",
+       "text": "Check every street"
+      }
+     ],
+     "correct": "B",
+     "why": "Calling stations call with weak hands, so your medium-strength hands earn more by betting, and bluffs don't work."
+    },
+    {
+     "number": 2,
+     "question": "A very tight, passive player suddenly raises big on the turn. What's the best response with top pair?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Re-raise"
+      },
+      {
+       "letter": "B",
+       "text": "Usually fold"
+      },
+      {
+       "letter": "C",
+       "text": "Always call"
+      }
+     ],
+     "correct": "B",
+     "why": "Tight-passive players only put lots of money in with strong hands, so top pair is usually beaten."
+    },
+    {
+     "number": 3,
+     "question": "You were just caught bluffing in a big pot. Against observant players, what should you do for a while?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Bluff more"
+      },
+      {
+       "letter": "B",
+       "text": "Value bet more and bluff less"
+      },
+      {
+       "letter": "C",
+       "text": "Play every hand"
+      }
+     ],
+     "correct": "B",
+     "why": "Players will call you lighter after seeing a bluff, so your value bets get paid more and your bluffs work less."
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "title": "Tournament basics: short stacks, shoving and the bubble",
+   "premium": true,
+   "summary": "How tournaments differ from cash games: short-stack shoving, ICM and the bubble.",
+   "topics": [
+    "Short stacks",
+    "Shoving",
+    "Bubble play",
+    "Tournament survival"
+   ],
+   "sections": [
+    {
+     "heading": "Why tournaments are different",
+     "body": "In a cash game, chips are money: you can rebuy, and every chip is worth the same. In a tournament, you can't rebuy, the blinds keep rising, and prizes are paid by finishing place, not by chips won. That changes decisions. Stacks get short compared with the blinds, so you play many hands with 10 to 25 big blinds. Antes also make every pot bigger before anyone acts, which makes stealing the blinds more valuable and lets you open and defend more hands. Near the prizes, losing all your chips costs more than winning the same amount gains you. A rough guide by stack size:\n- **40 big blinds or more:** play much like a cash game, with smaller raises.\n- **20 to 40:** raise or fold, and re-raise all in over loose raisers.\n- **About 15 or less:** mostly push all in or fold."
+    },
+    {
+     "heading": "Short stacks: push or fold",
+     "body": "With about 15 big blinds or less, there's not enough room to raise and then fold. A raise and a re-raise commit most of your stack. So you mostly push all in or fold. Shoving works because of fold equity: everyone has to fold, or call for their tournament life. The blinds and antes in the middle are a big prize compared with your stack. With 10 big blinds, 2.5 big blinds of blinds and antes is a quarter of your stack, won every time everyone folds. The later your position, the fewer players are left to wake up with a big hand, so the wider you can shove. Shoving ranges are much wider than most cash players expect. With 10 big blinds, even hands like K-10 suited can shove from early position, and the button can shove over 40% of all hands."
+    },
+    {
+     "heading": "Calling shoves is tighter than shoving",
+     "body": "When you shove, you win if everyone folds or if you win the showdown. When you call a shove, you can only win the showdown. So calling ranges are usually much tighter than shoving ranges. Hands that are happy to shove, like K-J or suited connectors, often have to fold against a shove from a tight early-position player. Work out the price: what you call compared with the final pot. Then compare it with your equity against their shoving range. The big blind is the main exception. It already has chips in the pot, so it gets a better price and can call wider than other seats. If another player has already called the shove, tighten up a lot more, because you now need to beat two hands."
+    },
+    {
+     "heading": "ICM and the bubble",
+     "body": "The Independent Chip Model (ICM) is a way to turn tournament chips into prize value. The key idea is that chips you lose are worth more than chips you win. Doubling your stack doesn't double your prize equity, but losing it all ends your tournament. This matters most on the bubble, the point just before the prizes start. There, medium stacks should avoid big all-ins against players who can knock them out, especially with shorter stacks still in the tournament. Big stacks can apply pressure, because others must fold, so the chip leader can shove and raise far wider than normal. When the pressure is high enough, even very strong hands can be folds. Calling and losing costs much more prize money than calling and winning gains."
+    },
+    {
+     "heading": "Survival, but not too much",
+     "body": "Don't overdo it. Players who tighten up too early bleed their stack away with the rising blinds. They arrive in the prizes with no chips to win much. ICM pressure is strongest close to the bubble and at final tables, where the pay jumps are big. Earlier on, play close to cash-game strategy, built around chips. Short stacks on the bubble often should still shove, because waiting costs them blinds and they have the least to lose. It's the medium stacks that should be most careful, especially against bigger stacks who can bust them. Most of a tournament's prize money goes to the top few places, so building a stack matters more than just scraping into the prizes."
+    }
+   ],
+   "remember": "With short stacks, push or fold, call tighter than you shove, and near the prizes avoid risky all-ins unless your hand is clearly strong enough.",
+   "examples": [
+    {
+     "number": 1,
+     "title": "Shoving 10 big blinds from the button",
+     "format": "Tournament, 9 players, blinds 100/200 with a 200 big-blind ante, you have 2,000 chips (10 big blinds)",
+     "you": "Button, K♣ 7♦",
+     "opponents": "The small blind and big blind, both with you covered",
+     "action": "Preflop: everyone folds to you.",
+     "board": "No flop yet",
+     "question": "Shove or fold?",
+     "answer": "Shove.",
+     "why": "The blinds and ante come to 500, a quarter of your stack. If the blinds call with a typical calling range (pairs 4-4 or better, strong aces, K-10 suited or better, K-Q and Q-J suited), each calls about one time in eight, so both fold about 77% of the time. When called, K-7 still has about 31% equity. Overall, the shove gains about 230 chips, a bit over one big blind, compared with folding."
+    },
+    {
+     "number": 2,
+     "title": "Calling a shove needs a stronger hand",
+     "format": "Tournament, 9 players, blinds 100/200 with a 200 big-blind ante, you have 4,000 chips",
+     "you": "Big blind, K♣ J♦",
+     "opponents": "Under the gun, a solid player who shoves 2,000 chips (10 big blinds)",
+     "action": "Preflop: under the gun shoves for 2,000, and everyone folds to you.",
+     "board": "No flop yet",
+     "question": "Call or fold?",
+     "answer": "Fold.",
+     "why": "You call 1,800 more to win a final pot of 4,300, so you need about 42%. A solid player shoving 10 big blinds from under the gun has a tight range: pairs 3-3 and up, strong aces, K-Q, and good suited kings and broadway hands. K-J has only about 40% against that. A hand like A-Q (about 53%) or 9-9 (about 55%) is a call."
+    },
+    {
+     "number": 3,
+     "title": "The bubble",
+     "format": "Tournament, 4 players left, 3 paid (prizes split 50%, 30%, 20%), blinds 100/200, no ante",
+     "you": "Big blind, A♣ Q♦, with 5,000 chips",
+     "opponents": "The button, the chip leader with 8,000, who shoves very wide. The small blind has 3,000, and the cutoff has 4,000.",
+     "action": "Preflop: the cutoff folds, the button shoves, and the small blind folds.",
+     "board": "No flop yet",
+     "question": "Call or fold?",
+     "answer": "Fold.",
+     "why": "In chips, you call 4,800 to win 10,100, so you'd need only about 48%. But with two shorter stacks still in, busting now costs you a guaranteed prize. In prize terms (ICM), folding keeps about 25.6% of the prize pool, and calling and winning gives about 37.2%. So you need about 69% equity to call. A-Q has about 65% even against two random cards. Fold and let the shorter stacks bust first."
+    }
+   ],
+   "quiz": [
+    {
+     "number": 1,
+     "question": "With about 10 big blinds in a tournament, what are your usual options before the flop?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Limp or min-raise"
+      },
+      {
+       "letter": "B",
+       "text": "Push all in or fold"
+      },
+      {
+       "letter": "C",
+       "text": "Call and see a flop"
+      }
+     ],
+     "correct": "B",
+     "why": "A raise commits too much of a short stack to fold, so shoving all in keeps your fold equity and avoids hard decisions."
+    },
+    {
+     "number": 2,
+     "question": "Why are calling ranges tighter than shoving ranges?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Calling costs more chips"
+      },
+      {
+       "letter": "B",
+       "text": "The caller can only win at showdown, while the shover also wins when everyone folds"
+      },
+      {
+       "letter": "C",
+       "text": "Callers are always out of position"
+      }
+     ],
+     "correct": "B",
+     "why": "Fold equity is worth a lot to the shover. The caller has none, so they need real equity."
+    },
+    {
+     "number": 3,
+     "question": "On the bubble, which player should usually avoid calling big all-ins most?",
+     "options": [
+      {
+       "letter": "A",
+       "text": "The chip leader"
+      },
+      {
+       "letter": "B",
+       "text": "A medium stack with shorter stacks still in"
+      },
+      {
+       "letter": "C",
+       "text": "The shortest stack"
+      }
+     ],
+     "correct": "B",
+     "why": "A medium stack is likely to make the money by folding, so losing all their chips costs them much more than winning the pot gains."
+    }
+   ]
+  }
+ ],
+ "glossary": [
+  {
+   "term": "3-bet",
+   "definition": "The first re-raise before the flop (the blinds count as the first bet and the open as the second)."
+  },
+  {
+   "term": "4-bet",
+   "definition": "A re-raise of a 3-bet."
+  },
+  {
+   "term": "Aggressor",
+   "definition": "The player who made the last bet or raise."
+  },
+  {
+   "term": "All in",
+   "definition": "Putting all your remaining chips into the pot."
+  },
+  {
+   "term": "Ante",
+   "definition": "A small forced bet added to the pot before a hand, used in tournaments."
+  },
+  {
+   "term": "Backdoor draw",
+   "definition": "A draw that needs both the turn and the river to complete, like three cards of one suit on the flop."
+  },
+  {
+   "term": "Bet-folding",
+   "definition": "Making a bet you plan to fold if raised, usually a thin value bet."
+  },
+  {
+   "term": "Big blind",
+   "definition": "The larger forced bet, posted by the player two seats left of the button."
+  },
+  {
+   "term": "Blocker",
+   "definition": "A card in your hand that makes certain hands less likely for your opponent."
+  },
+  {
+   "term": "Blocking bet",
+   "definition": "A small bet, often on the river, made to see a cheap showdown."
+  },
+  {
+   "term": "Bluff catcher",
+   "definition": "A hand that beats bluffs but loses to value bets."
+  },
+  {
+   "term": "Bluff",
+   "definition": "A bet or raise with a weak hand that hopes to make better hands fold."
+  },
+  {
+   "term": "Board texture",
+   "definition": "How the board's cards fit together: high or low, paired, suited or connected."
+  },
+  {
+   "term": "Board",
+   "definition": "The shared cards in the middle of the table."
+  },
+  {
+   "term": "Broadway cards",
+   "definition": "The ace, king, queen, jack and ten."
+  },
+  {
+   "term": "Bubble",
+   "definition": "The point in a tournament just before the prizes start."
+  },
+  {
+   "term": "Button",
+   "definition": "The dealer position, which acts last after the flop."
+  },
+  {
+   "term": "Calling station",
+   "definition": "A player who calls too much and rarely folds or raises."
+  },
+  {
+   "term": "Capped range",
+   "definition": "A range with few or no very strong hands, often because the player only called earlier."
+  },
+  {
+   "term": "Card removal",
+   "definition": "How the cards in your hand change the hands your opponent can have. Also called blockers."
+  },
+  {
+   "term": "C-bet (continuation bet)",
+   "definition": "A bet on the flop by the player who raised before the flop."
+  },
+  {
+   "term": "Check-raise",
+   "definition": "Checking, then raising after an opponent bets."
+  },
+  {
+   "term": "Chip leader",
+   "definition": "The player with the most chips in a tournament."
+  },
+  {
+   "term": "Combination (combo)",
+   "definition": "One specific way to hold a hand, like A♠ K♥. There are 16 ways to hold A-K and 6 to hold a pair."
+  },
+  {
+   "term": "Combo draw",
+   "definition": "A hand with two draws at once, like a flush draw plus a straight draw."
+  },
+  {
+   "term": "Connected board",
+   "definition": "A board whose cards are close in rank, giving many straight draws."
+  },
+  {
+   "term": "Cutoff",
+   "definition": "The seat just right of the button."
+  },
+  {
+   "term": "Delayed c-bet",
+   "definition": "Checking the flop as the preflop raiser, then betting the turn after your opponent checks again."
+  },
+  {
+   "term": "Denying equity",
+   "definition": "Betting so that hands with a small chance to improve fold instead of seeing more cards for free."
+  },
+  {
+   "term": "Dirty outs",
+   "definition": "Outs that improve your hand but may also give your opponent a better one."
+  },
+  {
+   "term": "Dominated",
+   "definition": "When your hand shares a card with a better hand, like A-9 against A-K."
+  },
+  {
+   "term": "Donk bet (lead)",
+   "definition": "Betting into the player who was the aggressor on the last street."
+  },
+  {
+   "term": "Double barrel",
+   "definition": "Betting the turn after betting the flop."
+  },
+  {
+   "term": "Draw",
+   "definition": "A hand that isn't made yet but can improve, like four cards to a flush."
+  },
+  {
+   "term": "Dry board",
+   "definition": "A board with few draws, like K♦ 7♣ 2♥."
+  },
+  {
+   "term": "Dynamic board",
+   "definition": "A board where the best hand is likely to change on the turn or river, because of many draws."
+  },
+  {
+   "term": "Effective stack",
+   "definition": "The smaller of the two stacks in a hand: the most either player can win or lose."
+  },
+  {
+   "term": "Equity realisation",
+   "definition": "How much of your equity you actually win in practice, after the betting on later streets."
+  },
+  {
+   "term": "Equity",
+   "definition": "Your share of the pot if all the cards were dealt out, shown as a percentage."
+  },
+  {
+   "term": "Exploiting a player",
+   "definition": "Changing your strategy to profit from a specific player's mistakes."
+  },
+  {
+   "term": "Fast-playing",
+   "definition": "Betting and raising a strong hand straight away."
+  },
+  {
+   "term": "Flop",
+   "definition": "The first three shared cards."
+  },
+  {
+   "term": "Flush draw",
+   "definition": "Four cards of one suit, needing one more for a flush."
+  },
+  {
+   "term": "Fold equity",
+   "definition": "The extra value of a bet from the chance your opponent folds."
+  },
+  {
+   "term": "Free card",
+   "definition": "A turn or river seen without anyone betting."
+  },
+  {
+   "term": "Gutshot",
+   "definition": "A straight draw that needs one specific rank, like 9-8 on J-7-2 needing a 10."
+  },
+  {
+   "term": "Heads-up",
+   "definition": "A pot with only two players."
+  },
+  {
+   "term": "Hijack",
+   "definition": "The seat two to the right of the button."
+  },
+  {
+   "term": "ICM (Independent Chip Model)",
+   "definition": "A way to turn tournament chips into prize value."
+  },
+  {
+   "term": "Implied odds",
+   "definition": "Extra chips you expect to win on later streets when you hit your draw."
+  },
+  {
+   "term": "In position",
+   "definition": "Acting after your opponent."
+  },
+  {
+   "term": "Inducing a bluff",
+   "definition": "Checking or betting small to encourage an opponent to bluff."
+  },
+  {
+   "term": "Isolation raise",
+   "definition": "A raise after one or more players limp, aiming to play the pot against one weak player in position."
+  },
+  {
+   "term": "Kicker",
+   "definition": "Your side card that breaks ties between equal pairs."
+  },
+  {
+   "term": "Limp",
+   "definition": "Calling the big blind before the flop instead of raising."
+  },
+  {
+   "term": "Linear range",
+   "definition": "A range made of your best hands, from the top down, with no bluffs mixed in."
+  },
+  {
+   "term": "Lojack",
+   "definition": "At a 9-player table, the seat just before the hijack, three seats right of the button."
+  },
+  {
+   "term": "Loose",
+   "definition": "Playing many hands."
+  },
+  {
+   "term": "Maniac",
+   "definition": "A very loose, very aggressive player."
+  },
+  {
+   "term": "MDF (minimum defence frequency)",
+   "definition": "How often you need to continue against a bet so bluffs can't win automatically: pot ÷ (pot + bet)."
+  },
+  {
+   "term": "Monotone board",
+   "definition": "A flop with all three cards of one suit."
+  },
+  {
+   "term": "Multiway pot",
+   "definition": "A pot with three or more players."
+  },
+  {
+   "term": "Nut advantage",
+   "definition": "When one player has more of the very strongest hands on a board than the other."
+  },
+  {
+   "term": "Nuts",
+   "definition": "The best possible hand on that board."
+  },
+  {
+   "term": "Offsuit",
+   "definition": "Two cards of different suits."
+  },
+  {
+   "term": "Open",
+   "definition": "The first raise before the flop."
+  },
+  {
+   "term": "Open-ended straight draw",
+   "definition": "Four cards in a row that can make a straight at either end, like 8-7 on 6-5-K."
+  },
+  {
+   "term": "Out of position",
+   "definition": "Acting before your opponent."
+  },
+  {
+   "term": "Outs",
+   "definition": "Cards that improve your hand to the likely winner."
+  },
+  {
+   "term": "Overbet",
+   "definition": "A bet bigger than the pot."
+  },
+  {
+   "term": "Overcard",
+   "definition": "A card higher than any card on the board, or higher than your pair."
+  },
+  {
+   "term": "Overpair",
+   "definition": "A pocket pair higher than every card on the board."
+  },
+  {
+   "term": "Paired board",
+   "definition": "A board with two cards of the same rank."
+  },
+  {
+   "term": "Passive",
+   "definition": "Mostly checking and calling rather than betting and raising."
+  },
+  {
+   "term": "Pocket pair",
+   "definition": "Two hole cards of the same rank."
+  },
+  {
+   "term": "Polarised",
+   "definition": "A range made of very strong hands and bluffs, with few medium hands."
+  },
+  {
+   "term": "Position",
+   "definition": "Where you sit relative to the button, which decides when you act."
+  },
+  {
+   "term": "Pot control",
+   "definition": "Checking to keep the pot small with a medium-strength hand."
+  },
+  {
+   "term": "Pot geometry",
+   "definition": "Choosing bet sizes on each street so all the chips go in by the river."
+  },
+  {
+   "term": "Pot odds",
+   "definition": "The price of a call: what you pay compared with the final pot."
+  },
+  {
+   "term": "Preflop",
+   "definition": "The betting round before the flop."
+  },
+  {
+   "term": "Rainbow board",
+   "definition": "A flop with three different suits."
+  },
+  {
+   "term": "Range advantage",
+   "definition": "When one player's range has more strong hands on a board than the other's."
+  },
+  {
+   "term": "Range",
+   "definition": "All the hands a player could have in a spot."
+  },
+  {
+   "term": "Reverse implied odds",
+   "definition": "Extra chips you can lose on later streets when you hit your hand but still lose to a better one."
+  },
+  {
+   "term": "River",
+   "definition": "The fifth and last shared card."
+  },
+  {
+   "term": "Rope",
+   "definition": "Checking to let an aggressive opponent bet or bluff into you."
+  },
+  {
+   "term": "Sandwiched",
+   "definition": "Stuck between a bettor and another player who can still raise."
+  },
+  {
+   "term": "Semi-bluff",
+   "definition": "A bet with a draw that can win by making them fold or by improving."
+  },
+  {
+   "term": "Set",
+   "definition": "Three of a kind using a pocket pair plus one card on the board."
+  },
+  {
+   "term": "Set-mining",
+   "definition": "Calling with a small pair mainly to hit a set."
+  },
+  {
+   "term": "Shove",
+   "definition": "Moving all in."
+  },
+  {
+   "term": "Showdown value",
+   "definition": "When a hand can win at showdown if nobody bets."
+  },
+  {
+   "term": "Showdown",
+   "definition": "When players turn over their cards at the end to see who wins."
+  },
+  {
+   "term": "Slow-playing",
+   "definition": "Checking or calling with a very strong hand to hide its strength."
+  },
+  {
+   "term": "Small blind",
+   "definition": "The smaller forced bet, posted by the player just left of the button."
+  },
+  {
+   "term": "SPR (stack-to-pot ratio)",
+   "definition": "The effective stack divided by the pot on the flop."
+  },
+  {
+   "term": "Static board",
+   "definition": "A board where the best hand now is likely to stay the best, because there are few draws."
+  },
+  {
+   "term": "Suited connector",
+   "definition": "Two suited cards next to each other in rank, like 7♠ 6♠."
+  },
+  {
+   "term": "Suited",
+   "definition": "Two cards of the same suit."
+  },
+  {
+   "term": "Thin value",
+   "definition": "A value bet with a hand that only just beats the hands that call."
+  },
+  {
+   "term": "Tight",
+   "definition": "Playing few hands."
+  },
+  {
+   "term": "Top pair",
+   "definition": "A pair using the highest card on the board."
+  },
+  {
+   "term": "Turn",
+   "definition": "The fourth shared card."
+  },
+  {
+   "term": "Under the gun",
+   "definition": "The first player to act before the flop."
+  },
+  {
+   "term": "Value bet",
+   "definition": "A bet that hopes to get called by worse hands."
+  },
+  {
+   "term": "Value-owning yourself",
+   "definition": "Betting a medium hand into a range that only calls with better hands."
+  },
+  {
+   "term": "Wet board",
+   "definition": "A board with many straight and flush draws, like 9♥ 8♥ 6♣."
+  }
+ ]
+}

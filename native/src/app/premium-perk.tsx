@@ -14,6 +14,7 @@ import { CARD_PACKS, FAMILIAR_COUNT, FREE_BOT_NAMES, FREE_VARIANTS, LAB_DIALS, V
 import { usePremium } from '@/state/premium';
 import { brand, radius, ROUNDED, spacing } from '@/theme';
 import { showDemo } from '@/components/demo/show';
+import { CHAPTERS } from '@train/theory';
 
 /**
  * One Premium perk shown properly, from a tile on the Premium page: what it is and a look at it (the games, every
@@ -53,6 +54,7 @@ const GO: Partial<Record<PerkId, { title: string; run: () => void }>> = {
   packs: { title: 'Pick a card back', run: () => router.push('/card-packs') },
   gold: { title: 'Gold name settings', run: () => router.push('/settings') },
   botlab: { title: 'Open Bot Lab', run: () => router.push('/bot-lab') },
+  theory: { title: 'Open Theory', run: () => router.push('/theory') },
 };
 
 function Preview({ id }: { id: PerkId }) {
@@ -127,6 +129,27 @@ function Preview({ id }: { id: PerkId }) {
           <ThemedText variant="footnote" style={{ color: 'rgba(255,255,255,0.75)' }}>
             Premium also opens all {FAMILIAR_COUNT} characters and hundreds of regulars. Free tables get {FREE_BOT_NAMES.join(', ')}.
           </ThemedText>
+        </View>
+      );
+    case 'theory':
+      // Every chapter, the free ones marked.
+      return (
+        <View style={{ ...box, gap: spacing.xs }}>
+          {CHAPTERS.map((c) => (
+            <View key={c.id} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+              <ThemedText variant="callout" style={{ width: 24, color: 'rgba(255,255,255,0.55)', fontVariant: ['tabular-nums'] }}>
+                {c.id}
+              </ThemedText>
+              <ThemedText variant="callout" style={{ flex: 1, color: '#ffffff', fontWeight: '600' }}>
+                {c.title}
+              </ThemedText>
+              {!c.premium && (
+                <ThemedText variant="caption1" style={{ color: brand.gold, fontWeight: '800' }}>
+                  FREE
+                </ThemedText>
+              )}
+            </View>
+          ))}
         </View>
       );
     case 'packs':
