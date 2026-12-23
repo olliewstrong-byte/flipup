@@ -4,7 +4,7 @@ import { barStyleFor } from '../src/state/status-bar';
 
 describe('barStyleFor', () => {
   it('keeps white text on the pages that are always dark, in light mode too', () => {
-    for (const path of ['/', '/train', '/play-friends', '/play-bots', '/premium', '/replay/abc', '/replays', '/share']) {
+    for (const path of ['/', '/train', '/play-friends', '/play-bots', '/premium', '/replay/abc', '/replays', '/share', '/theory', '/theory/3', '/glossary']) {
       expect(barStyleFor(path, false)).toBe('light');
       expect(barStyleFor(path, true)).toBe('light');
     }

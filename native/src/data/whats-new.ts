@@ -30,6 +30,7 @@ export const RELEASES: Release[] = [
       { icon: 'flask.fill', title: 'Bot Lab', text: 'Make up to 25 bots of your own in Settings: a name, a face and dials for how they play. Seat them from + Add Bot in any lobby you host. Part of Premium.' },
       { icon: 'party.popper.fill', title: 'Party nights', text: 'Line up 4 to 12 games, play a short table of each, and see who tops the board at the end.' },
       { icon: 'play.fill', title: 'Play the hand', text: 'Real hands from expert breakdowns, dealt out on the table move by move. You decide on every street, preflop to river, see why the right move was right, and go over every street at the end. Free.' },
+      { icon: 'graduationcap.fill', title: 'Theory', text: 'A short strategy book in the Train tab: 17 chapters from position to tournament play, each with worked examples, a quiz and hands to practise it, plus a glossary of 108 terms. The first two chapters and the glossary are free.' },
       { icon: 'person.fill', title: 'The You tab', text: 'Your name and face, your stats, Saved hands, Share cards and Settings, all in one tab.' },
       { icon: 'film.stack.fill', title: 'Saved hands', text: 'Tap Save when a hand ends (up to 50) and watch it back move by move. Once it’s over, you see what every bot had. Hands from Play the hand can be saved too, to play again later.' },
       { icon: 'house.fill', title: 'Home game rules', text: 'Antes, a straddle and a bomb pot every few hands, in the house rules of any table you host.' },

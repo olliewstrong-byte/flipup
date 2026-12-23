@@ -1,10 +1,12 @@
-// The Train tab: Play the hand. The card plays the next hand you haven't played; under it, how a hand works, then the
-// hands you've played with how many of your decisions were good (a tap plays that hand again). Every hand offered
-// asks you something on every street, preflop to river (`HANDS` in src/train/hands).
+// The Train tab: Play the hand, then Theory. The card plays the next hand you haven't played; under it, Theory (the
+// strategy book: the next chapter, every chapter and the Glossary), how a hand works, then the hands you've played
+// with how many of your decisions were good (a tap plays that hand again). Every hand offered asks you something on
+// every street, preflop to river (`HANDS` in src/train/hands).
 import { View } from 'react-native';
 
 import { Row, Section } from '@/components/grouped-list';
 import { ThemedText } from '@/components/themed-text';
+import { TheoryRows } from '@/components/theory/theory-rows';
 import { useHandRuns } from '@/state/hand-play';
 import { brand, spacing } from '@/theme';
 import { HANDS } from '@train/hands';
@@ -23,6 +25,7 @@ export function HandsHome() {
   return (
     <View style={{ gap: spacing.xl, paddingBottom: spacing.xl }}>
       <PlayHandCard />
+      <TheoryRows />
       <Section header="How it works">
         {HOW.map((h) => (
           <Row key={h.title} title={h.title} subtitle={h.line} icon={{ symbol: h.symbol, color: brand.violetDark }} chevron={false} />
