@@ -13,8 +13,8 @@ export const APP_INFO = {
   /** The bundle ID in Clodex Studios' Apple Developer account (27 Dec 2026; the TestFlight builds before it were `com.goodwin.flipup` on another team). */
   bundleId: 'com.clodexstudios.flipup',
 
-  /** The EAS project ID on the owner's own Expo account. Empty until the first build's `eas init` prints it (27 Dec 2026, moved from the old account): copy it here. */
-  easProjectId: '',
+  /** The EAS project ID on the owner's own Expo account. Made by the first build on the clodex-studios Expo account, 27 Dec 2026. */
+  easProjectId: '014db41e-4c91-4cf3-931c-4b5a3e36941e',
 
   /** The App Store id (App Store Connect > General > App Information), for the share link and the rating page. */
   appStoreId: '6852742004',

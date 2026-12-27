@@ -191,7 +191,8 @@ jobs:
           lassign [wait] pid spawnid os_error value
           exit $value
           EXP
-            expect "$RUNNER_TEMP/signing.exp" eas build --platform ios --profile "$PROFILE" $local
+            # GitHub sets CI=true, which EAS reads as "never ask", so take it away for this one command.
+            expect "$RUNNER_TEMP/signing.exp" env -u CI eas build --platform ios --profile "$PROFILE" $local
           elif [ "$WHERE" = "github-mac" ]; then
             eas build --platform ios --profile "$PROFILE" --non-interactive --local --output "$RUNNER_TEMP/FlipUp.ipa"
           else
