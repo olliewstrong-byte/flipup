@@ -23,6 +23,10 @@ on:
           - expo
           - github-mac
         default: github-mac
+      signing:
+        description: "First build on a new Apple account: let EAS make the signing certificate and profile (answers its questions itself). Later builds reuse them, so leave this off."
+        type: boolean
+        default: false
       from_run:
         description: "Send an earlier build instead of building: the run ID of a GitHub's Mac build from the last 7 days (the number at the end of its address). Leave empty to build."
         type: string
@@ -167,8 +171,28 @@ jobs:
           EXPO_NO_CAPABILITY_SYNC: "1"
           PROFILE: ${{ inputs.profile }}
           WHERE: ${{ inputs.where }}
+          SIGNING: ${{ inputs.signing }}
         run: |
-          if [ "$WHERE" = "github-mac" ]; then
+          if [ "$SIGNING" = "true" ]; then
+            # EAS only makes a new certificate and profile when it can ask, so run the build interactively once and
+            # say yes to its questions (it signs in to Apple with the App Store Connect key above, never an Apple ID).
+            # The certificate and profile are kept on Expo's servers, and every later build uses them non-interactively.
+            local=""; [ "$WHERE" = "github-mac" ] && local="--local --output $RUNNER_TEMP/FlipUp.ipa"
+            cat > "$RUNNER_TEMP/signing.exp" <<'EXP'
+          set timeout 3600
+          log_user 1
+          spawn {*}$argv
+          expect {
+            -re {\(Y/n\)|\(y/N\)|\(y/n\)} { send "y\r"; exp_continue }
+            -re {Apple ID:} { puts "\nEAS asked for an Apple ID: the App Store Connect key was not picked up."; exit 1 }
+            -re {\? [^\n]*›} { send "\r"; exp_continue }
+            eof
+          }
+          lassign [wait] pid spawnid os_error value
+          exit $value
+          EXP
+            expect "$RUNNER_TEMP/signing.exp" eas build --platform ios --profile "$PROFILE" $local
+          elif [ "$WHERE" = "github-mac" ]; then
             eas build --platform ios --profile "$PROFILE" --non-interactive --local --output "$RUNNER_TEMP/FlipUp.ipa"
           else
             eas build --platform ios --profile "$PROFILE" --non-interactive
