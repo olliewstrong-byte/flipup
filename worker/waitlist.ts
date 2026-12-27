@@ -203,7 +203,7 @@ export async function waitlistRoute(request: Request, env: Env, pathname: string
     if (request.method !== 'POST') return json({ error: 'Use POST.' }, 405);
     if (!vars.RESEND_API_KEY) return json({ error: 'RESEND_API_KEY is not set.' }, 503);
     const body = ((await request.json().catch(() => null)) ?? {}) as { subject?: unknown; lines?: unknown; url?: unknown };
-    const url = typeof body.url === 'string' && body.url.startsWith('https://') ? body.url : 'https://apps.apple.com/app/id6829639428';
+    const url = typeof body.url === 'string' && body.url.startsWith('https://') ? body.url : 'https://apps.apple.com/app/id6852742004';
     const subject = typeof body.subject === 'string' && body.subject.trim() ? body.subject.trim().slice(0, 120) : 'FlipUp is on the App Store';
     const lines =
       Array.isArray(body.lines) && body.lines.every((l) => typeof l === 'string')

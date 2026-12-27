@@ -6,7 +6,7 @@ import ALL_GAMES from '../store/scripts/games-22.json';
 
 /** The App Store page. Set LAUNCHED to true once FlipUp is live there: the badge then takes the waitlist's place. */
 const LAUNCHED = false;
-const APP_STORE_URL = 'https://apps.apple.com/app/id6829639428';
+const APP_STORE_URL = 'https://apps.apple.com/app/id6852742004';
 
 /** Game names by id (src/game/variants.ts), for the join page's "Sam's table · Crazy Deuces". */
 const GAMES: Record<string, string> = {

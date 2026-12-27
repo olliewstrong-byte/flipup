@@ -98,7 +98,7 @@ jobs:
             node scripts/storeshots/host.mjs "$udid" "$OUT/$folder" $ONLY > "$RUNNER_TEMP/host-$folder.log" 2>&1 &
             host=$!
             sleep 2
-            xcrun simctl launch "$udid" com.goodwin.flipup
+            xcrun simctl launch "$udid" com.clodexstudios.flipup
             # The recorder tells the host when it's done; give up after 40 minutes.
             for i in $(seq 1 480); do
               if ! kill -0 $host 2>/dev/null; then break; fi

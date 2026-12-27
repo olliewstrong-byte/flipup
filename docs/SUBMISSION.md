@@ -49,7 +49,7 @@ and all Range training hands. Restore is on the same page and in Settings."
    first run. It uploads nothing yet; it proves the build.
 2. Run it again with **submit on**. The build goes to App Store Connect and shows in TestFlight after Apple processes it
    (10 to 30 minutes). If it fails on "Associated Domains" in the provisioning profile, turn on **Associated Domains**
-   for the App ID `com.goodwin.flipup` in the Apple Developer site (Certificates, Identifiers & Profiles) and run again.
+   for the App ID `com.clodexstudios.flipup` in the Apple Developer site (Certificates, Identifiers & Profiles) and run again.
 3. Install it from TestFlight and check, in this order:
    - Play bots > Start game: a hand plays out. Try Haunted Pot from the game swiper (it may be this week's free game).
    - Premium: both plans show real prices and "Try 1 month for $1.00". Buy one (TestFlight purchases are free and

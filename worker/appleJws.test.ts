@@ -68,7 +68,7 @@ afterAll(() => {
   if (dir) rmSync(dir, { recursive: true, force: true });
 });
 
-const tx = { bundleId: 'com.goodwin.flipup', productId: 'flipup.premium.unlock', originalTransactionId: '2000000123456789', environment: 'Production', signedDate: Date.now() + 10 * 60_000 }; // After the test certificates are made (in beforeAll, later than this line runs).
+const tx = { bundleId: 'com.clodexstudios.flipup', productId: 'flipup.premium.unlock', originalTransactionId: '2000000123456789', environment: 'Production', signedDate: Date.now() + 10 * 60_000 }; // After the test certificates are made (in beforeAll, later than this line runs).
 
 describe.skipIf(!hasOpenssl)('verifyAppleJws', () => {
   const opts = () => ({ roots: [rootFingerprint] });
@@ -117,7 +117,7 @@ describe.skipIf(!hasOpenssl)('verifyAppleJws', () => {
 
 describe('premiumTransactionId', () => {
   const ok = { ...tx, ownershipType: 'PURCHASED' };
-  const id = (p: object | null) => premiumTransactionId(p, 'com.goodwin.flipup', 'flipup.premium.unlock');
+  const id = (p: object | null) => premiumTransactionId(p, 'com.clodexstudios.flipup', 'flipup.premium.unlock');
   it('takes a live purchase of our product', () => {
     expect(id(ok)).toBe('2000000123456789');
     expect(id({ ...tx, environment: 'Sandbox' })).toBe('2000000123456789');
@@ -138,8 +138,8 @@ describe('subscriptions', () => {
   const ok = { ...tx, ownershipType: 'PURCHASED' };
   const products = ['flipup.premium.unlock', 'flipup.premium.monthly', 'flipup.premium.yearly'];
   it('takes the monthly and yearly plans as Premium too', () => {
-    expect(premiumTransactionId({ ...ok, productId: 'flipup.premium.yearly' }, 'com.goodwin.flipup', products)).toBe('2000000123456789');
-    expect(premiumTransactionId({ ...ok, productId: 'flipup.premium.weekly' }, 'com.goodwin.flipup', products)).toBeNull();
+    expect(premiumTransactionId({ ...ok, productId: 'flipup.premium.yearly' }, 'com.clodexstudios.flipup', products)).toBe('2000000123456789');
+    expect(premiumTransactionId({ ...ok, productId: 'flipup.premium.weekly' }, 'com.clodexstudios.flipup', products)).toBeNull();
   });
   it('reads when a subscription runs out, and never for the one-time purchase', () => {
     expect(premiumExpiry({ ...ok, expiresDate: 1_900_000_000_000 })).toBe(1_900_000_000_000);
