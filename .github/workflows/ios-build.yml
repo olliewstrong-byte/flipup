@@ -179,13 +179,16 @@ jobs:
             # The certificate and profile are kept on Expo's servers, and every later build uses them non-interactively.
             local=""; [ "$WHERE" = "github-mac" ] && local="--local --output $RUNNER_TEMP/FlipUp.ipa"
             cat > "$RUNNER_TEMP/signing.exp" <<'EXP'
-          set timeout 3600
+          set timeout 900
+          set push 0
           log_user 1
           spawn {*}$argv
           expect {
             -re {\(Y/n\)|\(y/N\)|\(y/n\)} { send "y\r"; exp_continue }
             -re {Apple ID:} { puts "\nEAS asked for an Apple ID: the App Store Connect key was not picked up."; exit 1 }
-            -re {\? [^\n]*›} { send "\r"; exp_continue }
+            -re {Push Notifications} { if {!$push} { set push 1; send "\033\[B\r" }; exp_continue }
+            -re {Return to submit} { send "\r"; exp_continue }
+            timeout { puts "\nEAS waited on a question nobody answered."; exit 1 }
             eof
           }
           lassign [wait] pid spawnid os_error value
