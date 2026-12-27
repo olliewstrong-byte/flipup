@@ -1,7 +1,7 @@
 // How the theory book's text is drawn: running text with its cards in their suit's colour (`CardText`), a section's
 // body with its paragraphs, bullets, numbered lists and **bold** (`RichBody`), and a line whose cards are drawn as
 // cards (`CardLine`: your hand and the board). The words are the book's, shown as written.
-import { Fragment, type ReactNode } from 'react';
+import { Fragment, type ComponentProps, type ReactNode } from 'react';
 import { Text, View } from 'react-native';
 
 import { PlayingCard } from '@/components/table/playing-card';
@@ -9,7 +9,7 @@ import { ThemedText } from '@/components/themed-text';
 import { spacing } from '@/theme';
 import type { TypeStyle } from '@/theme/typography';
 
-import { blocksOf, CARD, cardCode, cardRuns } from './text-parts';
+import { blocksOf, CARD, cardCode, cardRuns, spoken } from './text-parts';
 
 /** Red suits in running text, light enough to read on the dark pages; black suits keep the text's colour. */
 const RED_INK = '#ff6b66';
@@ -28,6 +28,15 @@ export function CardText({ text }: { text: string }) {
         ),
       )}
     </>
+  );
+}
+
+/** A line of the book's text with its cards coloured, read by VoiceOver with the cards' names ("king of hearts"). */
+export function Said({ text, ...props }: { text: string } & Omit<ComponentProps<typeof ThemedText>, 'children'>) {
+  return (
+    <ThemedText accessibilityLabel={spoken(text)} {...props}>
+      <CardText text={text} />
+    </ThemedText>
   );
 }
 
@@ -53,7 +62,7 @@ export function RichBody({ body, variant = 'body' }: { body: string; variant?: T
     <View style={{ gap: spacing.sm }}>
       {blocksOf(body).map((b, i) =>
         b.kind === 'p' ? (
-          <ThemedText key={i} variant={variant}>
+          <ThemedText key={i} variant={variant} accessibilityLabel={spoken(b.text)}>
             <Inline text={b.text} />
           </ThemedText>
         ) : (
@@ -63,7 +72,7 @@ export function RichBody({ body, variant = 'body' }: { body: string; variant?: T
                 <ThemedText variant={variant} tone="secondaryLabel" style={{ minWidth: b.ordered ? 20 : 12 }}>
                   {b.ordered ? `${j + 1}.` : '•'}
                 </ThemedText>
-                <ThemedText variant={variant} style={{ flex: 1 }}>
+                <ThemedText variant={variant} style={{ flex: 1 }} accessibilityLabel={spoken(item)}>
                   <Inline text={item} />
                 </ThemedText>
               </View>
@@ -79,7 +88,7 @@ export function RichBody({ body, variant = 'body' }: { body: string; variant?: T
 export function CardLine({ text, width = 34 }: { text: string; width?: number }) {
   const parts: ReactNode[] = cardRuns(text).map((run, i) =>
     run.cards ? (
-      <View key={i} accessible accessibilityLabel={run.cards.join(' ')} style={{ flexDirection: 'row', gap: 4 }}>
+      <View key={i} accessible accessibilityLabel={spoken(run.cards.join(', '))} style={{ flexDirection: 'row', gap: 4 }}>
         {run.cards.map((c, j) => (
           <PlayingCard key={j} card={cardCode(c)} size="md" width={width} />
         ))}

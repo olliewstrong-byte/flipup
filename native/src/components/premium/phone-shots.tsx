@@ -186,7 +186,7 @@ function TheoryScreen() {
           <View key={c.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: spacing.md, paddingVertical: 12, borderTopWidth: i ? 0.5 : 0, borderColor: EDGE }}>
             <Icon name="book.fill" size={22} color="#cfe0ff" />
             <View style={{ flex: 1 }}>
-              <Text style={{ fontSize: 17, fontWeight: '600', color: '#ffffff' }}>{`${c.id}. ${c.title}`}</Text>
+              <Text style={{ fontSize: 17, fontWeight: '600', color: '#ffffff' }}>{`${c.number}. ${c.title}`}</Text>
               <Text numberOfLines={1} style={{ fontSize: 15, color: 'rgba(255,255,255,0.7)' }}>
                 {c.summary}
               </Text>

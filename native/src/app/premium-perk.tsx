@@ -14,7 +14,7 @@ import { CARD_PACKS, FAMILIAR_COUNT, FREE_BOT_NAMES, FREE_VARIANTS, LAB_DIALS, V
 import { usePremium } from '@/state/premium';
 import { brand, radius, ROUNDED, spacing } from '@/theme';
 import { showDemo } from '@/components/demo/show';
-import { CHAPTERS } from '@train/theory';
+import { CHAPTERS, PARTS } from '@train/theory';
 
 /**
  * One Premium perk shown properly, from a tile on the Premium page: what it is and a look at it (the games, every
@@ -132,24 +132,22 @@ function Preview({ id }: { id: PerkId }) {
         </View>
       );
     case 'theory':
-      // Every chapter, the free ones marked.
+      // The ten parts and how many chapters each holds; the two free chapters said under them.
       return (
         <View style={{ ...box, gap: spacing.xs }}>
-          {CHAPTERS.map((c) => (
-            <View key={c.id} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-              <ThemedText variant="callout" style={{ width: 24, color: 'rgba(255,255,255,0.55)', fontVariant: ['tabular-nums'] }}>
-                {c.id}
-              </ThemedText>
+          {PARTS.map((p) => (
+            <View key={p.title} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
               <ThemedText variant="callout" style={{ flex: 1, color: '#ffffff', fontWeight: '600' }}>
-                {c.title}
+                {p.title}
               </ThemedText>
-              {!c.premium && (
-                <ThemedText variant="caption1" style={{ color: brand.gold, fontWeight: '800' }}>
-                  FREE
-                </ThemedText>
-              )}
+              <ThemedText variant="footnote" style={{ color: 'rgba(255,255,255,0.6)', fontVariant: ['tabular-nums'] }}>
+                {p.chapters.length} {p.chapters.length === 1 ? 'chapter' : 'chapters'}
+              </ThemedText>
             </View>
           ))}
+          <ThemedText variant="footnote" style={{ color: 'rgba(255,255,255,0.75)', marginTop: spacing.xs }}>
+            Free: {CHAPTERS.filter((c) => !c.isPremium).map((c) => c.title).join(' and ')}, the glossary and the hand rankings chart.
+          </ThemedText>
         </View>
       );
     case 'packs':
