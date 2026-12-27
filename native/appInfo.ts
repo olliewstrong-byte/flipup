@@ -10,14 +10,14 @@ export const APP_INFO = {
   /** The App Store subtitle (30 characters at most). */
   storeSubtitle: 'Variants and party nights',
 
-  /** The bundle ID made in the Apple Developer portal under the name FlipUp. */
-  bundleId: 'com.goodwin.flipup',
+  /** The bundle ID in Clodex Studios' Apple Developer account (27 Dec 2026; the TestFlight builds before it were `com.goodwin.flipup` on another team). */
+  bundleId: 'com.clodexstudios.flipup',
 
-  /** The EAS project ID, made by the build workflow's `eas init` on 2 November 2026. */
-  easProjectId: '55f84d03-0b82-48a2-9fa8-a4f76a7d112a',
+  /** The EAS project ID on the owner's own Expo account. Empty until the first build's `eas init` prints it (27 Dec 2026, moved from the old account): copy it here. */
+  easProjectId: '',
 
   /** The App Store id (App Store Connect > General > App Information), for the share link and the rating page. */
-  appStoreId: '6829639428',
+  appStoreId: '6852742004',
 
   /** The old one-time Premium purchase. No longer sold; people who bought it keep Premium for good. */
   premiumProductId: 'flipup.premium.unlock',

@@ -358,8 +358,8 @@ share card (free). Every one from the real native build (2.3.3).
 | # | Item | Who |
 |---|---|---|
 | 1 | GitHub secrets: done. The Expo token is `EXPO_API_TOKEN` | Done |
-| 2 | Bundle ID `com.goodwin.flipup`, in `native/appInfo.ts` | Done |
-| 3 | EAS project ID `55f84d03-0b82-48a2-9fa8-a4f76a7d112a`, in `native/appInfo.ts` | Done |
+| 2 | Bundle ID `com.clodexstudios.flipup` (Clodex Studios, team 56S7M7FD5X, app 6852742004; moved from `com.goodwin.flipup` on 27 Dec 2026), in `native/appInfo.ts` | Done |
+| 3 | EAS project ID on the owner's own Expo account, in `native/appInfo.ts` (the first build after the move prints it) | To do |
 | 4 | Support email is `support@playflipup.com` (Cloudflare Email Routing to the owner's inbox). Done | Owner |
 | 5 | Real static pages at `/privacy` and `/support`: live (checked 15 November 2026); the corrected text goes live with the next Deploy | Done |
 | 6 | The first EAS build may need the Apple team type (individual or company). If the build asks, set `EXPO_APPLE_TEAM_TYPE` in the workflow | Owner says which |

@@ -5,7 +5,7 @@
 import { createPrivateKey, sign } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
-const APP_ID = '6829639428'; // native/appInfo.ts appStoreId
+const APP_ID = '6852742004'; // native/appInfo.ts appStoreId
 const NOTIFY_URL = 'https://playflipup.com/api/apple/notifications';
 const WANT = [
   { id: 'flipup.premium.monthly', period: 'ONE_MONTH', usd: 6.99 },
@@ -47,7 +47,7 @@ console.log('App');
 const app = await get(`/v1/apps/${APP_ID}`);
 const a = app.data.attributes;
 console.log(`  ${a.name} (${a.bundleId})`);
-a.bundleId === 'com.goodwin.flipup' ? ok('bundle id') : bad(`bundle id is ${a.bundleId}, the app uses com.goodwin.flipup`);
+a.bundleId === 'com.clodexstudios.flipup' ? ok('bundle id') : bad(`bundle id is ${a.bundleId}, the app uses com.clodexstudios.flipup`);
 a.subscriptionStatusUrl === NOTIFY_URL ? ok('server notifications URL (production)') : bad(`App Information > App Store Server Notifications: production URL should be ${NOTIFY_URL} (now ${a.subscriptionStatusUrl ?? 'not set'})`);
 a.subscriptionStatusUrlForSandbox === NOTIFY_URL ? ok('server notifications URL (sandbox)') : bad(`App Store Server Notifications: sandbox URL should be ${NOTIFY_URL} (now ${a.subscriptionStatusUrlForSandbox ?? 'not set'})`);
 a.subscriptionStatusUrlVersion === 'V2' ? ok('server notifications version 2') : bad(`App Store Server Notifications should be Version 2 (now ${a.subscriptionStatusUrlVersion ?? 'not set'})`);
