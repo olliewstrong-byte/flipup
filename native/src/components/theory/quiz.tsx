@@ -1,4 +1,4 @@
-// A chapter's quiz: its three questions stacked. A tap on an option locks that question: the right option turns gold
+// A chapter's quiz: its three questions stacked, each with 2 to 4 options (lettered A to D). A tap on an option locks that question: the right option turns gold
 // with a tick, a wrong pick goes grey with a cross, and why comes up under it. Once all three are answered, the
 // score out of 3 and Try again; the best score is kept (`noteQuiz()`).
 import { useState } from 'react';
@@ -16,35 +16,37 @@ import { noteQuiz } from '@/state/theory';
 import { brand, radius, spacing } from '@/theme';
 import type { QuizQuestion } from '@train/theory';
 
-import { CardText } from './book-text';
+import { Said } from './book-text';
+import { spoken } from './text-parts';
 
-function Question({ q, picked, onPick }: { q: QuizQuestion; picked: string | undefined; onPick: (letter: string) => void }) {
+const LETTERS = 'ABCD';
+
+function Question({ q, number, picked, onPick }: { q: QuizQuestion; number: number; picked: number | undefined; onPick: (option: number) => void }) {
   const panel = usePanel();
   const reduce = useReduceMotion();
   return (
     <View style={{ borderRadius: PANEL_RADIUS, borderCurve: 'continuous', backgroundColor: panel.fill, borderWidth: 1, borderColor: panel.edge, padding: spacing.md, gap: spacing.sm }}>
       <ThemedText variant="caption1" tone="secondaryLabel" style={{ fontWeight: '700' }}>
-        Question {q.number}
+        Question {number}
       </ThemedText>
-      <ThemedText variant="headline">
-        <CardText text={q.question} />
-      </ThemedText>
+      <Said variant="headline" text={q.question} />
       <View style={{ gap: spacing.xs }}>
-        {q.options.map((o) => {
-          const right = o.letter === q.correct;
-          const chosen = picked === o.letter;
+        {q.options.map((text, i) => {
+          const letter = LETTERS[i];
+          const right = i === q.correctIndex;
+          const chosen = picked === i;
           const show = picked !== undefined;
           const gold = show && right;
           const wrong = show && chosen && !right;
           return (
             <PressableScale
-              key={o.letter}
+              key={i}
               accessibilityRole="button"
               accessibilityState={{ disabled: show, selected: chosen }}
-              accessibilityLabel={`${o.letter}. ${o.text}${gold ? '. The right answer' : wrong ? '. Your answer, not right' : ''}`}
+              accessibilityLabel={`${letter}. ${spoken(text)}${gold ? '. The right answer' : wrong ? '. Your answer, not right' : ''}`}
               disabled={show}
               haptics={false}
-              onPress={() => onPick(o.letter)}
+              onPress={() => onPick(i)}
               style={{
                 minHeight: 48,
                 flexDirection: 'row',
@@ -61,11 +63,9 @@ function Question({ q, picked, onPick }: { q: QuizQuestion; picked: string | und
               }}
             >
               <ThemedText variant="headline" style={{ width: 20, color: gold ? brand.gold : undefined }}>
-                {o.letter}
+                {letter}
               </ThemedText>
-              <ThemedText variant="subhead" style={{ flex: 1 }}>
-                <CardText text={o.text} />
-              </ThemedText>
+              <Said variant="subhead" style={{ flex: 1 }} text={text} />
               {gold ? (
                 <Animated.View entering={popIn()}>
                   <Icon name="checkmark.circle.fill" size={22} color={brand.gold} />
@@ -81,36 +81,34 @@ function Question({ q, picked, onPick }: { q: QuizQuestion; picked: string | und
       </View>
       {picked !== undefined && (
         <Animated.View entering={enter(reduce)} style={{ gap: 2 }}>
-          <ThemedText variant="subhead" style={{ fontWeight: '700', color: picked === q.correct ? brand.gold : undefined }}>
-            {picked === q.correct ? 'Right.' : `Not quite: the answer is ${q.correct}.`}
+          <ThemedText variant="subhead" style={{ fontWeight: '700', color: picked === q.correctIndex ? brand.gold : undefined }}>
+            {picked === q.correctIndex ? 'Right.' : `Not quite: the answer is ${LETTERS[q.correctIndex]}.`}
           </ThemedText>
-          <ThemedText variant="subhead" tone="secondaryLabel">
-            <CardText text={q.why} />
-          </ThemedText>
+          <Said variant="subhead" tone="secondaryLabel" text={q.why} />
         </Animated.View>
       )}
     </View>
   );
 }
 
-export function Quiz({ chapter, questions, best }: { chapter: number; questions: QuizQuestion[]; best: number | undefined }) {
+export function Quiz({ chapter, questions, best }: { chapter: string; questions: QuizQuestion[]; best: number | undefined }) {
   const reduce = useReduceMotion();
-  const [picks, setPicks] = useState<Record<number, string>>({});
+  const [picks, setPicks] = useState<Record<number, number>>({});
   // Try again remounts the questions, so nothing is left from the last go.
   const [round, setRound] = useState(0);
-  const done = questions.every((q) => picks[q.number] !== undefined);
-  const score = questions.filter((q) => picks[q.number] === q.correct).length;
-  const pick = (q: QuizQuestion, letter: string) => {
-    if (letter === q.correct) haptic.success();
+  const done = questions.every((_, i) => picks[i] !== undefined);
+  const score = questions.filter((q, i) => picks[i] === q.correctIndex).length;
+  const pick = (n: number, option: number) => {
+    if (option === questions[n].correctIndex) haptic.success();
     else haptic.failure();
-    const next = { ...picks, [q.number]: letter };
+    const next = { ...picks, [n]: option };
     setPicks(next);
-    if (questions.every((x) => next[x.number] !== undefined)) noteQuiz(chapter, questions.filter((x) => next[x.number] === x.correct).length);
+    if (questions.every((_, i) => next[i] !== undefined)) noteQuiz(chapter, questions.filter((x, i) => next[i] === x.correctIndex).length);
   };
   return (
     <View style={{ gap: spacing.sm }}>
-      {questions.map((q) => (
-        <Question key={`${round}-${q.number}`} q={q} picked={picks[q.number]} onPick={(l) => pick(q, l)} />
+      {questions.map((q, i) => (
+        <Question key={`${round}-${i}`} q={q} number={i + 1} picked={picks[i]} onPick={(o) => pick(i, o)} />
       ))}
       {done && (
         <Animated.View key={round} entering={enter(reduce)} style={{ alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.sm }}>

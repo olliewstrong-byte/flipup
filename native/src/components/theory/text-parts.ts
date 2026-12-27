@@ -41,3 +41,17 @@ export function blocksOf(body: string): Block[] {
   }
   return out;
 }
+
+const RANKS: Record<string, string> = { A: 'ace', K: 'king', Q: 'queen', J: 'jack', '10': '10' };
+const SUITS: Record<string, string> = { '♠': 'spades', '♥': 'hearts', '♦': 'diamonds', '♣': 'clubs' };
+
+/** "K♥" as VoiceOver should say it, "king of hearts"; **bold** marks dropped. */
+export function spoken(text: string): string {
+  return text
+    .replace(/\*\*/g, '')
+    .replace(/(10|[2-9JQKA])([♠♥♦♣])/g, (_, r: string, s: string) => `${RANKS[r] ?? r} of ${SUITS[s]}`);
+}
+
+/** Whether a chart fits as a plain table: three columns at most and short cells. Anything else is drawn as cards. */
+export const fitsAsTable = (chart: { columns: string[]; rows: string[][] }): boolean =>
+  chart.columns.length <= 3 && chart.rows.every((r) => r.every((c) => c.length <= 24));

@@ -29,6 +29,7 @@ const ALWAYS_DARK = [
   '/replays',
   '/theory',
   '/glossary',
+  '/quick-reference',
 ];
 
 /** Routes that open as sheets over another page (the same list as `SHEETS` in `app/_layout.tsx`). */

@@ -13,10 +13,13 @@ export function TheoryPage({
   title,
   children,
   onScroll,
+  page,
 }: {
   title: string;
   children: ReactNode;
   onScroll?: (e: NativeSyntheticEvent<NativeScrollEvent>) => void;
+  /** Changing it starts the page again from the top (a chapter's next section). */
+  page?: string | number;
 }) {
   const insets = useSafeAreaInsets();
   return (
@@ -28,6 +31,7 @@ export function TheoryPage({
             <NavRow title={title} />
           </View>
           <ScrollView
+            key={page}
             onScroll={onScroll}
             scrollEventThrottle={64}
             keyboardDismissMode="on-drag"

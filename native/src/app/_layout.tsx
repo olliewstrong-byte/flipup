@@ -13,6 +13,7 @@ import { UndoToast } from '@/components/undo-toast';
 import { ThumbSnapper } from '@/components/thumb-snaps';
 import { useReduceMotion } from '@/motion/use-reduce-motion';
 import { startStore } from '@/state/purchase';
+import { migrateTheory } from '@/state/theory';
 import { loadAppearance, useAppearance, type AppearancePref } from '@/state/prefs';
 import { haptic } from '@/components/haptics';
 import { useColors, usePlainColors } from '@/theme';
@@ -37,6 +38,8 @@ export function ErrorBoundary(props: ErrorBoundaryProps) {
 export const unstable_settings = { initialRouteName: '(tabs)' };
 // Connect to the App Store at launch: purchases that finish later still land, and Premium comes back on its own.
 void startStore();
+// The first Theory kept progress by chapter number; move it onto the new chapters before anything reads it.
+migrateTheory();
 
 /** Every screen that opens as a bottom sheet: each gets a light tap as it rises and as it goes, and a tick when its detent changes. */
 const SHEETS = new Set([

@@ -7,14 +7,20 @@
 > detailed icons were tried and dropped), fewer spinners and faster screens. Everything below this box is the paper, ink and
 > red direction from the interview: **parked, not in effect**. Don't build it unless the owner asks again.
 >
-> **December 2026 (owner): Theory.** Under the Play the hand card, a Theory group (the next chapter to read, All
-> chapters, Glossary). Theory's pages sit in the Train tab's stack on the same always-dark training field, with
-> "‹ Back" and a small centred title (`TheoryPage`, like the lobbies): the contents (17 chapter rows, a lock on the
-> Premium ones without Premium, a tick once read, the best quiz score), a chapter as one scrolling page (big rounded
-> title and summary, five sections as headed text with bullets and bold, the Remember line in a gold callout, three
-> example panels whose cards are real cards and whose answer opens under Show answer in a gold box, the quiz with
-> each option a row that turns gold with a tick when right and grey with a cross when picked wrongly, then a blue
-> Practise this bar and the next chapter), and a searchable Glossary. Cards inside running text are coloured by suit.
+> **December 2026 (owner): Theory** (version 5, 27 Dec: 56 chapters). Under the Play the hand card, a Theory group
+> (Continue or Start with, All chapters, Quick reference, Glossary). Theory's pages sit in the Train tab's stack on the
+> same always-dark training field, with "‹ Back" and a small centred title (`TheoryPage`, like the lobbies). The
+> contents: Continue, Quick reference and Glossary on one panel, a level filter (All, Beginner, Middle, Advanced), then
+> the chapters on one panel per part, each row with its level, minutes and summary, a lock, a tick once finished and
+> the best quiz score. A chapter is one section at a time: its part, level and time, the title, then "In this chapter"
+> (every section, a tick once done, then Remember, mistakes and quiz) on the first section and a small "Section 2 of 5
+> · All sections" capsule after; the section's text, its three example panels (cards drawn as real cards, the usual
+> cash game as a quiet caption and any other game as a blue pill, the answer opening in a gold box under Show answer,
+> the second and third folded to their titles) and a wide blue Next section bar. The end: the Remember callout in gold,
+> the common mistakes (a grey cross on the mistake, a gold tick on Better), the quiz (each option a row that turns gold
+> with a tick when right and grey with a cross when picked wrongly), a blue Practise this bar, Read next and the next
+> chapter. Quick reference charts are a plain table when three short columns fit, otherwise one card a row with each
+> cell under its column's name; cells that are only cards are drawn as cards. Cards in running text are coloured by suit.
 >
 > **December 2026 (owner): Play the hand.** The Train tab opens on a blue `LivingCard`, "Play the hand", with a fanned
 > ace and king and one white capsule (Deal me in, then Play the next hand). The hand screen is always dark on the

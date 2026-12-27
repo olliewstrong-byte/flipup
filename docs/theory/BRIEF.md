@@ -1,11 +1,13 @@
-# FlipUp: Theory feature handoff (build brief + full content)
+# FlipUp: Theory feature handoff, version 5 (build brief + full content)
 
-This file has everything the app code session needs to build the **Theory** section of FlipUp's **Train** tab.
+This file has everything the app code session needs to build or upgrade the **Theory** section of FlipUp's **Train** tab.
 
-- **Part A** is the build brief: what the feature is, how the content file is structured, how to parse it, how each part should look and behave, premium gating, the link to the hand trainer, and a checklist for "done".
-- **Part B** is the complete book content: all 17 chapters plus the glossary, exactly as written and checked. It sits between the markers `<<<THEORY CONTENT START>>>` and `<<<THEORY CONTENT END>>>`. Use it word for word. Don't rewrite, shorten or "improve" the poker text. Every number in it has been checked, and the wording follows strict content rules (see A11).
+- **Part A** is the build brief: what the feature is, how the content is structured, how each screen should behave, premium gating, the link to the hand trainer, and a "done" checklist.
+- **Part B** is the complete book: all 56 chapters, 18 quick-reference charts and the glossary. It sits between `<<<THEORY CONTENT START>>>` and `<<<THEORY CONTENT END>>>`.
 
-If an older copy of the theory content is already in the app, **replace it completely** with Part B. This is the second, deeper version (see A14).
+**How to use it.** This file is large (about 1023 KB), so don't read all of it into the conversation. Read Part A, then bundle **`theory-content.json`**, which holds exactly the same book, already converted, without the Sources lists. Part B is there as the human-readable master copy and as a fallback if the JSON file is missing.
+
+**Use the poker text word for word.** Don't rewrite, shorten or "improve" it. If an older copy of the theory content is in the app, **replace it completely**: the structure has changed (see A12).
 
 ---
 
@@ -13,370 +15,378 @@ If an older copy of the theory content is already in the app, **replace it compl
 
 ## A1. What the feature is
 
-- A new **Theory** section inside the existing **Train** tab of the FlipUp iPhone app.
-- It's a short poker strategy book: **17 chapters** in a fixed order, plus a **glossary** of 108 terms.
-- Each chapter teaches one concept with:
-  - a one-line summary;
-  - 5 short sections that build from simple to deeper;
+A **Theory** section inside the existing **Train** tab: a structured poker course for cash games and tournaments.
+
+- **56 chapters in 10 parts**, in a fixed order.
+- **18 quick-reference charts**, such as hand rankings, outs, bet-size maths and opening ranges.
+- A **glossary of 205 terms**.
+- Each chapter has:
+  - a one-line summary, a level (Beginner, Intermediate or Advanced), a reading time and 3 "read next" links;
+  - 4 or 5 sections, each teaching one idea;
+  - **exactly 3 worked examples directly after every section**, each a question with an answer to reveal;
   - a one-sentence "Remember" takeaway;
-  - 3 worked example hands, each a question with a reveal-able answer;
+  - **3 common mistakes**, each with a better habit;
   - a 3-question multiple-choice quiz;
-  - a **"Practise this"** button that sends the user to the existing hand trainer, filtered to the chapter's 1 to 4 practice topics.
-- **Chapters 1 and 2 are free. Chapters 3 to 17 are Premium.**
-- Each chapter also has a **Sources** list. It's for our records only and must **never be shown in the app**.
+  - a **"Practise this"** button that opens the hand trainer, filtered to the chapter's topics.
+- **Chapters 1 and 2 are free. Chapters 3 to 56 are Premium.**
 
 ## A2. Content at a glance
 
 | Item | Count |
 |---|---|
-| Chapters | 17 (Ch1 to 2 Free, Ch3 to 17 Premium) |
-| Sections | 85 (exactly 5 per chapter, about 110 to 150 words each) |
-| "Remember" lines | 17 (one per chapter) |
-| Worked examples | 51 (exactly 3 per chapter) |
-| Quiz questions | 51 (exactly 3 per chapter) |
-| Quiz options per question | 2, 3 or 4 (38 have 4, 11 have 3, 2 have 2) |
-| Glossary terms | 108, sorted A to Z (terms starting with a digit, like "3-bet", come first) |
-| Practice topics used | 37 allowed names (list in A9) |
-| Total size of Part B | about 157 KB of Markdown |
+| Parts | 10 |
+| Chapters | 56 |
+| Sections | 266 (4 or 5 per chapter, about 95 to 168 words each) |
+| Worked examples | 798 (exactly 3 per section, so 12 or 15 per chapter) |
+| Common mistakes | 168 (exactly 3 per chapter, each with a better habit) |
+| Quiz questions | 168 (exactly 3 per chapter, with 2, 3 or 4 options each) |
+| Quick-reference charts | 18 |
+| Glossary terms | 205, sorted A to Z (terms starting with a digit come first) |
+| Practice topics used | all 37 allowed names (list in A8) |
 
 ## A3. Chapter list
 
-| # | Title | Tier | Practise this topics |
-|---|---|---|---|
-| 1 | Position | Free | Pot control, Hand reading |
-| 2 | Starting hands and opening ranges | Free | Range thinking, 3-bet bluffing |
-| 3 | Pot odds and equity | Premium | Pot odds, Pricing out draws |
-| 4 | Outs and drawing hands | Premium | Semi-bluffing, Pot odds, Pricing out draws |
-| 5 | Thinking in ranges | Premium | Range thinking, Hand reading, Range advantage |
-| 6 | Board texture | Premium | Range advantage, Paired boards |
-| 7 | Bet sizing | Premium | Value sizing, Reading bet sizes, Overbets, Pricing out draws |
-| 8 | Continuation betting | Premium | Range advantage, Semi-bluffing, Planning a bluff |
-| 9 | Value betting and thin value | Premium | Value betting, Thin value, Value sizing |
-| 10 | Bluffing and semi-bluffing | Premium | Bluffing, Semi-bluffing, River bluffing, Planning a bluff |
-| 11 | Bluff catching and showdown value | Premium | Bluff-catching, Showdown value, Inducing bluffs |
-| 12 | Pot control, slow-playing and trapping | Premium | Pot control, Slow-playing, Trapping, Fast-playing |
-| 13 | Stack-to-pot ratio (SPR) and planning a hand | Premium | Stack-to-pot planning, Stack sizes, Fast-playing |
-| 14 | Multiway pots | Premium | Multiway play, Reading raises |
-| 15 | Reading raises and big bets | Premium | Reading raises, River raises, Reading bet sizes, Reading small bets |
-| 16 | Player types and adjusting to them | Premium | Player types, Exploiting a player, Using your image |
-| 17 | Tournament basics: short stacks, shoving and the bubble | Premium | Short stacks, Shoving, Bubble play, Tournament survival |
+| # | Title | Part | Tier | Level | ID | Practise this topics |
+|---|---|---|---|---|---|---|
+| 1 | Position | 1. Foundations | Free | Beginner | `position` | Pot control, Hand reading |
+| 2 | Starting hands and opening ranges | 1. Foundations | Free | Beginner | `starting-hands` | Range thinking, 3-bet bluffing |
+| 3 | Pot odds and equity | 1. Foundations | Premium | Beginner | `pot-odds` | Pot odds, Pricing out draws |
+| 4 | Outs and drawing hands | 1. Foundations | Premium | Beginner | `outs` | Semi-bluffing, Pot odds, Pricing out draws |
+| 5 | Thinking in ranges | 1. Foundations | Premium | Beginner | `ranges` | Range thinking, Hand reading, Range advantage |
+| 6 | Quick maths at the table | 1. Foundations | Premium | Beginner | `table-maths` | Pot odds, Value sizing, Semi-bluffing, Bluff-catching |
+| 7 | Calling raises before the flop | 2. Before the flop | Premium | Intermediate | `calling-raises` | Stack sizes, Range thinking, Multiway play, Pot odds |
+| 8 | 3-betting and squeezing | 2. Before the flop | Premium | Intermediate | `three-betting` | 3-bet bluffing, Raise sizing, Range thinking |
+| 9 | Facing 3-bets and playing 4-bet pots | 2. Before the flop | Premium | Intermediate | `facing-three-bets` | Raise sizing, Pot odds, Stack-to-pot planning, Range thinking |
+| 10 | Playing from the blinds | 2. Before the flop | Premium | Intermediate | `blinds` | Pot odds, Range thinking, 3-bet bluffing |
+| 11 | Blind against blind | 2. Before the flop | Premium | Intermediate | `blind-battles` | Range thinking, Pot odds, Range advantage, Exploiting a player |
+| 12 | Limpers, limped pots, straddles and antes | 2. Before the flop | Premium | Beginner | `limped-pots` | Exploiting a player, Raise sizing, Stack sizes, Multiway play |
+| 13 | Board texture | 3. The flop | Premium | Beginner | `board-texture` | Range advantage, Paired boards |
+| 14 | Bet sizing | 3. The flop | Premium | Beginner | `bet-sizing` | Value sizing, Reading bet sizes, Overbets, Pricing out draws |
+| 15 | Continuation betting | 3. The flop | Premium | Beginner | `c-betting` | Range advantage, Semi-bluffing, Planning a bluff |
+| 16 | Playing against a c-bet | 3. The flop | Premium | Intermediate | `facing-c-bets` | Pot odds, Semi-bluffing, Reading small bets, Range advantage |
+| 17 | Raising after the flop | 3. The flop | Premium | Intermediate | `postflop-raises` | Semi-bluffing, Raise sizing, Reading raises, Paired boards |
+| 18 | 3-bet pots after the flop | 3. The flop | Premium | Intermediate | `three-bet-pots` | Stack-to-pot planning, Range advantage, Pot control, Value sizing |
+| 19 | Playing the turn | 4. The turn and river | Premium | Intermediate | `turn-play` | Planning a bluff, Range advantage, Semi-bluffing, Overbets |
+| 20 | How new cards change the hand | 4. The turn and river | Premium | Intermediate | `runouts` | Range advantage, Hand reading, Planning a bluff, Reading bet sizes |
+| 21 | When the betting stops | 4. The turn and river | Premium | Intermediate | `when-checked-to` | Bluffing, Overbets, Thin value, Showdown value |
+| 22 | Value betting and thin value | 4. The turn and river | Premium | Beginner | `value-betting` | Value betting, Thin value, Value sizing |
+| 23 | Bluffing and semi-bluffing | 4. The turn and river | Premium | Intermediate | `bluffing` | Bluffing, Semi-bluffing, River bluffing, Planning a bluff |
+| 24 | Bluff catching and showdown value | 4. The turn and river | Premium | Intermediate | `bluff-catching` | Bluff-catching, Showdown value, Inducing bluffs |
+| 25 | River decisions | 4. The turn and river | Premium | Intermediate | `river-play` | River bluffing, River raises, Thin value, Value sizing |
+| 26 | Overbets and unusual bet sizes | 4. The turn and river | Premium | Advanced | `overbets` | Overbets, Range advantage, River bluffing, Reading bet sizes |
+| 27 | Pot control, slow-playing and trapping | 5. Planning and reading hands | Premium | Beginner | `pot-control` | Pot control, Slow-playing, Trapping, Fast-playing |
+| 28 | Stack-to-pot ratio (SPR) and planning a hand | 5. Planning and reading hands | Premium | Intermediate | `spr` | Stack-to-pot planning, Stack sizes, Fast-playing |
+| 29 | Multiway pots | 5. Planning and reading hands | Premium | Intermediate | `multiway` | Multiway play, Reading raises |
+| 30 | Reading raises and big bets | 5. Planning and reading hands | Premium | Intermediate | `reading-raises` | Reading raises, River raises, Reading bet sizes, Reading small bets |
+| 31 | Reading betting lines | 5. Planning and reading hands | Premium | Intermediate | `betting-lines` | Hand reading, Reading bet sizes, Reading raises, Bluff-catching |
+| 32 | Playing common hand types | 5. Planning and reading hands | Premium | Intermediate | `hand-types` | Pot control, Fast-playing, Semi-bluffing, Planning a bluff |
+| 33 | Playing special boards | 5. Planning and reading hands | Premium | Intermediate | `special-boards` | Range advantage, Reading raises, Pot control, Value sizing |
+| 34 | Balance and exploitation | 6. The theory behind it | Premium | Advanced | `balance` | Exploiting a player, Range thinking, Reading bet sizes, Overbets |
+| 35 | Building a range across three streets | 6. The theory behind it | Premium | Advanced | `range-building` | Planning a bluff, Range thinking, Range advantage, Overbets |
+| 36 | Blockers, protection and the value of a bet | 6. The theory behind it | Premium | Advanced | `blockers-ev` | River bluffing, Planning a bluff, Semi-bluffing, Range thinking |
+| 37 | Game theory and solvers in plain English | 6. The theory behind it | Premium | Advanced | `game-theory` | Range thinking, Exploiting a player, Planning a bluff, Range advantage |
+| 38 | Player types and adjusting to them | 7. Opponents and formats | Premium | Beginner | `player-types` | Player types, Exploiting a player, Using your image |
+| 39 | How typical players go wrong | 7. Opponents and formats | Premium | Beginner | `typical-leaks` | Exploiting a player, Player types, Bluffing, Value sizing |
+| 40 | Stack depths and table sizes | 7. Opponents and formats | Premium | Intermediate | `formats` | Stack sizes, Stack-to-pot planning, Range thinking, Exploiting a player |
+| 41 | Playing very deep | 7. Opponents and formats | Premium | Advanced | `deep-stacks` | Stack sizes, Stack-to-pot planning, Overbets, Pot control |
+| 42 | All-ins, side pots and cash game extras | 7. Opponents and formats | Premium | Intermediate | `side-pots` | Multiway play, Stack sizes, Shoving, Pot odds |
+| 43 | Tournament basics: short stacks, shoving and the bubble | 8. Tournaments | Premium | Beginner | `tournament-basics` | Short stacks, Shoving, Bubble play, Tournament survival |
+| 44 | Playing each stage of a tournament | 8. Tournaments | Premium | Intermediate | `tournament-stages` | Short stacks, Shoving, Stack sizes, Tournament survival |
+| 45 | Tournament hands before the flop | 8. Tournaments | Premium | Intermediate | `tournament-preflop` | Pot odds, Stack sizes, Tournament survival, Shoving |
+| 46 | ICM and final tables | 8. Tournaments | Premium | Advanced | `icm` | Bubble play, Tournament survival, Stack sizes, Shoving |
+| 47 | Satellites, bounties and other formats | 8. Tournaments | Premium | Intermediate | `tournament-formats` | Tournament survival, Bubble play, Shoving, Pot odds |
+| 48 | Heads-up, deals and finishing a tournament | 8. Tournaments | Premium | Advanced | `closing-out` | Short stacks, Shoving, Tournament survival, Player types |
+| 49 | Table rules, etiquette and online habits | 9. The player | Premium | Beginner | `table-rules` | Raise sizing, Showdown value, Reading bet sizes |
+| 50 | Tells and timing | 9. The player | Premium | Beginner | `tells` | Hand reading, Reading bet sizes, Player types, Using your image |
+| 51 | Bankroll, variance and mindset | 9. The player | Premium | Beginner | `mindset` | Exploiting a player, Tournament survival, Pot odds |
+| 52 | Poker myths that cost chips | 9. The player | Premium | Beginner | `poker-myths` | Pot odds, Value sizing, Range thinking, Exploiting a player |
+| 53 | Studying, choosing games and fixing leaks | 9. The player | Premium | Beginner | `improving` | Hand reading, Range thinking, Exploiting a player, Player types |
+| 54 | Tough spots and how to solve them | 10. Putting it together | Premium | Advanced | `tough-spots` | Reading raises, Bluff-catching, Stack-to-pot planning, Showdown value |
+| 55 | Full cash game hands, street by street | 10. Putting it together | Premium | Intermediate | `cash-walkthroughs` | Stack-to-pot planning, Hand reading, Value betting, Semi-bluffing |
+| 56 | Full tournament hands and situations | 10. Putting it together | Premium | Intermediate | `tournament-walkthroughs` | Tournament survival, Short stacks, Bubble play, Shoving |
 
-Always show chapters in this order. Chapter numbers are part of the titles.
+Always show chapters in this order, grouped under their part titles.
 
-## A4. Exact structure of the content (Part B)
+## A4. The JSON file (recommended)
 
-Part B is Markdown with a strict, regular structure. I checked it with a script: every chapter, example and quiz question below follows it with no exceptions.
+`theory-content.json` is UTF-8 and loads with a plain `JSONDecoder`. Its shape is:
 
-### A4.1 Top of the file (before Chapter 1)
+```json
+{
+  "version": 5,
+  "chapters": [
+    {
+      "number": 1, "id": "position", "level": "Beginner", "minutes": 16,
+      "related": ["starting-hands", "c-betting", "pot-control"],
+      "commonMistakes": [ { "mistake": "…", "better": "…" } ], "part": "1. Foundations", "title": "Position",
+      "isPremium": false, "summary": "…", "practiseTopics": ["…"],
+      "sections": [
+        {
+          "id": "position-1", "heading": "…", "body": "…",
+          "examples": [
+            { "id": "position-1-1", "title": "…", "format": "…", "you": "…", "opponents": "…",
+              "action": "…", "board": "…", "question": "…", "answer": "…", "why": "…" }
+          ]
+        }
+      ],
+      "remember": "…",
+      "quiz": [ { "question": "…", "options": ["…"], "correctIndex": 0, "why": "…" } ]
+    }
+  ],
+  "quickReference": [
+    { "id": "outs", "title": "…", "intro": "…", "columns": ["…"], "rows": [["…"]], "note": "…" }
+  ],
+  "glossary": [ { "term": "…", "definition": "…" } ]
+}
+```
+
+- **Ids are stable.** Save progress and quiz scores against `id`, not against chapter numbers, because numbers can change if chapters are added.
+- `correctIndex` counts from 0.
+- `related` holds chapter ids for the "Read next" links. `minutes` is an estimated reading time.
+- In `quickReference`, every row has the same number of cells as `columns`. `note` can be empty.
+- `body` uses simple Markdown: paragraphs separated by blank lines, `- ` bullets, `1. ` numbered lists and `**bold**`. Nothing else.
+
+### Swift model
+
+```swift
+struct TheoryBook: Codable { let version: Int; let chapters: [TheoryChapter]; let quickReference: [ReferenceChart]; let glossary: [GlossaryEntry] }
+
+struct TheoryChapter: Codable, Identifiable {
+    let number: Int
+    let id: String
+    let level: String                  // Beginner, Intermediate or Advanced
+    let minutes: Int
+    let related: [String]              // chapter ids
+    let commonMistakes: [CommonMistake] // always 3
+    let part: String
+    let title: String
+    let isPremium: Bool
+    let summary: String
+    let practiseTopics: [String]
+    let sections: [TheorySection]
+    let remember: String
+    let quiz: [QuizQuestion]
+}
+
+struct TheorySection: Codable, Identifiable {
+    let id: String
+    let heading: String
+    let body: String
+    let examples: [TheoryExample]      // always 3
+}
+
+struct TheoryExample: Codable, Identifiable {
+    let id: String
+    let title, format, you, opponents, action, board, question, answer, why: String
+}
+
+struct CommonMistake: Codable { let mistake: String; let better: String }
+struct QuizQuestion: Codable { let question: String; let options: [String]; let correctIndex: Int; let why: String }
+struct ReferenceChart: Codable, Identifiable { let id, title, intro: String; let columns: [String]; let rows: [[String]]; let note: String }
+struct GlossaryEntry: Codable { let term: String; let definition: String }
+```
+
+## A5. The Markdown structure (Part B, fallback)
 
 ```
 Status: <one line>
+Notes for the app session … / Contents …        (ignore everything before the first "## Chapter")
 
-Notes for the app session:
-- <note>
-- <note>
-- <note>
-```
-
-The status line and the notes are **for developers, not users**. Don't show them in the app. The three notes say:
-1. Example games use blinds of 1/2 unless stated, so 100 big blinds = 200 chips.
-2. Equity figures are marked "about". They were calculated by full enumeration or large simulation against the exact hand or range written next to them. Re-check them with the app's own equity engine if it has one.
-3. Opening ranges are given as hand lists, with the share of all 1,326 starting combinations in brackets.
-
-### A4.2 Each chapter (repeats 17 times, in order)
-
-```
 ## Chapter N: <Title>
+- Chapter ID: <id>
+- Part: <number. name>
 - Free or Premium: <Free|Premium>
-- One-line summary: <text, under 100 characters>
-- Practise this topics: <Topic>, <Topic>, ...        (1 to 4 names from the allowed list in A9)
+- One-line summary: <text>
+- Level: <Beginner|Intermediate|Advanced>
+- Reading time: about <n> minutes
+- Practise this topics: <Topic>, <Topic>
+- Read next: <n. Title>; <n. Title>; <n. Title>
 
-### Sections
+### Section 1: <Heading>
 
-#### <Section heading>
-<section body: paragraphs, and sometimes a bullet list or numbered list>
+<body>
 
-#### <Section heading>
-...                                                   (exactly 5 sections)
+#### Example 1: <Title>
+- Format: …
+- You: …
+- Opponent(s): …
+- Action so far: …
+- Board: …
+- The question: …
+- The answer: …
+- Why: …
+
+#### Example 2: …
+#### Example 3: …
+
+### Section 2: …                                 (4 or 5 sections)
 
 ### Remember
 <one sentence>
 
-### Examples
-
-#### Example 1: <Example title>
-- Format: <game description>
-- You: <seat, and your two cards>
-- Opponent(s): <who you're up against, often with a player-type description>
-- Action so far: <every action and bet size, street by street>
-- Board: <cards, or "No flop yet">
-- The question: <the decision to make>
-- The answer: <the correct play>
-- Why: <2 to 5 sentences with the maths>
-
-#### Example 2: ...
-#### Example 3: ...                                   (exactly 3 examples)
+### Common mistakes
+- Mistake: <text> Better: <text>                 (3 lines)
 
 ### Quiz
 
 #### Question 1
-- The question: <text>
-- Options: A) <text>. B) <text>. C) <text>. D) <text>.     (2 to 4 options, all on ONE line)
-- The correct option: <A|B|C|D>
-- Why: <text>
-
-#### Question 2 ...
-#### Question 3 ...                                   (exactly 3 questions)
+- The question: …
+- Options: A) … B) … C) …                        (2 to 4 options on ONE line)
+- The correct option: <letter>
+- Why: …
 
 ### Sources (not shown in the app)
-- <source line>
-- ...
-```
+- …
 
-### A4.3 Glossary (after Chapter 17, at the end of the file)
+## Quick reference
+### <Chart title>
+<intro>
+| a Markdown table |
+<optional note>
 
-```
 ## Glossary
 - <Term>: <definition>
-- <Term>: <definition>
-...                                                   (108 lines, sorted A to Z)
 ```
 
-Split each line on the **first** `": "` (colon then space) only. Some definitions contain more colons, like the MDF formula, and some terms contain brackets, like "C-bet (continuation bet)", "ICM (Independent Chip Model)" and "MDF (minimum defence frequency)".
+If you parse this instead of the JSON:
+- Split field lines on the label and keep the rest as it is. Values can contain colons. The label really is `Opponent(s)`, with brackets.
+- Split options with `(?:^|\s)([A-D])\)\s`.
+- Split glossary lines on the first `": "` only.
+- Stop reading a chapter at `### Sources`.
 
-## A5. Parsing rules and edge cases
+## A6. Screens and behaviour
 
-Two approaches are recommended. Either is fine:
-- **(a) Preferred: convert once to JSON** with a small script or a build step, and bundle the JSON. That makes it easy to check, quick to load and easy to localise later.
-- **(b) Parse the Markdown at runtime** from a bundled `.md` file.
+### Theory home
+- Chapters grouped under the 10 part titles. Each row shows the number, title, summary, level, reading time, a lock on Premium chapters for free users, and progress.
+- An overall progress line, such as "4 of 56 chapters finished".
+- "Continue where you left off", if progress is saved.
+- A **Quick reference** entry point and a **Glossary** entry point.
+- Optional: a filter by level. A new player can follow the Beginner chapters first.
+- Tapping a locked chapter opens the app's existing paywall.
 
-The rules, in order:
+### Chapter screen
+With 12 to 15 examples per chapter, one endless scrolling page would feel heavy. Recommended layout:
 
-1. **Ignore** everything before the first `## Chapter `: the status line and the developer notes.
-2. **Chapters:** split on lines matching `^## Chapter (\d+): (.+)$`. The block ends at the next `## Chapter` or at `## Glossary`.
-3. **Chapter fields:** the three lines straight after the heading:
-   - `^- Free or Premium: (Free|Premium)$`
-   - `^- One-line summary: (.+)$`
-   - `^- Practise this topics: (.+)$`. Split this value on `", "`. Topic names never contain commas.
-4. **Sections:** inside `### Sections`, split on `^#### (.+)$`. The body is everything up to the next `#### ` or `### Remember`. Bodies can contain:
-   - plain paragraphs, separated by a blank line or simply following each other;
-   - **bullet lists** (lines starting with `- `);
-   - **numbered lists** (lines starting with `1. `, `2. `, …);
-   - **bold** text wrapped in `**double asterisks**`, usually a label at the start of a bullet, like `- **Loose-passive players,** often called…`.
+1. **Chapter header:** title, summary, and the list of sections with a tick on each finished one.
+2. **One section at a time:** the heading and text, followed by its 3 example cards. "Next section" at the bottom.
+3. After the last section: the **Remember** callout, the **Common mistakes** card, the **quiz**, then **Practise this**, the **Read next** links and "Next chapter".
 
-   Render these as rich text. SwiftUI's `AttributedString(markdown:)` with `.inlineOnlyPreservingWhitespace`, or a simple line-based renderer, handles all of them. No other Markdown is used: no links, images, tables, code, italics or headings inside bodies.
-5. **Remember:** the single paragraph under `### Remember`.
-6. **Examples:** inside `### Examples`, split on `^#### Example (\d+): (.+)$`. Each has exactly these 8 field lines, always in this order, each on one line:
-   `- Format:`, `- You:`, `- Opponent(s):`, `- Action so far:`, `- Board:`, `- The question:`, `- The answer:`, `- Why:`
-   - The field label really is `Opponent(s)`, with brackets. Escape them in a regex.
-   - Match on the label prefix and take the rest of the line as the value. Values can contain colons, like "a 10 makes 9-10-J-Q-K: 4 outs", so split on the **first** `": "` after the label.
-   - `Board:` is either a list of cards separated by spaces (3 to 5 cards, like `Q♣ 8♦ 4♣ 9♥ 2♠`) or the exact text `No flop yet` for preflop examples. There are 10 of these, in Chapters 1, 2, 3, 5, 13 and 17.
-7. **Quiz:** inside `### Quiz`, split on `^#### Question (\d+)$`. Each question has 4 field lines: `- The question:`, `- Options:`, `- The correct option:`, `- Why:`.
-   - **Options are all on one line.** Split them with the regex `(?:^|\s)([A-D])\)\s`. Each match is an option letter, and the option's text runs to the next match or the end of the line. Trim the trailing full stop from each option's text when displaying, or leave it in, but be consistent.
-   - Questions have 2, 3 or 4 options. Never assume 4.
-   - Option text can contain brackets and cards, like `A) Q♥ J♥ (a missed straight draw: it needed a 10).` The split regex above handles this correctly. I tested it on all 51 questions.
-   - `The correct option` is a single letter that's always one of the listed options.
-8. **Sources:** the heading is exactly `### Sources (not shown in the app)`. **Parse it if you like, but never display it.** It's simplest to just stop reading the chapter at this heading.
-9. **Glossary:** after `## Glossary`, every line starting with `- ` is one entry. Split on the first `": "`.
-10. **Encoding:** UTF-8. The content uses `♠ ♥ ♦ ♣`, `÷`, `×`, `–`, curly apostrophes may appear, and percentages like `about 33%`. Keep it UTF-8 end to end.
+In Part 10, two chapters follow complete hands: "Full cash game hands, street by street" and "Full tournament hands and situations". Their 3 examples are decisions in order, so always show them as 1, 2, 3 and never shuffle them.
 
-## A6. Suggested data model (Swift)
+### Example cards
+- Show the title, You, Opponent(s), Action so far, Board and The question.
+- Show **Format** as a small caption. 647 of the 798 examples use the default cash game, so only make it stand out when it's different.
+- A **"Show answer"** button reveals **The answer** (prominent) and **Why** (normal text).
+- Collapse examples 2 and 3 to their titles until tapped, so the page stays tidy. All three must be easy to see and open.
 
-```swift
-struct TheoryBook: Codable {
-    let chapters: [TheoryChapter]
-    let glossary: [GlossaryEntry]
-}
+### Common mistakes
+- One card per chapter with 3 rows. Show the mistake with a cross and the better habit under it with a tick. Don't rely on colour alone.
 
-struct TheoryChapter: Codable, Identifiable {
-    let id: Int                 // chapter number, 1...17
-    let title: String           // e.g. "Position"
-    let isPremium: Bool         // false for 1 and 2, true for 3...17
-    let summary: String         // one-line summary
-    let practiseTopics: [String]// 1...4 names from the allowed list
-    let sections: [TheorySection]   // exactly 5
-    let remember: String
-    let examples: [TheoryExample]   // exactly 3
-    let quiz: [QuizQuestion]        // exactly 3
-    // sources intentionally NOT included in the shipped model
-}
+### Quiz
+- 2, 3 or 4 tappable options. On tap, lock the answer, mark right or wrong, highlight the correct one and show **Why**.
+- Show the score out of 3, save the best score per chapter `id`, and offer "Try again".
 
-struct TheorySection: Codable {
-    let heading: String
-    let body: String            // Markdown: paragraphs, "- " bullets, "1. " lists, **bold**
-}
+### Quick reference
+- A list of the 18 charts. Each opens as a clean table with its intro above and its note below.
+- Some tables have 5 columns. On a narrow screen, let them scroll sideways with the first column fixed, or show each row as a small card.
+- Suits in the example hands use the same colours as everywhere else.
 
-struct TheoryExample: Codable {
-    let number: Int
-    let title: String
-    let format: String
-    let you: String
-    let opponents: String
-    let actionSoFar: String
-    let board: [String]?        // nil when "No flop yet"; otherwise card strings like "Q♣"
-    let boardText: String       // the raw line, e.g. "No flop yet"
-    let question: String
-    let answer: String
-    let why: String
-}
+### Glossary
+- A to Z and searchable. Tappable terms inside chapter text are optional.
 
-struct QuizQuestion: Codable {
-    let number: Int
-    let question: String
-    let options: [QuizOption]   // 2...4
-    let correctLetter: String   // "A"..."D"
-    let why: String
-}
+### Never shown to users
+- The status line, developer notes, contents list and `Chapter ID` lines from the Markdown, and every **Sources** list.
 
-struct QuizOption: Codable {
-    let letter: String          // "A"..."D"
-    let text: String
-}
+## A7. Cards, boards and maths
 
-struct GlossaryEntry: Codable {
-    let term: String
-    let definition: String
-}
-```
+- Cards are rank plus suit symbol: `A♠ K♥ 10♦ 2♣`. **Ten is `10`, never `T`.** Show them as card chips in the trainer's style.
+- **`board`** is one of:
+  - 3 to 5 cards separated by spaces (541 examples);
+  - `No flop yet` (246 examples), shown as text or hidden;
+  - two boards, like `Version A: 8♦ 4♣ 2♠. Version B: 9♥ 8♥ 7♣.` (5 examples in Chapters 13, 15 and 35);
+  - `No board in this game` (6 examples in Chapters 34 and 48).
+- **`you`** is usually a seat and two cards, like `Button, Q♥ J♥`. About 55 are different: two versions, several hands to compare, or a situation with no cards ("A player choosing between two tables"). **So don't force it into two card chips.** Find card tokens with `(10|[2-9AKQJ])[♠♥♦♣]`, turn those into chips, and leave the rest as text.
+- Apply the same rule to every other field. Hand types without suits, like "A-K" or "9-8 suited", stay as plain text.
+- Maths is plain text, like `13 ÷ 45 = 29%`. Show it as written.
+- Everything is in chips. Never add currency symbols.
 
-## A7. Screens and behaviour
+## A8. "Practise this"
 
-### A7.1 Theory home (inside the Train tab)
-
-- A header like "Theory", and a short line such as "Learn the ideas behind every decision."
-- A list of the 17 chapters in order. Each row shows:
-  - the chapter number and title;
-  - the one-line summary as a subtitle;
-  - a **lock icon** on Premium chapters for non-Premium users;
-  - progress state, if you track it: not started, read, or quiz passed with the best score (for example 2/3).
-- A **Glossary** entry point, either as a row at the bottom of the list or as a button in the header.
-- If a free user taps a locked chapter, show the app's existing Premium paywall or upsell. You could show a teaser first (title, summary and the first section's heading) before the paywall. That's a product choice.
-
-### A7.2 Chapter screen
-
-Top to bottom:
-1. **Title** ("Chapter 8: Continuation betting") and the **summary**.
-2. **Sections:** 5 headed blocks of rich text. They read well as one scrolling page. Swipeable cards also work, as long as the order is kept.
-3. **Remember:** one sentence in a highlighted callout box, like a key-takeaway card.
-4. **Examples:** 3 example cards. Recommended interaction:
-   - Show the setup first: the title, then Format, You, Opponent(s), Action so far, Board and The question. Render **cards as visual card chips** (see A8).
-   - Show a "Show answer" / "Reveal" button. On tap, reveal **The answer** (prominent) and **Why** (normal text).
-   - Optionally let the user commit to a guess before revealing. The examples are written as open questions, not multiple choice, so the reveal pattern is the natural fit.
-5. **Quiz:** 3 questions, one at a time or stacked.
-   - Show the question and its options as tappable buttons (2 to 4 of them).
-   - On tap, lock the answer: mark the chosen option right or wrong, highlight the correct one, and show **Why**.
-   - At the end, show the score out of 3. Store the best score per chapter, and offer "Try again".
-6. **Practise this:** a clear call-to-action button at the end of the chapter, and optionally also at the top. It opens the existing hand trainer filtered to the chapter's practice topics (see A9).
-7. Optional: "Next chapter" / "Previous chapter" navigation at the bottom.
-
-### A7.3 Glossary screen
-
-- An A to Z list of all 108 terms, each with its definition. It should be searchable.
-- Optional nice-to-have: in chapter text, make glossary terms tappable to show a small definition popover. Only do this if it's easy and reliable. Match whole words, case-insensitively, and only the first use in each section, so the text doesn't turn into a sea of links. The text already explains each term the first time it's used, so this is a bonus, not a requirement.
-
-### A7.4 Never shown to users
-
-- The status line and the "Notes for the app session" at the top of Part B.
-- Every `### Sources (not shown in the app)` block.
-
-## A8. Rendering cards, ranks and maths
-
-- Cards are written as rank plus suit symbol: `A♠ K♥ Q♦ J♣ 10♠ 9♥ … 2♣`. **Ten is written `10`, never `T`.**
-- Hands are written with a space between the two cards: `Q♥ J♥`.
-- Boards are cards separated by single spaces: `J♠ 9♠ 4♦ 2♣ 2♥`.
-- Suggested look: small card chips, with hearts and diamonds in red, and spades and clubs in black (or the app's own four-colour deck if it has one). Use the same card style as the hand trainer, so everything looks consistent.
-- **Card chips:** render the `You:` and `Board:` fields as chips. Elsewhere, cards inside running text, like "your A♠ blocks the nut flush", should stay inline text, just coloured if possible.
-- **Two-card shorthand without suits** (like "A-K", "Q-10", "9-8", "K-J suited") means a hand type, not specific cards. Leave it as plain text.
-- **Maths** is written in plain text, like `30 ÷ 103 = about 29%` or `0.5 × 0.5 = 0.25`. Display it as written. Don't reformat the numbers.
-- **Chips, not money.** Everything uses chips. Don't add currency symbols anywhere.
-
-## A9. "Practise this": link to the hand trainer
-
-- Each chapter lists 1 to 4 **practice topics**. All of them come from this fixed list of **37 allowed topic names**. Use the exact spelling, including capitals and hyphens:
+- Each chapter lists 1 to 4 topics from this fixed list of 37 names (exact spelling):
 
   Value sizing · Bluff-catching · Value betting · Thin value · Pot control · Hand reading · Semi-bluffing · Slow-playing · Bluffing · Stack-to-pot planning · Multiway play · Overbets · Showdown value · Inducing bluffs · Trapping · Reading raises · Range advantage · Player types · Planning a bluff · Exploiting a player · Fast-playing · Short stacks · 3-bet bluffing · Bubble play · Shoving · Pot odds · Range thinking · Pricing out draws · Paired boards · Reading bet sizes · Raise sizing · River bluffing · River raises · Reading small bets · Stack sizes · Tournament survival · Using your image
 
-- Pressing **Practise this** should open the existing hand trainer, which plays hands from `hands.md` (1,459 hands at the moment), showing only hands tagged with **any** of the chapter's topics.
-- **Important:** `hands.md` doesn't carry topic tags in the file itself. Each hand has a heading, Link, Channel and expert, Status, Game, Players in the hand, Hero, then street-by-street Action / Hero's decision / Why / Their range. If the trainer already assigns these topics to hands (from the same 37-name list), just filter on them. If it doesn't, the hands need tagging first. A hand can have several topics, and a keyword classifier plus a review would do. Without tags, "Practise this" has nothing to filter on.
-- If a chapter's topics match no hands, hide the button or show a friendly "Coming soon" state. Never open an empty trainer.
-- Some topics appear in several chapters (for example Range advantage, Pot odds, Semi-bluffing, Fast-playing, Pricing out draws, Reading raises, Planning a bluff, Value sizing, Pot control, Reading bet sizes). That's intended.
-- One allowed topic, **Raise sizing**, isn't used by any chapter (36 of the 37 are). That's fine. The list is the full vocabulary the trainer can use, not a requirement that every topic appears in the book.
-- Premium rules for the trainer itself follow whatever the app already does. A free user on Chapter 1 or 2 can press "Practise this" as long as the trainer allows free play for those topics.
+- The button opens the existing hand trainer (hands from `hands.md`, 1,459 at the moment), showing hands tagged with **any** of the chapter's topics.
+- **`hands.md` itself has no topic tags.** If the trainer already assigns these topics, filter on them. If not, the hands need tagging first.
+- If nothing matches, hide the button. Never open an empty trainer.
 
-## A10. Premium gating
+## A9. Premium gating
 
-- Free: **Chapter 1 (Position)** and **Chapter 2 (Starting hands and opening ranges)**, fully readable, with examples, quiz and "Practise this".
-- Premium: **Chapters 3 to 17.** Use the app's existing entitlement check and paywall. Don't build a new one.
-- The **Glossary** isn't gated in the content brief. The recommendation is to keep it free, because it helps people use Chapters 1 and 2. Gate it only if the product owner says so.
+- Free: Chapters 1 and 2 in full. Premium: Chapters 3 to 56. Use `isPremium` and the app's existing entitlement check and paywall.
+- The glossary and the hand rankings chart are recommended as free. The other quick-reference charts can be Premium.
 
-## A11. Content rules (important if anyone edits the text later)
+## A10. Content rules (for any later edit)
 
-The content was written to these rules. Any later edit must keep them:
-1. **Own words only.** Nothing is copied from books or videos.
-2. **No names in the content:** no coaches, channels, players, sites, books or events, and never phrases like "the expert" or "the video". Names appear **only** in the hidden Sources lists.
-3. **Accuracy first.** Where good players disagree, the text says so and gives the common view. No invented statistics.
-4. **Maths is shown,** and equity is always marked as approximate ("about 33%").
-5. **Ranges are described in words** (for example "pairs 4-4 or better, strong aces, K-Q"), not as percentages. Pot-odds percentages are fine, and opening-range sizes appear as percentages in brackets in Chapter 2.
-6. **Card claims are exact:** every straight, flush, outs count and combo count was checked against the actual cards.
-7. **Play chips only:** no real money and no currency symbols.
-8. **Plain English, second person ("you"),** with every poker term explained the first time it's used.
-9. **The standard theory comes first,** and exploits of typical lower-stakes players are presented as adjustments.
+1. Own words only, nothing copied.
+2. No names of coaches, channels, players, sites, books or events in the content. They appear only in the hidden Sources lists.
+3. Accuracy first. Where good players disagree, say so. No invented statistics.
+4. Show the maths, and mark equity as approximate.
+5. Describe opponents' ranges in words, not percentages.
+6. Card claims must be exact: straights, flushes, outs and combinations.
+7. Play chips only.
+8. Plain English, second person, each term explained the first time.
+9. Exactly 3 examples after every section.
+10. Standard theory first, then adjustments for typical players.
 
-## A12. Defaults behind the examples
+## A11. Defaults behind the numbers
 
-Useful if the app re-checks the numbers with its own engine:
-- **Default game:** cash game, 6 players, blinds 1/2, everyone has 200 chips (100 big blinds). Every example states its own format line, and a few differ: some short stacks, a 9-player tournament with antes in Chapter 17, and a 4-handed bubble.
-- **Preflop pot arithmetic** used throughout: a raise to 5 called by the big blind, with the small blind folding, makes a pot of 5 + 5 + 1 = 11.
-- **Equities** came from my own exact or large-sample calculator, using the exact hand or range written in the example. Ranges used where needed are written in words in each chapter's Sources list (for example the big blind's defending range against a button raise, in Chapter 6).
-- **Tournament prize maths** (Chapter 17, Example 3) uses the standard Independent Chip Model (Malmuth-Harville). Stacks 8,000 / 5,000 / 4,000 / 3,000, payouts 50/30/20, blinds 100/200. Folding keeps about 25.6% of the prize pool and calling and winning gives about 37.2%, so a call needs about 69% equity. A-Q offsuit has about 65% even against two random cards.
-- If the app's engine disagrees with a figure by more than about 1 percentage point, flag it rather than silently changing the text. The rounding was deliberate ("about").
+- Default game: cash, 6 players, blinds 1/2, 200 chips each (100 big blinds). A raise to 5 called by the big blind makes a pot of 5 + 5 + 1 = 11.
+- Pot sizes in the default game are worked out from every bet in "Action so far".
+- Prize values use the standard Independent Chip Model. Bubble factor = prize value lost ÷ prize value gained, and the equity needed at even odds = bubble factor ÷ (bubble factor + 1).
+- If the app's own equity engine differs from the text by more than about 1.5 points, flag it. Don't change the text silently.
+- The trainer's hands and the book's examples are separate on purpose. The book's examples were built to teach one idea each. Ignore `charlie-carrel-notes.md` and `hungry-horse-notes.md`: they belong to neither feature.
 
-## A13. How the theory book relates to hands.md
+## A12. What changed from version 2 (the copy that may be in the app)
 
-- `hands.md` is the **hand trainer content**: 1,459 real hands broken down street by street from strategy videos. It's a separate feature. Don't merge the two.
-- The **theory examples were built separately on purpose.** They're constructed hands that illustrate one concept cleanly, not copies of hands.md hands. So the book and the trainer give different, complementary practice.
-- The only link between them is the **"Practise this"** button (A9).
-- There are older files called `charlie-carrel-notes.md` and `hungry-horse-notes.md` from another session. **They are not part of either feature,** so ignore them. All trainer hands are in `hands.md` only.
+- **Structure:** examples moved from one block of 3 per chapter to **3 inside every section**. The old model (`examples` on the chapter) no longer fits.
+- **Size:** 17 chapters became 56, 85 sections became 266, 51 examples became 798, 51 quiz questions became 168, and 108 glossary terms became 205.
+- **New chapters before and after the flop:** calling raises; 3-betting and squeezing; facing 3-bets and 4-bet pots; the blinds; limped pots, straddles and antes; playing against a c-bet; 3-bet pots; the turn; the river; overbets; betting lines; common hand types; special boards.
+- **New theory chapters:** balance and exploitation; blockers and the value of a bet; game theory and solvers.
+- **New format and tournament chapters:** stack depths and table sizes; side pots and cash game extras; tournament stages; ICM and final tables; satellites and bounties; heads-up, deals and finishing.
+- **New player chapters:** table rules and etiquette; tells; bankroll and mindset; studying and leaks.
+- **Added in version 5:** quick maths at the table; blind against blind; raising after the flop; how new cards change the hand; when the betting stops; building a range across three streets; how typical players go wrong; playing very deep; tournament hands before the flop; poker myths; a section on mystery bounties; and the common mistakes lists.
+- **New Part 10, "Putting it together":** tough spots, 5 full cash game hands and 5 tournament situations, decision by decision.
+- **New features:** quick-reference charts, a stable chapter `id`, a `part`, a `level`, `minutes` and `related` chapters.
+- **Quiz answers are now spread across the options.** Keep the order as given.
+- **Renumbered:** if the app saved progress by chapter number, map old to new: 1→1, 2→2, 3→3, 4→4, 5→5, 6→13, 7→14, 8→15, 9→22, 10→23, 11→24, 12→27, 13→28, 14→29, 15→30, 16→38, 17→43.
+- **Corrections** to older text, including seat names at a 9-player table, several miscounted combinations, hands wrongly described as missed draws, the definition of range advantage, and some tournament wording.
+- Versions 3 and 4 also exist. If you were given one, replace it with this one. Chapter `id` values from versions 3 and 4 are unchanged, so progress saved by `id` still works. Chapter numbers have moved.
 
-## A14. What changed in this version (second pass)
+## A13. Done checklist
 
-If you built anything from an earlier version, here's what's different:
-- **Every chapter was rewritten in more depth.** Sections went from about 65 to 110 words to about 110 to 150 words, still exactly 5 per chapter.
-- **Every chapter now has exactly 3 examples and 3 quiz questions.** Chapters 9, 11, 13, 14, 15 and 16 each gained an example, and several quizzes gained or changed questions.
-- **The glossary grew from 87 to 108 terms.** New terms include: Bet-folding, Card removal, Combo draw, Delayed c-bet, Denying equity, Dirty outs, Double barrel, Dynamic board, Equity realisation, Exploiting a player, Inducing a bluff, Isolation raise, Linear range, Lojack, Nut advantage, Pot geometry, Reverse implied odds, Sandwiched, Shove, Static board and Value-owning yourself.
-- **Accuracy fixes:**
-  - Chapter 12's slow-play example now faces a big flop bet (8 into 11), since slow-playing against small bets usually loses value.
-  - Chapter 16, Example 1 no longer calls 5-4 a missed draw. It made a straight.
-  - Chapter 17 now says a 10 big blind button shoves "over 40%" of hands, not "about half".
-  - The Lojack definition is corrected.
-  - Two source titles are corrected (hidden lists only).
-- **Chapter titles, order, tiers and practice topics haven't changed.**
+- [ ] `theory-content.json` is bundled and decodes without errors (`version` is 5).
+- [ ] 56 chapters appear in order under 10 part titles. Chapters 1 and 2 are open, the rest locked for free users.
+- [ ] Every chapter shows its 3 common mistakes.
+- [ ] Every section shows its text and exactly 3 examples below it (798 in total).
+- [ ] Answers stay hidden until revealed.
+- [ ] The unusual `you` and `board` values from A7 display properly. Check Chapters 1, 2, 4, 5, 8, 13, 16, 23, 24, 25, 34, 35, 36, 38, 43, 46, 47, 48, 49, 50, 51, 52 and 53.
+- [ ] Quizzes handle 2, 3 and 4 options, and scores are saved by chapter `id`.
+- [ ] Old saved progress is mapped to the new chapters, or cleared on purpose.
+- [ ] "Practise this" filters by topic and never opens an empty trainer.
+- [ ] All 18 quick-reference charts open and are readable on the smallest supported phone.
+- [ ] "Read next" links open the right chapters, and locked ones show the paywall.
+- [ ] The glossary shows 205 searchable terms.
+- [ ] Sources, status line and developer notes never appear in the app.
+- [ ] No poker text was changed.
+- [ ] Dark mode, Dynamic Type and VoiceOver work (read "K♥" as "king of hearts").
 
-So: **replace all previous theory content with Part B.**
+## A14. Decisions left to the product owner
 
-## A15. Done checklist
-
-- [ ] Part B is bundled in the app, as Markdown or converted JSON, and loads without errors.
-- [ ] 17 chapters appear in order, with the correct titles.
-- [ ] Chapters 1 and 2 are open to everyone. Chapters 3 to 17 are locked behind the existing Premium entitlement.
-- [ ] Each chapter shows its summary, 5 sections (with bullets, numbered lists and bold rendered properly), the Remember callout, 3 examples and 3 quiz questions.
-- [ ] Example answers stay hidden until revealed. The answer and Why are shown on reveal.
-- [ ] Quiz questions handle 2, 3 or 4 options. Correct and incorrect answers are shown, then Why. The score is out of 3, and the best score is saved.
-- [ ] Cards in `You:` and `Board:` show as card chips with suit colours. "No flop yet" shows as text. Ten shows as "10".
-- [ ] "Practise this" opens the hand trainer filtered to the chapter's topics, and never opens an empty trainer.
-- [ ] Glossary: 108 entries, A to Z, searchable.
-- [ ] **The Sources lists, the status line and the developer notes never appear anywhere in the app.**
-- [ ] No poker text was changed. Spot-check a few chapters against Part B word for word.
-- [ ] Dynamic Type and dark mode look right, and long sections scroll smoothly.
-- [ ] Optional: reading progress and quiz results are saved, and the home list shows progress.
-
-## A16. Decisions left to the app session or product owner
-
-- Whether the Glossary is free (recommended) or Premium.
-- Whether locked chapters show a teaser before the paywall.
-- Single scrolling page or card-by-card layout for chapters.
-- Whether glossary terms are tappable inside chapter text.
-- How "Practise this" topics map onto the trainer's existing tags, or whether hands.md needs tagging first (see A9).
+- Glossary free (recommended) or Premium.
+- A teaser on locked chapters, or straight to the paywall.
+- One section per screen (recommended) or one long page.
+- Tappable glossary terms inside the text.
+- How hands get their topic tags, if they have none yet.
 
 ---
 
