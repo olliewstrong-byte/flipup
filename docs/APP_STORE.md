@@ -61,7 +61,7 @@ honestly (2.3.6), name at most 30 characters with no keyword stuffing (2.3.7), m
 
 **What we'll do:** screenshots taken from the real native build. Nothing about Campaign, roulette, blackjack or
 AI Legends anywhere in the listing, since they won't be in the app. The description says plainly that chips are
-play chips with no cash value. Name "FlipUp: Poker with Friends" is 26 characters; subtitle "Texas Hold'em + 12 mini games"
+play chips with no cash value. Name "FlipUp: Play and Train" is 22 characters; subtitle "Texas Hold'em + 12 mini games"
 is 29.
 
 ### 2.5.2 Software requirements (no downloaded code)
@@ -359,7 +359,7 @@ share card (free). Every one from the real native build (2.3.3).
 |---|---|---|
 | 1 | GitHub secrets: done. The Expo token is `EXPO_API_TOKEN` | Done |
 | 2 | Bundle ID `com.clodexstudios.flipup` (Clodex Studios, team 56S7M7FD5X, app 6852742004; moved from `com.goodwin.flipup` on 27 Dec 2026), in `native/appInfo.ts` | Done |
-| 3 | EAS project ID on the owner's own Expo account, in `native/appInfo.ts` (the first build after the move prints it) | To do |
+| 3 | EAS project ID on the owner's own Expo account (`clodex-studios`), in `native/appInfo.ts`: `014db41e-4c91-4cf3-931c-4b5a3e36941e`; the signing certificate and profile were made by the `signing` build and are kept on Expo (until 27 Dec 2027) | Done (27 Dec 2026, build 3 sent to App Store Connect) |
 | 4 | Support email is `support@playflipup.com` (Cloudflare Email Routing to the owner's inbox). Done | Owner |
 | 5 | Real static pages at `/privacy` and `/support`: live (checked 15 November 2026); the corrected text goes live with the next Deploy | Done |
 | 6 | The first EAS build may need the Apple team type (individual or company). If the build asks, set `EXPO_APPLE_TEAM_TYPE` in the workflow | Owner says which |
