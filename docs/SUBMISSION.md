@@ -64,16 +64,17 @@ and all Range training hands. Restore is on the same page and in Settings."
    - Only the 13 games show (Texas Hold'em and 12 mini games). The 8 newer ones and Imposter are out of the app's code entirely
      and kept in `parked/games/` for later.
 
-## 4. Screenshots (already made, in `store/`)
+## 4. Screenshots and listing (filled in by the API, 28 Dec 2026)
 
-The nine slides are finished: `store/screenshots/6.9in-1320x2868/` and `store/screenshots/6.3in-1206x2622/`, each
-`01-friends.jpg` to `09-bots.jpg` in upload order (what each shows is in `store/README.md`).
-
-1. On the version page, **Previews and Screenshots**: upload the 6.9" folder into the iPhone 6.9" slot and the 6.3"
-   folder into the 6.3" slot, 01 to 09 in order (App Store Connect makes the smaller sizes from these).
-2. Optional key art (the header and search banner on newer iOS): `store/creative/universal-belts-13.png`. Not the
-   22-game one until those games are back in the app.
-3. One slot of ten is free, kept for the update that brings back the parked games.
+The listing is sent to App Store Connect by `scripts/asc/listing.mjs` (the "App Store listing" workflow,
+`asc-check-now.yml`: `read` changes nothing; `apply` with `only` = any of `info age text review price subs shots`).
+Its words are in `scripts/asc/text.mjs`, which is the source of truth for the subtitle, description, keywords,
+promotional text, review notes and the subscriptions' text; where section 5 below differs, `text.mjs` wins. The ten
+screenshots are `store/screenshots/6.9/` (see `store/README.md`). Already applied for 1.0: name and subtitle, privacy
+link, categories (Games: Card, Strategy; then Entertainment), age rating, content rights, subscription notification
+URLs (V2), description, keywords, promotional text, support and marketing links, copyright, manual release, build 3,
+App Review contact and notes, free in 173 countries (not China mainland or South Korea), the FlipUp Premium group with
+both plans, their prices, the $1 first month and review screenshots, and the ten screenshots.
 
 ## 5. App Store Connect: the listing
 

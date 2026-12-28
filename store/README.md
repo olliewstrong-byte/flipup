@@ -3,23 +3,28 @@
 What goes on FlipUp's App Store page besides the text (the text is in `docs/SUBMISSION.md`). Made in November 2026
 with the owner, one asset at a time, from Apple's [asset best practices](https://developer.apple.com/app-store/asset-best-practices/).
 
-## Screenshots (`screenshots/`)
+## Screenshots (`screenshots/6.9/`)
 
-Nine slides on white, in upload order, at the two iPhone sizes App Store Connect takes: `6.9in-1320x2868` (the
-iPhone Pro Max class) and `6.3in-1206x2622` (the required medium Dynamic Island class). JPEG, no transparency. Ten are
-allowed, so one slot is free, kept for the update that brings back the parked games.
+Ten dark slides for 1.0 (28 Dec 2026, the owner's brief: one for each big idea, fun to look at), in upload order, at
+1320 x 2868, the 6.9" set (the only size an iPhone-only app needs; Apple scales it for smaller iPhones). Made by
+`scripts/slides2.cjs` from real simulator shots in `scripts/sources2/` (taken by `.github/workflows/ios-screens.yml`,
+which walks the app with `native/scripts/storeshots/recorder.tsx`), and uploaded by `scripts/asc/listing.mjs` (`shots`).
 
-1. Your friends. One table. (Hold'em with chat bubbles)
-2. Add friends with a code. Free. (the lobby, its game code pulled out)
-3. 13 games. One app. (every game's picture; tag "12 with Premium")
-4. Three cards. Throw one away. (Crazy Pineapple's discard; Premium tag)
-5. Roll the die. Swap the river. (Die on the River; Premium tag)
-6. Bend the rules. Play a power card. (Power Cards, the Fold Tax panel pulled out; Premium tag)
-7. Make the right call. Built-in range trainer. See why, hand by hand. (the daily hand's Best play, free)
-8. Save any hand. Replay every move. Every card against bots. Online, only the cards that were shown. (the owner's
-   replay screenshot, its controls pulled out; free, no tag; the small line is there so nobody thinks an online replay
-   shows other people's cards)
-9. No one around? Bots fill the seats. (a Crazy Pineapple table; no tag, the owner's call)
+1. Poker night. On your phones. (Home on Die on the River, game stickers around it)
+2. Your friends. One table. (Texas Hold'em, table talk)
+3. Play real hands. Get coached. (Play the hand: the coach on the turn, pulled out; Free)
+4. Roll the die. Swap the river. (Die on the River; Premium)
+5. Nine cards. Pick your line. (Crucifix; Premium)
+6. Beat the ghost. Take its bounty. (Haunted Pot's showdown; Premium)
+7. A full poker course. In your pocket. (Theory, a worked example's answer pulled out; "2 chapters free")
+8. Build your own bots. (Bot Lab's editor, the bots pulled out; Premium)
+9. Know your game. Every hand counted. (Stats after 180 hands the engine played in your seat; Free)
+10. Share a code. You're playing. (the lobby, its game code pulled out; "Joining is always free")
+
+`screenshots/review/premium.jpg` is the subscriptions' review screenshot (the Premium page, prices as set up in App
+Store Connect; a simulator has no App Store, so the shooting build shows them, `install.mjs`).
+
+The November set (nine slides on white, `scripts/slides.cjs`, `screenshots/6.9in-*` and `6.3in-*`) is no longer uploaded.
 
 A slide that shows a Premium game wears a small gold "Premium" tag with a crown above its headline (`premium()` in
 `slides.cjs`; the owner's call, 17 Nov 2026), so nobody downloads expecting every game free.
