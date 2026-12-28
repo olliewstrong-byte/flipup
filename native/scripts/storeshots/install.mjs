@@ -39,4 +39,11 @@ patch(
   '            key={page}\n            onScroll={onScroll}',
   '            key={page}\n            contentOffset={(globalThis as { __storeOffset?: { x: number; y: number } }).__storeOffset}\n            onScroll={onScroll}',
 );
+// A simulator has no App Store: the Premium page would say it can't reach it. Show the prices being set up in App
+// Store Connect instead (US dollars, the $1 first month), for the subscriptions' review screenshot.
+patch(
+  'state/purchase.ts',
+  '  ready = (async () => {\n    try {\n      await initConnection();',
+  "  ready = (async () => {\n    const plan = (price: string, amount: number) => ({ price, amount, intro: '$1.00', introDays: 30, introLength: '1 month', introFree: false });\n    publish({ plans: { monthly: plan('$6.99', 6.99), yearly: plan('$49.99', 49.99) }, error: null, storefront: 'USA' });\n    if (Date.now() > 0) return true;\n    try {\n      await initConnection();",
+);
 console.log('App Store screenshots recorder installed.');

@@ -6,7 +6,9 @@
 import { router } from 'expo-router';
 import { useEffect } from 'react';
 
-import { DEFAULT_SETTINGS, LAB_FACES, options, rankOf, strengthVsRandom, toTableTime, VARIANTS, withVariant, type Game, type Hand, type Variant } from '@/engine';
+import { applyAction, createTable, DEFAULT_SETTINGS, LAB_FACES, rankOf, toTableTime, VARIANTS, withVariant, type Action, type Game, type Hand, type Variant } from '@/engine';
+import { decide } from '@game/botPlay';
+import { noteGame, noteHand } from '@/state/record';
 import { newLabBot, saveLabBot } from '@/state/bot-lab';
 import { setPremium } from '@/state/premium';
 import { saveLastHand } from '@/state/replays';
@@ -54,7 +56,7 @@ const SCENES: TableScene[] = [
   // Texas Hold'em with the bots talking: the flop on your turn.
   { name: '02-holdem', variant: 'holdem', bots: 5, ready: (h, _g, m) => myTurn(h, m) && h.board.length >= 3, settle: 1600 },
   // Die on the River: the roll over the table, caught as the die lands.
-  { name: '03-dice-roll', variant: 'dice', bots: 4, ready: (h) => !!h.dice, settle: 4300 },
+  { name: '03-dice-roll', variant: 'dice', bots: 4, ready: (h) => !!h.dice, settle: 2600 },
   // Crucifix: the cross on the felt, your turn on the river so the buttons show.
   { name: '04-crucifix', variant: 'crucifix', bots: 5, ready: (h, _g, m) => myTurn(h, m) && h.street === 'river' },
   // Haunted Pot: a showdown with the ghost's cards turned up (its second card turns 0.8s after the first).
@@ -90,14 +92,11 @@ async function run(): Promise<void> {
 
   // Real numbers for Stats: a fast bots-only table, played with a simple sensible strategy.
   if (wanted('09')) {
-    save('flipup.talk', 'off');
-    save('flipup.fast', true);
     try {
       await statsHands();
     } catch (e) {
       await log(`stats hands: failed, ${(e as Error).message}`);
     }
-    save('flipup.fast', false);
   }
   save('flipup.talk', 'chatty');
 
@@ -216,61 +215,50 @@ async function playTheHand(): Promise<void> {
   await log('06: ran out of time');
 }
 
-/** Plays STATS_HANDS hands at a fast Texas Hold'em table with five bots: raise good hands, call fair prices, fold the rest. */
+/**
+ * Real numbers for Stats: tables played out by the engine itself, off screen and as fast as it goes, with your seat
+ * played by the same thinking the bots use, and every hand counted by the app's own noteHand() and noteGame(), as a
+ * table on the phone counts them. Six tables of 30 hands each, ended by the host like a night that's over.
+ */
 async function statsHands(): Promise<void> {
-  leaveTable();
-  router.dismissAll();
   const settings = { ...withVariant({ ...DEFAULT_SETTINGS }, 'holdem'), turnSeconds: 0, rebuys: true };
-  openLocalTable(settings, 5, 'Alex', '😎');
-  dispatch({ type: 'start' });
-  router.push('/table');
-  await sleep(1500);
-  const end = Date.now() + 25 * 60_000;
-  let acted = '';
-  let nextAsked = -1;
-  while (Date.now() < end) {
-    const g = currentTable().game;
-    const h = g?.hand;
-    const mine = g?.players.find((p) => p.deviceId === me)?.id ?? '';
-    if (!g || !h) {
-      await sleep(200);
-      continue;
-    }
-    if (h.result) {
-      if (nextAsked !== h.number) {
-        nextAsked = h.number;
-        if (h.number >= STATS_HANDS) {
-          await log(`stats hands: ${h.number} played`);
-          leaveTable();
-          return;
-        }
-        await sleep(400);
-        dispatch({ type: 'next', hand: h.number });
+  let t = Date.now() - 6 * 86_400_000;
+  let hands = 0;
+  for (let table = 0; table < 6; table++) {
+    t += 86_400_000 / 2;
+    let g: Game = createTable({ hostDeviceId: me, name: 'Alex', emoji: '😎', settings, bots: 5, code: null, now: t });
+    const step = (a: Action) => {
+      const r = applyAction(g, a, { deviceId: me, now: t, rng: Math.random });
+      if (r.ok) g = r.game;
+      return r.ok;
+    };
+    step({ type: 'start' });
+    const mine = g.players.find((p) => p.deviceId === me)!.id;
+    let counted = -1;
+    for (let i = 0; i < 20000; i++) {
+      const h = g.hand;
+      if (h?.result && counted !== h.number) {
+        counted = h.number;
+        noteHand(g, mine);
+        hands++;
+        if (h.number >= 30) break;
       }
-    } else {
-      const seat = h.seats.find((x) => x.playerId === mine);
-      const k = `${h.number}-${h.seq}`;
-      if (seat && h.toAct === mine && k !== acted && !(h.bettingAt && h.bettingAt > toTableTime(Date.now(), !!g.fast))) {
-        acted = k;
-        const o = options(g, h, seat);
-        const others = h.seats.filter((x) => !x.folded && x.playerId !== mine).length;
-        const strength = strengthVsRandom(seat.cards, h.board, Math.max(1, others), Math.random, 220);
-        const pot = h.seats.reduce((n, x) => n + x.total, 0);
-        const price = o.toCall / Math.max(1, pot + o.toCall);
-        const strong = strength > 0.5 + 0.08 * Math.min(others, 3);
-        let move: 'check' | 'call' | 'fold' | 'bet' | 'raise' = o.canCheck ? 'check' : 'fold';
-        let to: number | undefined;
-        if (strong && o.canRaise) {
-          move = o.word === 'Bet' ? 'bet' : 'raise';
-          to = Math.min(o.maxTo, Math.max(o.minTo, o.word === 'Bet' ? Math.round(pot * 0.6) : h.currentBet * 3));
-        } else if (!o.canCheck && strength > price + 0.06) move = 'call';
-        await sleep(300);
-        dispatch({ type: 'act', hand: h.number, seq: h.seq, move, ...(to ? { to } : {}) });
+      const seat = h && !h.result ? h.seats.find((x) => x.playerId === mine) : undefined;
+      if (h && seat && h.toAct === mine) {
+        const th = decide(g, h, seat, Math.random);
+        if (!step({ type: 'act', hand: h.number, seq: h.seq, move: th.move.move, ...(th.move.to ? { to: th.move.to } : {}) })) step({ type: 'act', hand: h.number, seq: h.seq, move: 'fold' });
+        continue;
       }
+      if ((g.players.find((p) => p.id === mine)?.stack ?? 1) === 0) step({ type: 'rebuy' });
+      t = Math.max(t + 50, g.wakeAt ?? t + 1000);
+      step({ type: 'tick' });
+      if (g.status === 'ended') break;
+      if (i % 200 === 0) await sleep(0);
     }
-    await sleep(150);
+    step({ type: 'end' });
+    noteGame(g, mine);
   }
-  await log('stats hands: ran out of time');
+  await log(`stats hands: ${hands} counted`);
 }
 
 async function page(name: string, open: () => void, wait = 3000, keepTable = false): Promise<void> {
