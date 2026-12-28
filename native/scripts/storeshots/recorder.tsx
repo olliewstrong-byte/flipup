@@ -6,7 +6,11 @@
 import { router } from 'expo-router';
 import { useEffect } from 'react';
 
-import { DEFAULT_SETTINGS, rankOf, toTableTime, VARIANTS, withVariant, type Game, type Hand, type Variant } from '@/engine';
+import { applyAction, createTable, DEFAULT_SETTINGS, LAB_FACES, rankOf, toTableTime, VARIANTS, withVariant, type Action, type Game, type Hand, type Variant } from '@/engine';
+import { decide } from '@game/botPlay';
+import { noteGame, noteHand } from '@/state/record';
+import { newLabBot, saveLabBot } from '@/state/bot-lab';
+import { setPremium } from '@/state/premium';
 import { saveLastHand } from '@/state/replays';
 import { currentTable, dispatch, leaveTable, me, openLocalTable } from '@/state/session';
 import { save } from '@/state/storage';
@@ -49,15 +53,25 @@ interface TableScene {
 
 const myTurn = (h: Hand, mine: string) => !h.result && h.toAct === mine;
 const SCENES: TableScene[] = [
-  // 1. A mini game mid-hand: the cross on the felt, your turn so the buttons show.
-  { name: '01-crucifix', variant: 'crucifix', bots: 5, ready: (h, _g, m) => myTurn(h, m) && h.street === 'river' },
-  // 2. Die on the River: the roll over the table, caught as the die lands.
-  { name: '02-dice-roll', variant: 'dice', bots: 4, ready: (h) => !!h.dice, settle: 4300 },
-  // 5. Haunted Pot: a showdown with the ghost's cards turned up (its second card turns 0.8s after the first).
+  // Texas Hold'em with the bots talking: the flop on your turn.
+  { name: '02-holdem', variant: 'holdem', bots: 5, ready: (h, _g, m) => myTurn(h, m) && h.board.length >= 3, settle: 1600 },
+  // Die on the River: the roll over the table, caught as the die lands.
+  { name: '03-dice-roll', variant: 'dice', bots: 4, ready: (h) => !!h.dice, settle: 2600 },
+  // Crucifix: the cross on the felt, your turn on the river so the buttons show.
+  { name: '04-crucifix', variant: 'crucifix', bots: 5, ready: (h, _g, m) => myTurn(h, m) && h.street === 'river' },
+  // Haunted Pot: a showdown with the ghost's cards turned up (its second card turns 0.8s after the first).
   { name: '05-haunted-pot', variant: 'ghost', bots: 4, ready: (h) => !!h.result && h.seats.filter((s) => !s.folded).length > 1, settle: 2600 },
-  // 7. Texas Hold'em with the bots talking: the flop on your turn.
-  { name: '07-holdem', variant: 'holdem', bots: 5, ready: (h, _g, m) => myTurn(h, m) && h.board.length >= 3, settle: 1200 },
 ];
+
+/** The Play the hand hand for the picture: its turn decision's coaching fits the screen. */
+const HAND_ID = 'k9dd-folding-trips';
+/** The Theory section for the picture: Bluffing, "Semi-bluffs: two ways to win". */
+const THEORY = { chapter: 'bluffing', section: 1 };
+/** Hands played at a fast table first, so Stats has real numbers. */
+const STATS_HANDS = 45;
+
+type Shoot = { phase: string; decision?: { street: string; answer: unknown; choices: unknown[] }; start: () => void; choose: (c: unknown) => void; carryOn: () => void };
+const handPlayer = (): Shoot | undefined => (globalThis as { __storeHand?: Shoot }).__storeHand;
 
 let started = false;
 async function run(): Promise<void> {
@@ -68,11 +82,23 @@ async function run(): Promise<void> {
   save('flipup.handtoolstip', true);
   save('flipup.reviewasked', true);
   save('flipup.muted', true);
-  save('flipup.talk', 'chatty');
   save('flipup.profile', { name: 'Alex', emoji: '😎' });
   await sleep(5000);
   const only = (await call('/only')).split(',').filter(Boolean);
   const wanted = (name: string) => !only.length || only.some((o) => name.startsWith(o));
+  // The store check at launch finds no subscription on a simulator and turns Premium off: turn it on once it's done.
+  await sleep(15000);
+  setPremium(true);
+
+  // Real numbers for Stats: a fast bots-only table, played with a simple sensible strategy.
+  if (wanted('09')) {
+    try {
+      await statsHands();
+    } catch (e) {
+      await log(`stats hands: failed, ${(e as Error).message}`);
+    }
+  }
+  save('flipup.talk', 'chatty');
 
   for (const scene of SCENES) {
     if (!wanted(scene.name)) continue;
@@ -82,32 +108,157 @@ async function run(): Promise<void> {
       await log(`${scene.name}: failed, ${(e as Error).message}`);
     }
   }
-  // 8. A share card of a Texas Hold'em hand: the table above plays on to the end of its hand, which becomes the last hand.
-  if (wanted('08')) {
-    if (!currentTable().game) await tableScene({ ...SCENES[SCENES.length - 1], name: '07-holdem-again' });
-    await playUntil((h) => !!h.result, 2500, 90_000);
-    await page('08-share-card', () => {
-      saveLastHand();
-      router.push({ pathname: '/share-card', params: { kind: 'hand', id: 'last' } });
-    }, 3500, true);
-  }
   leaveTable();
-  // 3. Home's game swiper on a mini game: never this week's free one, whose banner would be out of date a week later.
-  if (wanted('03')) {
-    const game = 'dice' as Variant;
-    await page('03-home', () => {
-      save('flipup.homegame', game);
-      router.dismissAll();
-      router.replace('/');
-    });
+  setPremium(true);
+  // Home's game swiper on a mini game.
+  if (wanted('01')) {
+    for (const game of ['dice', 'ghost', 'pineapple'] as Variant[]) {
+      await page(`01-home-${game}`, () => {
+        save('flipup.homegame', game);
+        router.dismissAll();
+        router.replace('/');
+      }, 3500);
+    }
   }
-  // 4. The lobby with its game code (an online Texas Hold'em table, made on the server like anyone's).
-  if (wanted('04')) await page('04-lobby', () => router.push({ pathname: '/play-friends', params: { variant: 'holdem' } }), 6000);
-  // 4b. Play bots: the same lobby page with four bots already seated (no code), to pick from with 04.
-  if (wanted('04')) await page('04b-play-bots', () => router.push({ pathname: '/play-bots', params: { variant: 'holdem' } }), 3500);
-  // 6. Play the hand (the Train tab's trainer).
-  if (wanted('06')) await page('06-play-the-hand', () => router.push('/hand-play'), 4000);
+  // Play the hand: the coach's reasoning on the turn, then the end of the hand.
+  if (wanted('06')) {
+    try {
+      await playTheHand();
+    } catch (e) {
+      await log(`06: failed, ${(e as Error).message}`);
+    }
+  }
+  // Theory: a section with its worked examples, the first one's answer open, at a few scroll positions.
+  if (wanted('07')) {
+    save('flipup.theorybook', { sections: {}, done: {}, best: {}, last: { chapter: THEORY.chapter, section: THEORY.section } });
+    for (const y of [0, 450, 750, 1050]) {
+      (globalThis as { __storeOffset?: { x: number; y: number } }).__storeOffset = { x: 0, y };
+      await page(`07-theory-${y}`, () => router.push(`/theory/${THEORY.chapter}`), 3500);
+    }
+    (globalThis as { __storeOffset?: unknown }).__storeOffset = undefined;
+    await page('07-theory-index', () => router.push('/theory'), 3500);
+  }
+  // Bot Lab: a few bots made, the list and one in the editor.
+  if (wanted('08')) {
+    const made = [
+      { name: 'Raccoon Ray', emoji: '🦝', dials: { hands: 8, aggression: 9, bluffing: 8, calling: 4, skill: 7 } },
+      { name: 'The Owl', emoji: '🦉', dials: { hands: 3, aggression: 6, bluffing: 3, calling: 3, skill: 10 } },
+      { name: 'Sloth', emoji: '🦥', dials: { hands: 7, aggression: 1, bluffing: 1, calling: 10, skill: 3 } },
+      { name: 'Wolfie', emoji: '🐺', dials: { hands: 5, aggression: 8, bluffing: 6, calling: 5, skill: 9 } },
+      { name: 'Flamingo', emoji: '🦩', dials: { hands: 9, aggression: 5, bluffing: 9, calling: 7, skill: 5 } },
+      { name: 'Croc', emoji: '🐊', dials: { hands: 2, aggression: 3, bluffing: 2, calling: 2, skill: 8 } },
+    ];
+    let first = '';
+    for (const m of made) {
+      const bot = { ...newLabBot(), name: m.name, emoji: LAB_FACES.includes(m.emoji as never) ? m.emoji : newLabBot().emoji };
+      const dials = { ...bot.dials };
+      for (const [k, v] of Object.entries(m.dials)) if (k in dials) (dials as Record<string, number>)[k] = v;
+      saveLabBot({ ...bot, dials });
+      first ||= bot.id;
+      await sleep(20);
+    }
+    await page('08-bot-lab', () => router.push('/bot-lab'), 3500);
+    await page('08b-bot-lab-edit', () => router.push({ pathname: '/bot-lab-edit', params: { id: first } }), 3500);
+  }
+  // Stats from the hands above.
+  if (wanted('09')) await page('09-stats', () => router.push('/stats'), 4000);
+  // The lobby with its game code (an online Texas Hold'em table, made on the server like anyone's).
+  if (wanted('10')) await page('10-lobby', () => router.push({ pathname: '/play-friends', params: { variant: 'holdem' } }), 6000);
+  if (wanted('10')) await page('10b-play-bots', () => router.push({ pathname: '/play-bots', params: { variant: 'pineapple' } }), 3500);
+  // The Premium page, for the subscriptions' review screenshot (as a free player).
+  if (wanted('11')) {
+    setPremium(false);
+    await page('11-premium', () => router.push('/premium'), 5000);
+    setPremium(true);
+  }
   await call('/done');
+}
+
+async function playTheHand(): Promise<void> {
+  router.dismissAll();
+  await sleep(900);
+  router.push({ pathname: '/hand-play', params: { id: HAND_ID } });
+  await sleep(3000);
+  await shot('06a-hand-intro');
+  const end = Date.now() + 5 * 60_000;
+  let shotTurn = false;
+  let shotFeedback = 0;
+  handPlayer()?.start();
+  while (Date.now() < end) {
+    const p = handPlayer();
+    if (!p) {
+      await sleep(300);
+      continue;
+    }
+    if (p.phase === 'decide' && p.decision) {
+      await sleep(1500);
+      if (p.decision.street === 'turn' && !shotTurn) {
+        shotTurn = true;
+        await shot('06b-hand-decide-turn');
+      }
+      handPlayer()?.choose(p.decision.answer);
+      await sleep(2200);
+      const q = handPlayer();
+      if (q?.phase === 'feedback') {
+        shotFeedback += 1;
+        await shot(`06c-hand-coach-${shotFeedback}-${p.decision.street}`);
+        q.carryOn();
+      }
+    } else if (p.phase === 'end') {
+      await sleep(2500);
+      await shot('06d-hand-end');
+      await log('06: taken');
+      return;
+    }
+    await sleep(300);
+  }
+  await log('06: ran out of time');
+}
+
+/**
+ * Real numbers for Stats: tables played out by the engine itself, off screen and as fast as it goes, with your seat
+ * played by the same thinking the bots use, and every hand counted by the app's own noteHand() and noteGame(), as a
+ * table on the phone counts them. Six tables of 30 hands each, ended by the host like a night that's over.
+ */
+async function statsHands(): Promise<void> {
+  const settings = { ...withVariant({ ...DEFAULT_SETTINGS }, 'holdem'), turnSeconds: 0, rebuys: true };
+  let t = Date.now() - 6 * 86_400_000;
+  let hands = 0;
+  for (let table = 0; table < 6; table++) {
+    t += 86_400_000 / 2;
+    let g: Game = createTable({ hostDeviceId: me, name: 'Alex', emoji: '😎', settings, bots: 5, code: null, now: t });
+    const step = (a: Action) => {
+      const r = applyAction(g, a, { deviceId: me, now: t, rng: Math.random });
+      if (r.ok) g = r.game;
+      return r.ok;
+    };
+    step({ type: 'start' });
+    const mine = g.players.find((p) => p.deviceId === me)!.id;
+    let counted = -1;
+    for (let i = 0; i < 20000; i++) {
+      const h = g.hand;
+      if (h?.result && counted !== h.number) {
+        counted = h.number;
+        noteHand(g, mine);
+        hands++;
+        if (h.number >= 30) break;
+      }
+      const seat = h && !h.result ? h.seats.find((x) => x.playerId === mine) : undefined;
+      if (h && seat && h.toAct === mine) {
+        const th = decide(g, h, seat, Math.random);
+        if (!step({ type: 'act', hand: h.number, seq: h.seq, move: th.move.move, ...(th.move.to ? { to: th.move.to } : {}) })) step({ type: 'act', hand: h.number, seq: h.seq, move: 'fold' });
+        continue;
+      }
+      if ((g.players.find((p) => p.id === mine)?.stack ?? 1) === 0) step({ type: 'rebuy' });
+      t = Math.max(t + 50, g.wakeAt ?? t + 1000);
+      step({ type: 'tick' });
+      if (g.status === 'ended') break;
+      if (i % 200 === 0) await sleep(0);
+    }
+    step({ type: 'end' });
+    noteGame(g, mine);
+  }
+  await log(`stats hands: ${hands} counted`);
 }
 
 async function page(name: string, open: () => void, wait = 3000, keepTable = false): Promise<void> {

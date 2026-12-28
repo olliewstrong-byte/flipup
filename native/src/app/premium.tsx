@@ -39,7 +39,7 @@ const PHONE_SHOW = 0.56;
  * 2026-11-11): the FlipUp | PREMIUM pill and a round close button, then every perk as its own big picture with a title
  * and a line, sliding on by itself every few seconds (swipe them too; still under Reduce Motion), and under it the
  * plans as big dark cards you swipe between, each with its badge, name, line, the App Store's price, one big button
- * and what it includes. Opened with `?reason=` (a locked game, bot, range hand, look, Replay, an icon
+ * and what it includes. Opened with `?reason=` (a locked game, bot, Theory chapter, look, Replay, an icon
  * or the gold name), whose perk comes first. With Premium the card says what plan you're on.
  */
 export default function PremiumScreen() {
@@ -370,7 +370,7 @@ function Plans({ store, has, onBought }: { store: StoreState; has: boolean; onBo
       plan: 'yearly',
       badge: 'BEST VALUE',
       name: 'Yearly',
-      line: 'Every game, every bot and every range hand, all year.',
+      line: 'Every game, every bot and all of Theory, all year.',
       per: 'year',
       under: [yearly?.intro ? `${trialOf(yearly)}${yearly.price} a year` : 'Billed yearly', month && `Works out to ${month} a month`].filter(Boolean).join('. '),
       button: tryOf(yearly, subscribe(yearly, 'year')),
