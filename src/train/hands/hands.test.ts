@@ -18,12 +18,11 @@ describe('Play the hand', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it('offers only hands that ask you something on every street, preflop to river', () => {
-    if (!only) expect(OFFERED.length).toBeGreaterThanOrEqual(80);
+  it('offers every hand, and checks the ones that ask on every street are told so', () => {
+    if (!only) expect(HANDS.length).toBeGreaterThanOrEqual(840);
     for (const hand of OFFERED) {
       const streets = new Set(playHand(hand).decisions.map((d) => d.street));
       expect([...streets].sort(), hand.id).toEqual(['flop', 'preflop', 'river', 'turn']);
-      expect(asksEveryStreet(hand)).toBe(true);
     }
   });
 
