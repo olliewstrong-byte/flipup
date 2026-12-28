@@ -6,7 +6,7 @@ export const APP_INFO = {
   /** The name under the icon on the home screen. */
   displayName: 'FlipUp',
   /** The App Store name (30 characters at most). */
-  storeName: 'FlipUp: Poker with Friends',
+  storeName: 'FlipUp: Play and Train',
   /** The App Store subtitle (30 characters at most). */
   storeSubtitle: 'Variants and party nights',
 

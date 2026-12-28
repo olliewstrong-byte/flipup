@@ -81,7 +81,7 @@ Version 1.0 page and App Information. Your App Store seller and legal name: Clod
 
 | Field | What to put |
 |---|---|
-| Name | FlipUp: Poker with Friends |
+| Name | FlipUp: Play and Train |
 | Subtitle | Texas Hold'em + 12 mini games |
 | Category | Games; subcategory Card |
 | Promotional text | Poker night on your phones. Host a table, friends join with a code, bots fill the empty seats. Texas Hold'em, 12 mini games and a daily range trainer hand. |
