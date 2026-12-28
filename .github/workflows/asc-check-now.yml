@@ -43,7 +43,8 @@ jobs:
           ASC_KEY_ID: ${{ secrets.APPLE_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.APPLE_ISSUER_ID }}
           ONLY: ${{ inputs.only }}
-        run: node scripts/asc/listing.mjs "${{ inputs.mode }}"
+          MODE: ${{ inputs.mode }}
+        run: node scripts/asc/listing.mjs "$MODE"
 
       - name: Delete the key
         if: always()
