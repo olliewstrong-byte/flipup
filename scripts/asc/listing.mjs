@@ -3,7 +3,7 @@
 // parts). Every part looks first and only creates what's missing, so running it again is safe.
 //   ASC_KEY_PATH=AuthKey.p8 ASC_KEY_ID=... ASC_ISSUER_ID=... node scripts/asc/listing.mjs read
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { all, api, get } from './client.mjs';
 import * as T from './text.mjs';
@@ -317,7 +317,8 @@ async function subs() {
     }
     log(`${plan.productId}: first month for $${S.intro.usd} (or the local equal) in ${m} places`);
     const shot = await get(`/v1/subscriptions/${sub.id}/appStoreReviewScreenshot`).catch(() => ({ data: null }));
-    if (!shot.data) {
+    if (!shot.data && !existsSync(shotFile)) log(`${plan.productId}: no review screenshot yet (${shotFile})`);
+    else if (!shot.data) {
       const bytes = readFileSync(shotFile);
       const made = (await api('POST', '/v1/subscriptionAppStoreReviewScreenshots', { data: { type: 'subscriptionAppStoreReviewScreenshots', attributes: { fileName: 'premium.jpg', fileSize: bytes.length }, relationships: { subscription: rel('subscriptions', sub.id) } } })).data;
       const md5 = await upload(made.attributes.uploadOperations, bytes);
