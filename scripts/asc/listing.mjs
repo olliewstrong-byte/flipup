@@ -181,19 +181,25 @@ async function text() {
   }
 }
 
-/** App Review's notes, no sign-in needed; the newest valid build attached to the version. */
+/**
+ * The newest valid build attached to the version, then App Review's notes (no sign-in needed). Apple needs a contact
+ * name and phone before it keeps the notes; the owner types those into App Store Connect, and the notes are added
+ * to them here.
+ */
 async function review() {
   const v = await version();
-  const has = await get(`/v1/appStoreVersions/${v.id}/appStoreReviewDetail`).catch(() => ({ data: null }));
-  const attributes = { notes: T.REVIEW_NOTES, demoAccountRequired: false, contactEmail: process.env.REVIEW_EMAIL || 'support@playflipup.com' };
-  if (has.data) await api('PATCH', `/v1/appStoreReviewDetails/${has.data.id}`, { data: { type: 'appStoreReviewDetails', id: has.data.id, attributes } });
-  else await api('POST', '/v1/appStoreReviewDetails', { data: { type: 'appStoreReviewDetails', attributes, relationships: { appStoreVersion: rel('appStoreVersions', v.id) } } });
-  log('review notes set, no demo account needed');
   const builds = await get(`/v1/builds?filter[app]=${APP_ID}&filter[processingState]=VALID&sort=-uploadedDate&limit=10`);
   const b = builds.data.find((x) => !BUNDLE_BUILD || x.attributes.version === BUNDLE_BUILD);
   if (!b) throw new Error('No valid build to attach');
   await api('PATCH', `/v1/appStoreVersions/${v.id}/relationships/build`, { data: { type: 'builds', id: b.id } });
   log(`build ${b.attributes.version} attached`);
+  const has = await get(`/v1/appStoreVersions/${v.id}/appStoreReviewDetail`).catch(() => ({ data: null }));
+  if (!has.data) {
+    console.log('::warning::App Review contact missing: type a name, phone and email into App Review Information, then run "review" again for the notes');
+    return;
+  }
+  await api('PATCH', `/v1/appStoreReviewDetails/${has.data.id}`, { data: { type: 'appStoreReviewDetails', id: has.data.id, attributes: { notes: T.REVIEW_NOTES, demoAccountRequired: false } } });
+  log('review notes set, no demo account needed');
 }
 
 /** Free, in every country but China mainland and South Korea. */
