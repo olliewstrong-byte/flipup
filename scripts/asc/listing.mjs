@@ -194,11 +194,18 @@ async function review() {
   await api('PATCH', `/v1/appStoreVersions/${v.id}/relationships/build`, { data: { type: 'builds', id: b.id } });
   log(`build ${b.attributes.version} attached`);
   const has = await get(`/v1/appStoreVersions/${v.id}/appStoreReviewDetail`).catch(() => ({ data: null }));
+  const { REVIEW_FIRST, REVIEW_LAST, REVIEW_PHONE, REVIEW_EMAIL } = process.env;
+  const contact = REVIEW_FIRST && REVIEW_LAST && REVIEW_PHONE && REVIEW_EMAIL ? { contactFirstName: REVIEW_FIRST, contactLastName: REVIEW_LAST, contactPhone: REVIEW_PHONE, contactEmail: REVIEW_EMAIL } : {};
+  if (!has.data && contact.contactPhone) {
+    await api('POST', '/v1/appStoreReviewDetails', { data: { type: 'appStoreReviewDetails', attributes: { ...contact, notes: T.REVIEW_NOTES, demoAccountRequired: false }, relationships: { appStoreVersion: rel('appStoreVersions', v.id) } } });
+    log('review contact and notes set, no demo account needed');
+    return;
+  }
   if (!has.data) {
     console.log('::warning::App Review contact missing: type a name, phone and email into App Review Information, then run "review" again for the notes');
     return;
   }
-  await api('PATCH', `/v1/appStoreReviewDetails/${has.data.id}`, { data: { type: 'appStoreReviewDetails', id: has.data.id, attributes: { notes: T.REVIEW_NOTES, demoAccountRequired: false } } });
+  await api('PATCH', `/v1/appStoreReviewDetails/${has.data.id}`, { data: { type: 'appStoreReviewDetails', id: has.data.id, attributes: { ...contact, notes: T.REVIEW_NOTES, demoAccountRequired: false } } });
   log('review notes set, no demo account needed');
 }
 

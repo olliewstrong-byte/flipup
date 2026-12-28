@@ -14,6 +14,10 @@ on:
         description: "apply: only these parts, separated by spaces (empty: all)"
         type: string
         default: ""
+      contact:
+        description: "review: App Review contact as First|Last|+phone|email (not kept anywhere)"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -44,7 +48,13 @@ jobs:
           ASC_ISSUER_ID: ${{ secrets.APPLE_ISSUER_ID }}
           ONLY: ${{ inputs.only }}
           MODE: ${{ inputs.mode }}
-        run: node scripts/asc/listing.mjs "$MODE"
+          CONTACT: ${{ inputs.contact }}
+        run: |
+          if [ -n "$CONTACT" ]; then
+            IFS='|' read -r REVIEW_FIRST REVIEW_LAST REVIEW_PHONE REVIEW_EMAIL <<< "$CONTACT"
+            export REVIEW_FIRST REVIEW_LAST REVIEW_PHONE REVIEW_EMAIL
+          fi
+          node scripts/asc/listing.mjs "$MODE"
 
       - name: Delete the key
         if: always()
