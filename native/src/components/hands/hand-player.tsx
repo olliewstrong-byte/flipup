@@ -3,7 +3,7 @@
 // you pick a move from the choices you really had, and the coach's reasoning comes up with the move made in the
 // hand. Whatever you picked, the hand carries on the way it was played. At the end: the cards, who won, the hand's
 // title and lesson, how many of your decisions were good, and every street's reasoning again, street by street.
-// Every hand offered asks you something on every street, preflop to river (`HANDS` in src/train/hands).
+// Every hand is offered, short ones too: a hand asks you at each of your real decisions (`HANDS` in src/train/hands).
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import Animated, { FadeIn, FadeOut, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
