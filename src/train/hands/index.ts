@@ -36,18 +36,39 @@ import { R21 } from './data/r21';
 import { R22 } from './data/r22';
 import { R23 } from './data/r23';
 import { R24 } from './data/r24';
+import { S01 } from './data/s01';
+import { S02 } from './data/s02';
+import { S03 } from './data/s03';
+import { S04 } from './data/s04';
+import { S05 } from './data/s05';
+import { S06 } from './data/s06';
+import { S07 } from './data/s07';
+import { S08 } from './data/s08';
+import { S09 } from './data/s09';
+import { S10 } from './data/s10';
+import { S11 } from './data/s11';
+import { S12 } from './data/s12';
+import { S13 } from './data/s13';
+import { S14 } from './data/s14';
+import { S15 } from './data/s15';
+import { S16 } from './data/s16';
+import { S17 } from './data/s17';
+import { S18 } from './data/s18';
+import { S19 } from './data/s19';
+import { S20 } from './data/s20';
 import { asksEveryStreet, type PlayHand } from './play';
 
 export { asksEveryStreet };
 
-/** Every hand written, including ones that end before the river or skip a street of yours. */
+/** Every hand written. */
 export const ALL_HANDS: PlayHand[] = [...B1, ...B2, ...B3, ...B4, ...B5, ...B6, ...B7, ...B8, ...B9, ...B10, ...B11, ...B12, ...T1,
-  ...R01, ...R02, ...R03, ...R04, ...R05, ...R06, ...R07, ...R08, ...R09, ...R10, ...R11, ...R12, ...R13, ...R14, ...R15, ...R16, ...R17, ...R18, ...R19, ...R20, ...R21, ...R22, ...R23, ...R24];
+  ...R01, ...R02, ...R03, ...R04, ...R05, ...R06, ...R07, ...R08, ...R09, ...R10, ...R11, ...R12, ...R13, ...R14, ...R15, ...R16, ...R17, ...R18, ...R19, ...R20, ...R21, ...R22, ...R23, ...R24,
+  ...S01, ...S02, ...S03, ...S04, ...S05, ...S06, ...S07, ...S08, ...S09, ...S10, ...S11, ...S12, ...S13, ...S14, ...S15, ...S16, ...S17, ...S18, ...S19, ...S20];
 
 /**
- * The hands offered: only those with a decision of yours on every street, preflop to river (the owner's call,
- * 6 Dec 2026). The rest stay in `ALL_HANDS` and are still checked by the tests.
+ * The hands offered: every hand, including those that end before the river or skip a street of yours (the owner's
+ * call, 28 Dec 2026: "they are still important"; from 6 Dec only hands with a decision on every street were offered).
  */
-export const HANDS: PlayHand[] = ALL_HANDS.filter(asksEveryStreet);
+export const HANDS: PlayHand[] = ALL_HANDS;
 
 export const handById = (id: string): PlayHand | undefined => HANDS.find((h) => h.id === id);

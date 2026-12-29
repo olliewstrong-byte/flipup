@@ -1,7 +1,7 @@
 // The Train tab: Play the hand, then Theory. The card plays the next hand you haven't played; under it, Theory (the
 // strategy book: the next chapter, every chapter and the Glossary), how a hand works, then the hands you've played
-// with how many of your decisions were good (a tap plays that hand again). Every hand offered asks you something on
-// every street, preflop to river (`HANDS` in src/train/hands).
+// with how many of your decisions were good (a tap plays that hand again). Every hand is offered, short ones too
+// (`HANDS` in src/train/hands).
 import { View } from 'react-native';
 
 import { Row, Section } from '@/components/grouped-list';
@@ -15,7 +15,7 @@ import { PlayHandCard, startHand } from './play-hand-card';
 
 const HOW: { symbol: 'eye.fill' | 'hand.tap.fill' | 'book.fill'; title: string; line: string }[] = [
   { symbol: 'eye.fill', title: 'Read the table', line: 'Your seat, your cards and how each player plays.' },
-  { symbol: 'hand.tap.fill', title: 'Decide every street', line: 'Preflop, flop, turn and river: you pick each move.' },
+  { symbol: 'hand.tap.fill', title: 'Make every decision', line: 'At each of your turns, you pick the move.' },
   { symbol: 'book.fill', title: 'Learn why', line: 'Each answer explains that street, and the end goes over them all.' },
 ];
 

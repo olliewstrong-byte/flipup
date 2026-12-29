@@ -5,7 +5,7 @@
 export const SUBTITLE = "Hold'em, mini games & training";
 
 export const PROMO =
-  'Poker night on your phones. Host friends with a code, fill the seats with bots, play 13 games, then sharpen up with 800 coached hands and a full poker course.';
+  'Poker night on your phones. Host friends with a code, fill the seats with bots, play 13 games, then sharpen up with over 1,400 coached hands and a full poker course.';
 
 export const KEYWORDS = 'poker,texas,friends,party,bots,offline,strategy,gto,coach,course,theory,cards,chips,pineapple,host';
 
@@ -40,7 +40,7 @@ BOT LAB
 Build your own bots: a face, a name and five dials (hands played, aggression, bluffing, calling, skill). Seat them at any table you host.
 
 PLAY THE HAND
-800 coached hands. Each one plays out move by move on a real table and stops at your decision on every street: preflop, flop, turn and river, with the choices you really had. Make your call and the coach explains the best play: what the bet size says, which hands they could hold, and why. Then a street-by-street recap.
+Over 1,400 coached hands. Each one plays out move by move on a real table and stops at each of your decisions, with the choices you really had. Make your call and the coach explains the best play: what the bet size says, which hands they could hold, and why. Then a street-by-street recap.
 
 THEORY: A FULL POKER COURSE
 56 chapters in 10 parts, from hand rankings and position to pot odds, ranges, bet sizing, bluffing, river play, ICM and final tables. Every section has three worked examples with real cards. Every chapter ends with common mistakes and a quiz, and Practise this deals you hands on that chapter's topics. Plus 18 quick-reference charts and a glossary of 205 terms.
