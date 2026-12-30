@@ -1,0 +1,163 @@
+// The launch trailer (docs/TRAILER.md): about 45 seconds, vertical 1080 × 1920 at 30 frames a second, cut from the
+// clips the cloud simulator records (Actions > iOS screenshots > trailer, its `trailer-clips` download). Each scene
+// is the clip inside an iPhone frame under a big headline on the game's glow, in the App Store slides' style
+// (store/scripts/slides2.cjs); Chromium draws the stills, ffmpeg cuts and moves them. No sound: a trending sound is
+// added in TikTok or Instagram when it's posted.
+//   node store/trailer/make.cjs <clips folder> <out.mp4>      (CHROMIUM_PATH=/opt/pw-browsers/chromium)
+const { chromium } = require('playwright');
+const { execFileSync } = require('child_process');
+const fs = require('fs');
+const path = require('path');
+
+const [clipsDir, outFile] = process.argv.slice(2);
+if (!clipsDir || !outFile) throw new Error('Usage: node store/trailer/make.cjs <clips folder> <out.mp4>');
+const work = fs.mkdtempSync(path.join(require('os').tmpdir(), 'trailer-'));
+const marks = fs.existsSync(path.join(clipsDir, 'marks.json')) ? JSON.parse(fs.readFileSync(path.join(clipsDir, 'marks.json'), 'utf8')) : {};
+const games = Object.fromEntries(require('../scripts/games-13.json').map((g) => [g.id, g]));
+
+const W = 1080, H = 1920, FPS = 30;
+// The phone: the screen is the simulator's own shape (1320 × 2868).
+const SCREEN_W = 600, SCREEN_H = Math.round((SCREEN_W * 2868) / 1320), SCREEN_X = (W - SCREEN_W) / 2, SCREEN_Y = 500;
+const BEZEL = 18;
+const BLUE = '#5b8cff', GOLD = '#ffcc33', GREEN = '#4fe08f';
+const glowOf = (hex, a = 0.55) => {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`;
+};
+
+/** A clip's start: a number of seconds, or a mark's time plus an offset ("moment+3.2"). */
+const at = (clip, from) => {
+  if (typeof from === 'number') return from;
+  // The offset always has a decimal point, so a mark named "seat-0" reads as a name.
+  const [, name, off] = from.match(/^(.*?)([+-]\d+\.\d+)?$/);
+  const t = marks[clip]?.[name];
+  if (t === undefined) throw new Error(`${clip} has no mark "${name}"`);
+  return Math.max(0, t + Number(off ?? 0));
+};
+
+// The scenes, in order. `head` is two lines (the second in `accent`), `pill` a small label over it, `fresh` false
+// for a scene that carries on the one before it (a hard cut, the headline already in place).
+const SCENES = [
+  { clip: '01-home', from: 1.0, dur: 4.5, head: ['Poker night.', 'Reinvented.'], accent: GOLD, glow: [glowOf('#f5871f'), 'rgba(37,87,214,.45)'] },
+  ...[
+    ['02-dice', 'dice', 'moment+3.0'],
+    ['03-ghost', 'ghost', 'moment-0.4'],
+    ['04-crucifix', 'crucifix', 'moment-1.6'],
+    ['05-power', 'power', 'moment-0.6'],
+    ['06-deuces', 'deuces', 'moment-0.4'],
+  ].map(([clip, id, from], i) => ({ clip, from, dur: 1.8, head: ['13 ways', 'to play.'], accent: '#ffad5c', glow: [glowOf(games[id].field, 0.6), 'rgba(37,87,214,.35)'], pill: games[id].name, fresh: i === 0 })),
+  { clip: '07-lobby', from: 'seat-0-1.5', dur: 4.5, head: ['Friends join', 'with a code.'], accent: GREEN, glow: [glowOf('#1fa463', 0.5), 'rgba(37,87,214,.4)'] },
+  { clip: '08-allin', from: 'allin-1.5', dur: 5, head: ['Bots fill the seats.', 'And talk back.'], accent: GREEN, glow: [glowOf('#1fa463', 0.55), 'rgba(245,183,0,.18)'], size: 84 },
+  { clip: '09-botlab', from: 0.6, dur: 5, head: ['Build your', 'own bots.'], accent: '#7fd3ff', glow: [glowOf('#4db5ee', 0.5), 'rgba(123,87,201,.35)'] },
+  { clip: '10-hand', from: 'decide-flop-1.0', dur: 6, head: ['Play real pro hands.', 'Get coached.'], accent: BLUE, glow: ['rgba(37,87,214,.65)', 'rgba(245,183,0,.18)'], size: 84 },
+  { clip: '11-theory', from: 1.0, dur: 5.5, head: ['A full', 'poker course.'], accent: GOLD, glow: ['rgba(37,87,214,.6)', 'rgba(245,183,0,.22)'], speed: 'theory' },
+  { clip: '12-stats', from: 1.0, dur: 4, head: ['Track', 'every hand.'], accent: GREEN, glow: ['rgba(37,87,214,.6)', glowOf('#1fa463', 0.3)], speed: 'stats' },
+];
+const END = 3.5;
+const XF = 0.3; // the cross-fade between scenes
+
+const CSS = `*{box-sizing:border-box;margin:0}
+body{width:${W}px;height:${H}px;overflow:hidden;position:relative;font-family:'Inter Display',Inter,sans-serif;-webkit-font-smoothing:antialiased;background:transparent;color:#fff}
+.bg{position:absolute;inset:0;background:#05060c}
+.glow{position:absolute;inset:0}
+h1{position:absolute;left:40px;right:40px;top:150px;text-align:center;font-weight:800;letter-spacing:-0.04em;line-height:1.0}
+.pill{position:absolute;left:50%;top:70px;transform:translateX(-50%);padding:10px 26px;border-radius:999px;font-size:34px;font-weight:700;letter-spacing:.02em;white-space:nowrap;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.3)}
+.phone{position:absolute;left:${SCREEN_X - BEZEL}px;top:${SCREEN_Y - BEZEL}px;width:${SCREEN_W + BEZEL * 2}px;height:${SCREEN_H + BEZEL * 2}px;border-radius:112px;background:linear-gradient(135deg,#8b8f97,#3a3d44 30%,#25272c 60%,#6d7178)}
+.phone:before{content:'';position:absolute;inset:7px;border-radius:105px;background:#0a0a0b}
+.hole{position:absolute;left:${SCREEN_X}px;top:${SCREEN_Y}px;width:${SCREEN_W}px;height:${SCREEN_H}px;border-radius:92px;background:#000}
+.end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px}
+.end img{width:300px;height:300px;border-radius:68px}
+.end .name{font-size:120px;font-weight:800;letter-spacing:-.04em}
+.end .line{font-size:46px;font-weight:600;color:rgba(255,255,255,.8)}
+.end .soon{padding:14px 34px;border-radius:999px;background:${GOLD};color:#3a2600;font-size:40px;font-weight:800}`;
+
+async function stills() {
+  const b = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+  const p = await b.newPage({ viewport: { width: W, height: H } });
+  const shot = async (body, file, transparent = false) => {
+    await p.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body>${body}</body></html>`);
+    await p.waitForTimeout(100);
+    await p.screenshot({ path: path.join(work, file), omitBackground: transparent });
+  };
+  for (const [i, s] of SCENES.entries()) {
+    const glow = `<div class="glow" style="background:radial-gradient(900px 760px at 50% 26%, ${s.glow[0]}, transparent 70%),radial-gradient(900px 700px at 50% 100%, ${s.glow[1]}, transparent 70%)"></div>`;
+    await shot(`<div class="bg"></div>${glow}<div class="phone"></div>`, `bg-${i}.png`);
+    const size = s.size ?? 104;
+    await shot(`${s.pill ? `<div class="pill">${s.pill}</div>` : ''}<h1 style="font-size:${size}px">${s.head[0]}<br><span style="color:${s.accent}">${s.head[1]}</span></h1>`, `head-${i}.png`, true);
+  }
+  // The screen's rounded corners, as a mask.
+  await shot(`<div class="hole" style="left:0;top:0;background:#fff"></div>`, 'mask-full.png', true);
+  const icon = `data:image/png;base64,${fs.readFileSync(path.join(__dirname, '..', '..', 'native', 'assets', 'images', 'icon.png')).toString('base64')}`;
+  await shot(
+    `<div class="bg"></div><div class="glow" style="background:radial-gradient(900px 800px at 50% 45%, rgba(37,87,214,.7), transparent 70%)"></div>
+     <div class="end"><img src="${icon}"><div class="name">FlipUp</div><div class="line">Poker night on your phones</div><div class="soon">Free · Coming soon</div></div>`,
+    'end.png',
+  );
+  await b.close();
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(work, 'mask-full.png'), '-vf', `crop=${SCREEN_W}:${SCREEN_H}:0:0,format=gray`, path.join(work, 'mask.png')]);
+}
+
+const ff = (args) => execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...args], { stdio: 'inherit' });
+
+function scene(i) {
+  const s = SCENES[i];
+  const clip = path.join(clipsDir, `${s.clip}.mp4`);
+  const from = at(s.clip, s.from);
+  const out = path.join(work, `scene-${i}.mp4`);
+  const fresh = s.fresh !== false && !(i > 0 && SCENES[i - 1].head[0] === s.head[0]);
+  // The headline rises 40px into place and fades in over 0.35s on a scene that starts it; a carried one is just there.
+  const head = fresh ? `[2:v]format=rgba,fade=in:st=0:d=0.35:alpha=1[h]` : `[2:v]format=rgba[h]`;
+  const headY = fresh ? `'40*pow(max(0,1-t/0.35),2)'` : '0';
+  const filter = [
+    `[0:v]trim=start=${from}:duration=${s.dur},setpts=PTS-STARTPTS,fps=${FPS},scale=${SCREEN_W}:${SCREEN_H}:flags=lanczos,format=rgba[c]`,
+    `[3:v]format=gray,scale=${SCREEN_W}:${SCREEN_H}[m]`,
+    `[c][m]alphamerge[cm]`,
+    head,
+    `[1:v][cm]overlay=${SCREEN_X}:${SCREEN_Y}[a]`,
+    `[a][h]overlay=0:${headY}:format=auto[b]`,
+    // A slow push in over the scene.
+    `[b]scale=w='${W}*(1+0.035*t/${s.dur})':h=-2:eval=frame,crop=${W}:${H},setsar=1,format=yuv420p[v]`,
+  ].join(';');
+  ff(['-i', clip, '-loop', '1', '-t', String(s.dur), '-i', path.join(work, `bg-${i}.png`), '-loop', '1', '-t', String(s.dur), '-i', path.join(work, `head-${i}.png`), '-loop', '1', '-t', String(s.dur), '-i', path.join(work, 'mask.png'),
+    '-filter_complex', filter, '-map', '[v]', '-t', String(s.dur), '-r', String(FPS), '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p', out]);
+  return out;
+}
+
+(async () => {
+  await stills();
+  const parts = SCENES.map((_, i) => scene(i));
+  const end = path.join(work, 'end.mp4');
+  ff(['-loop', '1', '-t', String(END), '-i', path.join(work, 'end.png'), '-vf', `fps=${FPS},scale=w='${W}*(1+0.03*t/${END})':h=-2:eval=frame,crop=${W}:${H},setsar=1,format=yuv420p,fade=in:st=0:d=0.3`, '-c:v', 'libx264', '-crf', '16', '-pix_fmt', 'yuv420p', end]);
+  parts.push(end);
+  // The quick game cuts are hard cuts under one headline: join each run of them into one part first.
+  const durs = [...SCENES.map((s) => s.dur), END];
+  const groups = [];
+  parts.forEach((p, i) => {
+    if (i > 0 && i < SCENES.length && SCENES[i].fresh === false) {
+      const g = groups[groups.length - 1];
+      g.files.push(p);
+      g.dur += durs[i];
+    } else groups.push({ files: [p], dur: durs[i] });
+  });
+  const joined = groups.map((g, k) => {
+    if (g.files.length === 1) return g.files[0];
+    const list = path.join(work, `group-${k}.txt`);
+    fs.writeFileSync(list, g.files.map((f) => `file '${f}'`).join('\n'));
+    const out = path.join(work, `group-${k}.mp4`);
+    ff(['-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', out]);
+    return out;
+  });
+  // Then a cross-fade between each part, every part on the same time base first.
+  const inputs = joined.flatMap((p) => ['-i', p]);
+  const steps = joined.map((_, i) => `[${i}:v]settb=AVTB,setpts=PTS-STARTPTS,fps=${FPS},format=yuv420p[n${i}]`);
+  let last = '[n0]';
+  let length = groups[0].dur;
+  for (let i = 1; i < joined.length; i++) {
+    const out = `[j${i}]`;
+    steps.push(`${last}[n${i}]xfade=transition=fade:duration=${XF}:offset=${(length - XF).toFixed(3)}${out}`);
+    length += groups[i].dur - XF;
+    last = out;
+  }
+  ff([...inputs, '-filter_complex', steps.join(';'), '-map', last, '-r', String(FPS), '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', outFile]);
+  console.log(`${outFile}: ${length.toFixed(1)}s`);
+})();
