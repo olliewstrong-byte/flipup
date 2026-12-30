@@ -54,4 +54,12 @@ export const cardColors = {
   violet: ['#3a6ae6', '#2149bf', '#152f86'],
   night: ['#16285c', '#0e1b42', '#070e26'],
   gold: ['#fbd872', '#eebb2a', '#c98a14'],
+  /** The Train tab's lists (the owner, 30 Dec 2026: "more vibrant and unique"): Theory warm amber, How it works a
+   * bright sea blue, Your hands a deep royal blue; each with its glyph colour in `trainGlyphs`. */
+  amber: ['#b0700d', '#82500a', '#502f06'],
+  sea: ['#1286b8', '#0c648f', '#08415f'],
+  royal: ['#2f55d4', '#1f3a9c', '#122463'],
 } as const satisfies Record<string, readonly [string, string, string]>;
+
+/** The glyphs on the Train tab's coloured lists. */
+export const trainGlyphs = { amber: '#ffd66b', sea: '#9ae6ff', royal: '#b9ceff' } as const;

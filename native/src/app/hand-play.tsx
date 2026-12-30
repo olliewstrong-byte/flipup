@@ -27,8 +27,6 @@ export default function HandPlayScreen() {
     return some.length ? some : HANDS;
   }, [topics]);
   const hand = useMemo(() => pool.find((h) => h.id === id) ?? handById(id ?? '') ?? handById(nextHandId(readHandRuns(), undefined, pool)) ?? pool[0], [id, pool]);
-  const number = pool.indexOf(hand) + 1 || HANDS.indexOf(hand) + 1;
-  const of = pool.includes(hand) ? pool.length : HANDS.length;
   const onFinish = useCallback((good: number, of: number) => noteHandRun(hand.id, good, of), [hand.id]);
   const saved = useSavedPlays().some((p) => p.id === hand.id);
   const onSave = () => {
@@ -65,7 +63,7 @@ export default function HandPlayScreen() {
               <View style={{ height: 52, flexDirection: 'row', alignItems: 'center', paddingHorizontal: spacing.md }}>
                 <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, alignItems: 'center', gap: 5 }}>
                   <ThemedText variant="footnote" tone="secondaryLabel" style={{ fontWeight: '600', fontVariant: ['tabular-nums'] }} accessibilityRole="header">
-                    Hand {number} of {of}
+                    Play the hand
                   </ThemedText>
                   <DecisionDots verdicts={verdicts} total={total} current={current} />
                 </View>

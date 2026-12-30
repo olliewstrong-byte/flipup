@@ -1,5 +1,6 @@
 // Play the hand's card at the top of the Train tab: what it is, how far you've got, and Play, which opens the next
-// hand you haven't played (app/hand-play.tsx). Free for everyone while the hands are being tried out.
+// hand you haven't played (app/hand-play.tsx). It never says how many hands there are (the owner, 30 Dec 2026).
+// Free for everyone while the hands are being tried out.
 import { router } from 'expo-router';
 import { View } from 'react-native';
 
@@ -11,7 +12,6 @@ import { PlayingCard } from '@/components/table/playing-card';
 import { ThemedText } from '@/components/themed-text';
 import { handTotals, useHandRuns } from '@/state/hand-play';
 import { brand, cardColors, radius, ROUNDED, spacing } from '@/theme';
-import { HANDS } from '@train/hands';
 
 export function startHand(id?: string) {
   haptic.select();
@@ -22,8 +22,8 @@ export function PlayHandCard() {
   const runs = useHandRuns();
   const t = handTotals(runs);
   const line = t.played
-    ? `${t.played} of ${HANDS.length} hands played · ${Math.round((t.good / Math.max(1, t.of)) * 100)}% good decisions`
-    : `${HANDS.length} real hands. You make every decision, street by street.`;
+    ? `${t.played} played · ${Math.round((t.good / Math.max(1, t.of)) * 100)}% good decisions`
+    : 'Real hands from the pros. You make every decision, street by street.';
   return (
     <LivingCard colors={cardColors.violet} radius={radius.xl} style={{ padding: spacing.lg, gap: spacing.md }}>
       <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm }}>
