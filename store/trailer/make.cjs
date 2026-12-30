@@ -42,19 +42,20 @@ const SCENES = [
   // The owner's ask: say up front that Premium unlocks it all, its price, the $1 first month and the yearly saving.
   { still: 'premium', dur: 4.5 },
   ...[
-    ['02-dice', 'dice', 'moment+3.0', 'Roll the die on the river. It can swap the card.'],
+    ['02-dice', 'dice', 31.4, 'Roll the die on the river. It can swap the card.', 3.4],
     ['03-ghost', 'ghost', 44.3, 'A ghost plays every pot. Beat it for its bounty.'],
     ['04-crucifix', 'crucifix', 48.4, 'Nine cards in a cross. Pick your line.'],
     ['05-power', 'power', 5.3, 'A secret power card every hand.'],
     ['06-deuces', 'deuces', 49.6, 'Every 2 is wild.'],
-  ].map(([clip, id, from, sub], i) => ({ clip, from, dur: 2.3, head: ['13 ways', 'to play.'], sub, accent: '#ffad5c', glow: [glowOf(games[id].field, 0.6), 'rgba(37,87,214,.35)'], pill: games[id].name, fresh: i === 0 })),
-  { clip: '07-lobby', from: 'seat-0-1.5', dur: 4.5, head: ['Friends join', 'with a code.'], sub: 'Up to 9 players on their own phones. No accounts.', accent: GREEN, glow: [glowOf('#1fa463', 0.5), 'rgba(37,87,214,.4)'] },
-  { clip: '08-allin', from: 'allin-1.5', dur: 5, head: ['Bots fill the seats.', 'And talk back.'], sub: '40 bots, each with their own style', accent: GREEN, glow: [glowOf('#1fa463', 0.55), 'rgba(245,183,0,.18)'], size: 84 },
+  ].map(([clip, id, from, sub, dur = 2.3], i) => ({ clip, from, dur, head: ['13 ways', 'to play.'], sub, accent: '#ffad5c', glow: [glowOf(games[id].field, 0.6), 'rgba(37,87,214,.35)'], pill: games[id].name, fresh: i === 0 })),
+  { clip: '07-lobby', from: 5.2, dur: 5.0, speed: 1.3, head: ['Friends join', 'with a code.'], sub: 'Up to 9 players on their own phones. No accounts.', accent: GREEN, glow: [glowOf('#1fa463', 0.5), 'rgba(37,87,214,.4)'] },
+  { clip: '08-allin', from: 0.5, dur: 4.0, speed: 1.5, head: ['Bots fill the seats.', 'And talk back.'], sub: '40 bots, each with their own style', accent: GREEN, glow: [glowOf('#1fa463', 0.55), 'rgba(245,183,0,.18)'], size: 84 },
+  { clip: '08-allin', from: 39.8, dur: 2.2, head: ['Bots fill the seats.', 'And talk back.'], sub: '40 bots, each with their own style', accent: GREEN, glow: [glowOf('#1fa463', 0.55), 'rgba(245,183,0,.18)'], size: 84, fresh: false },
   { clip: '09-botlab', from: 0.3, dur: 4.5, head: ['Build your', 'own bots.'], sub: 'Set how they play, then sit them at your table', accent: '#7fd3ff', glow: [glowOf('#4db5ee', 0.5), 'rgba(123,87,201,.35)'] },
   { clip: '10-hand', from: 9.3, dur: 5.5, head: ['Play real pro hands.', 'Get coached.'], sub: 'Make each call, then see why', accent: BLUE, glow: ['rgba(37,87,214,.65)', 'rgba(245,183,0,.18)'], size: 84 },
   // Theory: every chapter scrolled past at twice the speed, then one chapter's worked examples under the same headline.
-  { clip: '11-theory', from: 1.0, dur: 4.2, speed: 2, head: ['A full', 'poker course.'], sub: '56 chapters, from the basics to the pros', accent: GOLD, glow: ['rgba(37,87,214,.6)', 'rgba(245,183,0,.22)'] },
-  { clip: '11-theory', from: 'chapter+2.4', dur: 3.4, head: ['A full', 'poker course.'], sub: 'Worked examples in every section', accent: GOLD, glow: ['rgba(37,87,214,.6)', 'rgba(245,183,0,.22)'], fresh: false },
+  { clip: '11-theory', from: 1.4, dur: 5.0, speed: 2, head: ['A full', 'poker course.'], sub: '56 chapters, from the basics to the pros', accent: GOLD, glow: ['rgba(37,87,214,.6)', 'rgba(245,183,0,.22)'] },
+  { clip: '11-theory', from: 12.2, dur: 3.6, speed: 1.6, head: ['A full', 'poker course.'], sub: 'Worked examples in every section', accent: GOLD, glow: ['rgba(37,87,214,.6)', 'rgba(245,183,0,.22)'], fresh: false },
   { clip: '12-stats', from: 0.2, dur: 4.4, speed: 1.6, head: ['Track', 'every hand.'], sub: 'Your style, all-ins, streaks and more', accent: GREEN, glow: ['rgba(37,87,214,.6)', glowOf('#1fa463', 0.3)] },
 ];
 const END = 3.5;
@@ -139,7 +140,7 @@ function scene(i) {
   const head = fresh ? `[2:v]format=rgba,fade=in:st=0:d=0.35:alpha=1[h]` : `[2:v]format=rgba[h]`;
   const headY = fresh ? `'40*pow(max(0,1-t/0.35),2)'` : '0';
   const filter = [
-    `[0:v]trim=start=${from}:duration=${s.dur * (s.speed ?? 1)},setpts=(PTS-STARTPTS)/${s.speed ?? 1},fps=${FPS},scale=${SCREEN_W}:${SCREEN_H}:flags=lanczos,format=rgba[c]`,
+    `[0:v]fps=${FPS},trim=start=${from}:duration=${s.dur * (s.speed ?? 1)},setpts=(PTS-STARTPTS)/${s.speed ?? 1},fps=${FPS},scale=${SCREEN_W}:${SCREEN_H}:flags=lanczos,format=rgba[c]`,
     `[3:v]format=gray,scale=${SCREEN_W}:${SCREEN_H}[m]`,
     `[c][m]alphamerge[cm]`,
     head,
