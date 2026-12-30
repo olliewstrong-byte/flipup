@@ -39,6 +39,8 @@ const at = (clip, from) => {
 // for a scene that carries on the one before it (a hard cut, the headline already in place).
 const SCENES = [
   { clip: '01-home', from: 1.0, dur: 4.5, head: ['Poker night.', 'Reinvented.'], accent: GOLD, glow: [glowOf('#f5871f'), 'rgba(37,87,214,.45)'] },
+  // The owner's ask: say up front that Premium unlocks it all, its price, the $1 first month and the yearly saving.
+  { still: 'premium', dur: 4.5 },
   ...[
     ['02-dice', 'dice', 'moment+3.0'],
     ['03-ghost', 'ghost', 'moment-0.4'],
@@ -54,6 +56,10 @@ const SCENES = [
   { clip: '12-stats', from: 1.0, dur: 4, head: ['Track', 'every hand.'], accent: GREEN, glow: ['rgba(37,87,214,.6)', glowOf('#1fa463', 0.3)], speed: 'stats' },
 ];
 const END = 3.5;
+// Premium's prices as set in App Store Connect (US dollars); the saving is worked out as the app does (yearlySaving()).
+const MONTHLY = 6.99, YEARLY = 49.99;
+const SAVE = Math.round((1 - YEARLY / (MONTHLY * 12)) * 100);
+const CROWN = '<svg viewBox="0 0 24 24"><path d="M2.5 19.5 1.6 6.5l5.8 4.6L12 2.5l4.6 8.6 5.8-4.6-.9 13Z" fill="#3a2600"/></svg>';
 const XF = 0.3; // the cross-fade between scenes
 
 const CSS = `*{box-sizing:border-box;margin:0}
@@ -69,6 +75,14 @@ h1{position:absolute;left:40px;right:40px;top:150px;text-align:center;font-weigh
 .end img{width:300px;height:300px;border-radius:68px}
 .end .name{font-size:120px;font-weight:800;letter-spacing:-.04em}
 .end .line{font-size:46px;font-weight:600;color:rgba(255,255,255,.8)}
+.prem{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center;padding:0 70px}
+.prem .crown{width:150px;height:150px;border-radius:42px;background:${GOLD};display:grid;place-items:center}.prem .crown svg{width:96px;height:96px}
+.prem .kicker{font-size:44px;font-weight:600;color:rgba(255,255,255,.8)}
+.prem h2{font-size:104px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.prem .price{font-size:84px;font-weight:800;letter-spacing:-.03em}.prem .price small{font-size:44px;font-weight:600;color:rgba(255,255,255,.75)}
+.prem .first{padding:16px 40px;border-radius:999px;background:${GOLD};color:#3a2600;font-size:50px;font-weight:800}
+.prem .year{margin-top:10px;padding:22px 36px;border-radius:36px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.25);font-size:42px;font-weight:600}
+.prem .year b{color:${GREEN}}
 .end .soon{padding:14px 34px;border-radius:999px;background:${GOLD};color:#3a2600;font-size:40px;font-weight:800}`;
 
 async function stills() {
@@ -79,7 +93,15 @@ async function stills() {
     await p.waitForTimeout(100);
     await p.screenshot({ path: path.join(work, file), omitBackground: transparent });
   };
+  await shot(
+    `<div class="bg"></div><div class="glow" style="background:radial-gradient(900px 800px at 50% 40%, rgba(245,183,0,.38), transparent 70%),radial-gradient(900px 700px at 50% 100%, rgba(37,87,214,.5), transparent 70%)"></div>
+     <div class="prem"><div class="crown">${CROWN}</div><div class="kicker">Everything you're about to see</div><h2>Unlock it all<br><span style="color:${GOLD}">with Premium</span></h2>
+     <div class="price">Only $${MONTHLY}<small> a month</small></div><div class="first">First month just $1</div>
+     <div class="year">Or $${YEARLY} a year · <b>save ${SAVE}%</b></div></div>`,
+    'premium.png',
+  );
   for (const [i, s] of SCENES.entries()) {
+    if (s.still) continue;
     const glow = `<div class="glow" style="background:radial-gradient(900px 760px at 50% 26%, ${s.glow[0]}, transparent 70%),radial-gradient(900px 700px at 50% 100%, ${s.glow[1]}, transparent 70%)"></div>`;
     await shot(`<div class="bg"></div>${glow}<div class="phone"></div>`, `bg-${i}.png`);
     const size = s.size ?? 104;
@@ -101,10 +123,15 @@ const ff = (args) => execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...args
 
 function scene(i) {
   const s = SCENES[i];
+  if (s.still) {
+    const out = path.join(work, `scene-${i}.mp4`);
+    ff(['-loop', '1', '-t', String(s.dur), '-i', path.join(work, `${s.still}.png`), '-vf', `fps=${FPS},scale=w='${W}*(1+0.03*t/${s.dur})':h=-2:eval=frame,crop=${W}:${H},setsar=1,format=yuv420p`, '-c:v', 'libx264', '-crf', '16', '-pix_fmt', 'yuv420p', out]);
+    return out;
+  }
   const clip = path.join(clipsDir, `${s.clip}.mp4`);
   const from = at(s.clip, s.from);
   const out = path.join(work, `scene-${i}.mp4`);
-  const fresh = s.fresh !== false && !(i > 0 && SCENES[i - 1].head[0] === s.head[0]);
+  const fresh = s.fresh !== false;
   // The headline rises 40px into place and fades in over 0.35s on a scene that starts it; a carried one is just there.
   const head = fresh ? `[2:v]format=rgba,fade=in:st=0:d=0.35:alpha=1[h]` : `[2:v]format=rgba[h]`;
   const headY = fresh ? `'40*pow(max(0,1-t/0.35),2)'` : '0';
