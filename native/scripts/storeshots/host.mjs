@@ -74,11 +74,24 @@ const server = createServer(async (req, res) => {
         if (q.action === 'start') {
           await stopRecording();
           const name = safe(q.name);
-          const child = spawn('xcrun', ['simctl', 'io', udid, 'recordVideo', '--codec=h264', '--force', join(out, `${name}.mp4`)], { stdio: 'ignore', detached: true });
+          const child = spawn('xcrun', ['simctl', 'io', udid, 'recordVideo', '--codec=h264', '--force', join(out, `${name}.mp4`)], { stdio: ['ignore', 'ignore', 'pipe'], detached: true });
+          // recordVideo takes several seconds before its first frame and says "Recording started" when it has one:
+          // answer the app only then, so a scene never plays before the camera is rolling, and marks count from it.
+          await new Promise((ok) => {
+            const timer = setTimeout(ok, 20_000);
+            child.stderr.on('data', (d) => {
+              if (/Recording started/i.test(String(d))) {
+                clearTimeout(timer);
+                ok();
+              }
+            });
+            child.on('exit', () => {
+              clearTimeout(timer);
+              ok();
+            });
+          });
           recording = { child, name, at: Date.now() };
           marks[name] = { start: 0 };
-          // recordVideo needs a moment before its first frame.
-          await new Promise((ok) => setTimeout(ok, 700));
           console.log(`[${stamp()}] recording ${name}`);
         } else await stopRecording();
         break;

@@ -94,12 +94,12 @@ async function home(): Promise<void> {
   router.replace('/');
   await sleep(4000);
   await rec('01-home');
-  await sleep(3500); // simctl's recording takes a moment to start
-  await sleep(1500);
-  for (let i = 1; i <= 7; i++) {
+  await sleep(700); // the host answers once the recording has its first frame
+  await sleep(2200); // Texas Hold'em first, held so it reads
+  for (let i = 1; i < VARIANTS.length; i++) {
     g.__storeSwipe?.(i);
     await mark(`game-${i}`);
-    await sleep(1300);
+    await sleep(850);
   }
   await sleep(600);
   await stop();
@@ -115,7 +115,7 @@ async function table(name: string, variant: Variant, bots: number, ready: (h: Ha
   router.push('/table');
   await sleep(800);
   await rec(name);
-  await sleep(3500); // simctl's recording takes a moment to start
+  await sleep(700); // the host answers once the recording has its first frame
   const ok = await playUntil(ready, after, 4 * 60_000, () => mark('moment'));
   await stop();
   await log(`${name}: ${ok ? 'recorded' : 'recorded, but the moment never came'}`);
@@ -132,7 +132,7 @@ async function lobby(): Promise<void> {
   router.dismissAll();
   await sleep(900);
   await rec('07-lobby');
-  await sleep(3500); // simctl's recording takes a moment to start
+  await sleep(700); // the host answers once the recording has its first frame
   router.push({ pathname: '/play-friends', params: { variant: 'holdem' } });
   await sleep(5000);
   for (let i = 0; i < 4; i++) {
@@ -154,7 +154,7 @@ async function botLab(): Promise<void> {
   router.push({ pathname: '/bot-lab-edit', params: { id: bot.id } });
   await sleep(3000);
   await rec('09-botlab');
-  await sleep(3500); // simctl's recording takes a moment to start
+  await sleep(700); // the host answers once the recording has its first frame
   await sleep(800);
   const ids = ['hands', 'aggression', 'bluffing', 'calling', 'skill'];
   const rounds = [
@@ -173,35 +173,39 @@ async function botLab(): Promise<void> {
   await stop();
 }
 
-/** Play the hand: the setting, a decision, the coach's card, and on to the next street. */
+/** Play the hand: a whole hand with a decision on every street, each answered with the coach's best play and its
+ * card shown, then the end: the result, the street-by-street recap and "4 of 4 decisions good", scrolled through. */
 async function playTheHand(): Promise<void> {
   leaveTable();
   router.dismissAll();
   await sleep(900);
-  router.push({ pathname: '/hand-play', params: { id: 'k9dd-folding-trips' } });
+  router.push({ pathname: '/hand-play', params: { id: 'ajhh-squeeze-value' } });
   await sleep(2500);
   await rec('10-hand');
-  await sleep(3500); // simctl's recording takes a moment to start
+  await sleep(700); // the host answers once the recording has its first frame
   await sleep(1500);
   g.__storeHand?.start();
-  const end = Date.now() + 3 * 60_000;
-  let coached = 0;
-  while (Date.now() < end && coached < 3) {
+  const end = Date.now() + 4 * 60_000;
+  while (Date.now() < end) {
     const p = g.__storeHand;
     if (p?.phase === 'decide' && p.decision) {
-      await sleep(1800);
+      await sleep(1600);
       await mark(`decide-${p.decision.street}`);
       p.choose(p.decision.answer);
-      await sleep(3800);
+      await sleep(3400);
       const q = g.__storeHand;
-      if (q?.phase === 'feedback') {
-        coached++;
-        q.carryOn();
-      }
+      if (q?.phase === 'feedback') q.carryOn();
     } else if (p?.phase === 'end') break;
     await sleep(250);
   }
-  await sleep(1000);
+  await mark('end');
+  await sleep(3000);
+  for (const y of [250, 500, 750, 1000, 1250, 1500, 1750, 2000]) {
+    g.__storeScroll?.scrollTo({ y, animated: true });
+    await sleep(650);
+  }
+  await mark('recap-end');
+  await sleep(1500);
   await stop();
 }
 
@@ -215,7 +219,7 @@ async function theory(): Promise<void> {
   router.push('/theory');
   await sleep(2500);
   await rec('11-theory');
-  await sleep(3500); // simctl's recording takes a moment to start
+  await sleep(700); // the host answers once the recording has its first frame
   await sleep(1200);
   for (let y = 500; y <= 9000; y += 500) {
     g.__storeScroll?.scrollTo({ y, animated: true });
@@ -242,7 +246,7 @@ async function stats(): Promise<void> {
   router.push('/stats');
   await sleep(2500);
   await rec('12-stats');
-  await sleep(3500); // simctl's recording takes a moment to start
+  await sleep(700); // the host answers once the recording has its first frame
   await sleep(1200);
   for (let y = 300; y <= 3600; y += 300) {
     g.__storeScroll?.scrollTo({ y, animated: true });
