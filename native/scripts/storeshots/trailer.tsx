@@ -33,7 +33,7 @@ const rec = (name: string) => call('/rec', { name, action: 'start' });
 const stop = () => call('/rec', { action: 'stop' });
 const mark = (name: string) => call('/mark', { name });
 
-type G = { __storeAddBot?: () => void; __storeSwipe?: (i: number) => void; __storeDial?: (patch: Record<string, number>) => void; __storeScroll?: { scrollTo: (o: { y: number; animated: boolean }) => void } | null; __storeHand?: Shoot };
+type G = { __storeAddBot?: () => void; __storeSwipe?: (i: number) => void; __storeDial?: (patch: Record<string, number>) => void; __storeScroll?: { scrollTo: (o: { y: number; animated: boolean }) => void; scrollToEnd?: (o: { animated: boolean }) => void } | null; __storeHand?: Shoot };
 type Shoot = { phase: string; decision?: { street: string; answer: unknown }; start: () => void; choose: (c: unknown) => void; carryOn: () => void };
 const g = globalThis as G;
 
@@ -179,7 +179,7 @@ async function playTheHand(): Promise<void> {
   leaveTable();
   router.dismissAll();
   await sleep(900);
-  router.push({ pathname: '/hand-play', params: { id: 'ajhh-squeeze-value' } });
+  router.push({ pathname: '/hand-play', params: { id: '76dd-flopped-flush-value' } });
   await sleep(2500);
   await rec('10-hand');
   await sleep(700); // the host answers once the recording has its first frame
@@ -200,10 +200,13 @@ async function playTheHand(): Promise<void> {
   }
   await mark('end');
   await sleep(3000);
-  for (const y of [250, 500, 750, 1000, 1250, 1500, 1750, 2000]) {
+  for (const y of [250, 500, 750, 1000, 1250, 1500]) {
     g.__storeScroll?.scrollTo({ y, animated: true });
     await sleep(650);
   }
+  // Down to the last line, "4 of 4 decisions good".
+  g.__storeScroll?.scrollToEnd?.({ animated: true });
+  await sleep(400);
   await mark('recap-end');
   await sleep(1500);
   await stop();
