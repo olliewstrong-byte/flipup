@@ -39,7 +39,7 @@ const at = (clip, from) => {
 // for a scene that carries on the one before it (a hard cut, the headline already in place).
 const SCENES = [
   // Home: Texas Hold'em held first, then a swipe through every other game.
-  { clip: '01-home', from: 0.3, dur: 7.6, speed: 1.6, head: ['Poker night.', 'Reinvented.'], sub: "Texas Hold'em and 12 mini games, with friends or bots", accent: GOLD, glow: [glowOf('#1fa463', 0.5), 'rgba(37,87,214,.45)'] },
+  { clip: '01-home', from: 0.4, dur: 10.4, speed: 1.45, head: ['Poker night.', 'Reinvented.'], sub: "Texas Hold'em and 12 mini games, with friends or bots", accent: GOLD, glow: [glowOf('#1fa463', 0.5), 'rgba(37,87,214,.45)'] },
   { still: 'both', dur: 3.6 },
   // The owner's ask: say up front that Premium unlocks it all, its price, the $1 first month and the yearly saving.
   { still: 'premium', dur: 4.5 },
@@ -55,8 +55,8 @@ const SCENES = [
   { clip: '08-allin', from: 39.8, dur: 2.2, head: ['Bots fill the seats.', 'And talk back.'], sub: '40 bots with their own styles. They read how you play.', accent: GREEN, glow: [glowOf('#1fa463', 0.55), 'rgba(245,183,0,.18)'], size: 84, fresh: false },
   { clip: '09-botlab', from: 0.3, dur: 4.5, head: ['Build your', 'own bots.'], sub: 'Set how they play, then sit them at your table', accent: '#7fd3ff', glow: [glowOf('#4db5ee', 0.5), 'rgba(123,87,201,.35)'] },
   // Play the hand: a decision and the coach's card, then the end of the hand, street by street, decisions scored.
-  { clip: '10-hand', from: 'decide-flop-0.4', dur: 5.0, head: ['Play real pro hands.', 'Get coached.'], sub: 'Make each call, then see why', accent: BLUE, glow: ['rgba(37,87,214,.65)', 'rgba(245,183,0,.18)'], size: 84 },
-  { clip: '10-hand', from: 'end+1.0', dur: 4.4, speed: 1.8, head: ['Play real pro hands.', 'Get coached.'], sub: 'Every street explained. Every decision scored.', accent: BLUE, glow: ['rgba(37,87,214,.65)', 'rgba(245,183,0,.18)'], size: 84, fresh: false },
+  { clip: '10-hand', from: 14.6, dur: 5.0, head: ['Play real pro hands.', 'Get coached.'], sub: 'Make each call, then see why', accent: BLUE, glow: ['rgba(37,87,214,.65)', 'rgba(245,183,0,.18)'], size: 84 },
+  { clip: '10-hand', from: 40.2, dur: 4.6, speed: 1.25, head: ['Play real pro hands.', 'Get coached.'], sub: '4 of 4 good decisions. Every street explained.', accent: BLUE, glow: ['rgba(37,87,214,.65)', 'rgba(245,183,0,.18)'], size: 84, fresh: false },
   // Theory: every chapter scrolled past at twice the speed, then one chapter's worked examples under the same headline.
   { clip: '11-theory', from: 1.4, dur: 5.0, speed: 2, head: ['A full', 'poker course.'], sub: '56 chapters, from the basics to the pros', accent: GOLD, glow: ['rgba(37,87,214,.6)', 'rgba(245,183,0,.22)'] },
   { clip: '11-theory', from: 12.2, dur: 3.6, speed: 1.6, head: ['A full', 'poker course.'], sub: 'Worked examples in every section', accent: GOLD, glow: ['rgba(37,87,214,.6)', 'rgba(245,183,0,.22)'], fresh: false },
