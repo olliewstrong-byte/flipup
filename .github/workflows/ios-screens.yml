@@ -23,6 +23,10 @@ on:
         description: "Some screens only, by number, separated by spaces (01 04 ...). Empty: all eight."
         type: string
         default: ""
+      trailer:
+        description: "Record the trailer's video clips instead of screenshots (docs/TRAILER.md)"
+        type: boolean
+        default: false
 concurrency:
   group: ios-screens-${{ github.ref }}
   cancel-in-progress: true
@@ -53,6 +57,8 @@ jobs:
       - run: npm ci
 
       - name: Mount the recorder
+        env:
+          TRAILER: ${{ inputs.trailer && '1' || '' }}
         run: node scripts/storeshots/install.mjs
 
       - name: Make the iOS project
@@ -119,6 +125,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4 # pin to a commit SHA when convenient, like the others
         with:
-          name: store-screenshots
+          name: ${{ inputs.trailer && 'trailer-clips' || 'store-screenshots' }}
           path: ${{ runner.temp }}/store-screenshots
           retention-days: 30

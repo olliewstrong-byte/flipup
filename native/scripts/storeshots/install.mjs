@@ -1,8 +1,9 @@
 // Puts the App Store screenshots' recorder into this checkout for the shooting build only
-// (.github/workflows/store-shots.yml): copies recorder.tsx into src/ and mounts it on the root layout. Never
+// (.github/workflows/store-shots.yml): copies recorder.tsx into src/ and mounts it on the root layout. With TRAILER=1
+// it mounts the trailer's recorder instead (trailer.tsx, which records video clips; docs/TRAILER.md). Never
 // committed; the app that ships has none of it.
 //
-//   node scripts/storeshots/install.mjs
+//   node scripts/storeshots/install.mjs           TRAILER=1 node scripts/storeshots/install.mjs
 import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,13 +11,16 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..', '..');
 copyFileSync(join(here, 'recorder.tsx'), join(root, 'src', 'store-recorder.tsx'));
+const trailer = process.env.TRAILER === '1';
+if (trailer) copyFileSync(join(here, 'trailer.tsx'), join(root, 'src', 'trailer-recorder.tsx'));
+const [tag, from] = trailer ? ['TrailerRecorder', '@/trailer-recorder'] : ['StoreRecorder', '@/store-recorder'];
 
 const layout = join(root, 'src', 'app', '_layout.tsx');
 let src = readFileSync(layout, 'utf8');
-if (!src.includes('StoreRecorder')) {
-  src = src.replace("import { LaunchCover } from '@/components/launch-cover';", "import { LaunchCover } from '@/components/launch-cover';\nimport { StoreRecorder } from '@/store-recorder';");
-  src = src.replace('<LaunchCover />', '<LaunchCover />\n      <StoreRecorder />');
-  if (!src.includes('<StoreRecorder />') || !src.includes("from '@/store-recorder'")) throw new Error('Could not mount the recorder on _layout.tsx');
+if (!src.includes(tag)) {
+  src = src.replace("import { LaunchCover } from '@/components/launch-cover';", `import { LaunchCover } from '@/components/launch-cover';\nimport { ${tag} } from '${from}';`);
+  src = src.replace('<LaunchCover />', `<LaunchCover />\n      <${tag} />`);
+  if (!src.includes(`<${tag} />`) || !src.includes(`from '${from}'`)) throw new Error('Could not mount the recorder on _layout.tsx');
   writeFileSync(layout, src);
 }
 // Small hooks the recorder needs, in this shooting build only: Play the hand's moves (the recorder answers like a
@@ -39,6 +43,12 @@ patch(
   '            key={page}\n            onScroll={onScroll}',
   '            key={page}\n            contentOffset={(globalThis as { __storeOffset?: { x: number; y: number } }).__storeOffset}\n            onScroll={onScroll}',
 );
+// For the trailer: Home's swiper, Bot Lab's dials and the Theory and Stats pages' scroll, moved from the recorder.
+if (trailer) patch('components/home/game-swiper.tsx', '  const to = (i: number) => settle(Math.max(0, Math.min(last, i)), 0);\n', '  const to = (i: number) => settle(Math.max(0, Math.min(last, i)), 0);\n  (globalThis as { __storeSwipe?: unknown }).__storeSwipe = to;\n');
+if (trailer) patch('app/bot-lab-edit.tsx', '  const dial = (patch: Partial<LabDials>) => setBot((b) => ({ ...b, dials: { ...b.dials, ...patch } }));\n', '  const dial = (patch: Partial<LabDials>) => setBot((b) => ({ ...b, dials: { ...b.dials, ...patch } }));\n  (globalThis as { __storeDial?: unknown }).__storeDial = dial;\n');
+if (trailer) patch('components/theory/theory-page.tsx', '          <ScrollView\n            key={page}', '          <ScrollView\n            ref={(r) => {\n              (globalThis as { __storeScroll?: unknown }).__storeScroll = r;\n            }}\n            key={page}');
+if (trailer) patch('app/(tabs)/(you)/stats.tsx', '      <ScrollView contentInsetAdjustmentBehavior="automatic"', '      <ScrollView\n        ref={(r) => {\n          (globalThis as { __storeScroll?: unknown }).__storeScroll = r;\n        }}\n        contentInsetAdjustmentBehavior="automatic"');
+
 // A simulator has no App Store: the Premium page would say it can't reach it. Show the prices being set up in App
 // Store Connect instead (US dollars, the $1 first month), for the subscriptions' review screenshot.
 patch(

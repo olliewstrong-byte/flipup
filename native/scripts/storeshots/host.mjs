@@ -2,12 +2,14 @@
 // calls at each screen. /shot takes a real iOS screenshot with `xcrun simctl io screenshot` and saves it as a JPEG
 // (App Store Connect turns away PNGs with an alpha channel, and simctl's PNGs have one), at the simulator's own
 // size: 1320 × 2868 on an iPhone 17 Pro Max (the 6.9" set), 1206 × 2622 on an iPhone 17 Pro (the 6.1"/6.3" set).
-// /done stops it. See .github/workflows/store-shots.yml.
+// /done stops it. For the trailer (trailer.tsx), /rec?action=start&name= starts `xcrun simctl io recordVideo` into
+// <name>.mp4 and /rec?action=stop ends it; /mark?name= notes a moment's seconds into the clip, written to marks.json.
+// See .github/workflows/store-shots.yml.
 //
 //   node scripts/storeshots/host.mjs <simulator udid> <folder> [screen ...]
 // Needs Xcode's simctl and macOS's sips.
-import { execFileSync } from 'node:child_process';
-import { mkdirSync, rmSync } from 'node:fs';
+import { execFileSync, spawn } from 'node:child_process';
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { join } from 'node:path';
 
@@ -21,7 +23,23 @@ const started = Date.now();
 const stamp = () => `${Math.round((Date.now() - started) / 1000)}s`;
 const safe = (s) => String(s ?? '').replace(/[^a-z0-9-]/gi, '');
 
-const server = createServer((req, res) => {
+let recording = null;
+const marks = {};
+function stopRecording() {
+  if (!recording) return Promise.resolve();
+  const { child, name, at } = recording;
+  recording = null;
+  return new Promise((done) => {
+    child.on('exit', () => {
+      console.log(`[${stamp()}] stopped ${name} (${((Date.now() - at) / 1000).toFixed(1)}s)`);
+      writeFileSync(join(out, 'marks.json'), JSON.stringify(marks, null, 2));
+      done();
+    });
+    child.kill('SIGINT');
+  });
+}
+
+const server = createServer(async (req, res) => {
   const url = new URL(req.url ?? '/', 'http://localhost');
   const q = Object.fromEntries(url.searchParams);
   let answer = 'ok';
@@ -41,7 +59,27 @@ const server = createServer((req, res) => {
         console.log(`[${stamp()}] shot ${q.name}`);
         break;
       }
+      case '/rec': {
+        if (q.action === 'start') {
+          await stopRecording();
+          const name = safe(q.name);
+          const child = spawn('xcrun', ['simctl', 'io', udid, 'recordVideo', '--codec=h264', '--force', join(out, `${name}.mp4`)], { stdio: 'ignore' });
+          recording = { child, name, at: Date.now() };
+          marks[name] = { start: 0 };
+          // recordVideo needs a moment before its first frame.
+          await new Promise((ok) => setTimeout(ok, 700));
+          console.log(`[${stamp()}] recording ${name}`);
+        } else await stopRecording();
+        break;
+      }
+      case '/mark':
+        if (recording) {
+          marks[recording.name][safe(q.name)] = Math.round((Date.now() - recording.at) / 100) / 10;
+          console.log(`[${stamp()}] mark ${recording.name} ${q.name}`);
+        }
+        break;
       case '/done':
+        await stopRecording();
         console.log(`[${stamp()}] done`);
         setTimeout(() => process.exit(0), 200);
         break;
