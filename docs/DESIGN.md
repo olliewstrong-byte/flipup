@@ -22,6 +22,12 @@
 > chapter. Quick reference charts are a plain table when three short columns fit, otherwise one card a row with each
 > cell under its column's name; cells that are only cards are drawn as cards. Cards in running text are coloured by suit.
 >
+> **30 Dec 2026 (owner): a more vibrant Train tab, same layout.** The lists under the Play the hand card keep their
+> rows and order but each sits on its own coloured panel (`Section`'s `tint` and `glyph`, colours `cardColors.amber`,
+> `sea` and `royal` with `trainGlyphs`): Theory warm amber with gold glyphs, How it works a bright sea blue, Your hands
+> a deep royal blue. Nothing in Play the hand says how many hands there are (the card says how many you've played and
+> your share of good decisions; the hand screen's header says Play the hand).
+>
 > **December 2026 (owner): Play the hand.** The Train tab opens on a blue `LivingCard`, "Play the hand", with a fanned
 > ace and king and one white capsule (Deal me in, then Play the next hand). The hand screen is always dark on the
 > training background: first the setting (the game line, your seat and cards, the players and how they play), then a

@@ -8,7 +8,7 @@ import { Row, Section } from '@/components/grouped-list';
 import { ThemedText } from '@/components/themed-text';
 import { TheoryRows } from '@/components/theory/theory-rows';
 import { useHandRuns } from '@/state/hand-play';
-import { brand, spacing } from '@/theme';
+import { brand, cardColors, spacing, trainGlyphs } from '@/theme';
 import { HANDS } from '@train/hands';
 
 import { PlayHandCard, startHand } from './play-hand-card';
@@ -26,13 +26,13 @@ export function HandsHome() {
     <View style={{ gap: spacing.xl, paddingBottom: spacing.xl }}>
       <PlayHandCard />
       <TheoryRows />
-      <Section header="How it works">
+      <Section header="How it works" tint={cardColors.sea} glyph={trainGlyphs.sea}>
         {HOW.map((h) => (
-          <Row key={h.title} title={h.title} subtitle={h.line} icon={{ symbol: h.symbol, color: brand.violetDark }} chevron={false} />
+          <Row key={h.title} title={h.title} subtitle={h.line} icon={{ symbol: h.symbol, color: trainGlyphs.sea }} chevron={false} />
         ))}
       </Section>
       {played.length > 0 ? (
-        <Section header="Your hands">
+        <Section header="Your hands" tint={cardColors.royal} glyph={trainGlyphs.royal}>
           {played.map((h) => {
             const r = runs[h.id];
             return (
@@ -40,7 +40,7 @@ export function HandsHome() {
                 key={h.id}
                 title={h.title}
                 subtitle={`${h.theme} · ${r.good} of ${r.of} good`}
-                icon={{ symbol: r.good === r.of ? 'star.fill' : 'checkmark.circle.fill', color: r.good === r.of ? brand.gold : brand.violetDark }}
+                icon={{ symbol: r.good === r.of ? 'star.fill' : 'checkmark.circle.fill', color: r.good === r.of ? brand.gold : trainGlyphs.royal }}
                 onPress={() => startHand(h.id)}
               />
             );

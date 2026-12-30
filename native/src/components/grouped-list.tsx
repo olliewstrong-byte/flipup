@@ -1,7 +1,7 @@
-import { Children, isValidElement, type ReactNode } from 'react';
+import { Children, createContext, isValidElement, use, type ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { brand, ROUNDED, spacing, useColors, useIncreaseContrast, useReduceTransparency, useScheme, useShadows } from '@/theme';
+import { brand, gradient, ROUNDED, spacing, useColors, useIncreaseContrast, useReduceTransparency, useScheme, useShadows } from '@/theme';
 
 import { haptic } from './haptics';
 import { Icon, type IconName } from './icon';
@@ -27,9 +27,31 @@ export function usePanel() {
  * A group of rows in the Games-app style (the owner's pick, November 2026): a bold rounded heading over one big
  * rounded panel, see-through over the page in dark mode, with hairlines between rows and a grey footnote under it.
  */
-export function Section({ header, footer, children, inset = 62 }: { header?: string; footer?: string; children: ReactNode; /** Where the hairlines between rows start. */ inset?: number }) {
+export function Section({
+  header,
+  footer,
+  children,
+  inset = 62,
+  tint,
+  glyph,
+}: {
+  header?: string;
+  footer?: string;
+  children: ReactNode;
+  /** Where the hairlines between rows start. */
+  inset?: number;
+  /** A coloured panel instead of the see-through one: three gradient stops, like `LivingCard` (the Train tab). */
+  tint?: readonly [string, string, string];
+  /** The glyph colour for the rows on a coloured panel. */
+  glyph?: string;
+}) {
   const shadows = useShadows();
-  const panel = usePanel();
+  const plain = usePanel();
+  const contrast = useIncreaseContrast();
+  const panel = tint
+    ? { ...plain, edge: contrast ? 'rgba(255, 255, 255, 0.5)' : 'rgba(255, 255, 255, 0.14)', hairline: contrast ? 'rgba(255, 255, 255, 0.45)' : 'rgba(255, 255, 255, 0.16)' }
+    : plain;
+  const fill = tint ? gradient(`linear-gradient(150deg, ${tint[0]} 0%, ${tint[1]} 55%, ${tint[2]} 100%)`) : { backgroundColor: panel.fill };
   const dark = useScheme() === 'dark';
   const rows = Children.toArray(children).filter(isValidElement);
   return (
@@ -41,13 +63,15 @@ export function Section({ header, footer, children, inset = 62 }: { header?: str
       )}
       {/* The shadow on the outside, the clipping inside: iOS drops the shadow of a view that clips. */}
       <View style={{ borderRadius: PANEL_RADIUS, borderCurve: 'continuous', boxShadow: dark ? undefined : shadows.card }}>
-        <View style={{ backgroundColor: panel.fill, borderRadius: PANEL_RADIUS, borderCurve: 'continuous', borderWidth: 1, borderColor: panel.edge, overflow: 'hidden' }}>
-          {rows.map((row, i) => (
-            <View key={row.key ?? i}>
-              {row}
-              {i < rows.length - 1 && <View style={{ height: 0.5, marginLeft: inset, backgroundColor: panel.hairline }} />}
-            </View>
-          ))}
+        <View style={{ ...fill, borderRadius: PANEL_RADIUS, borderCurve: 'continuous', borderWidth: 1, borderColor: panel.edge, overflow: 'hidden' }}>
+          <GlyphColour value={glyph ?? null}>
+            {rows.map((row, i) => (
+              <View key={row.key ?? i}>
+                {row}
+                {i < rows.length - 1 && <View style={{ height: 0.5, marginLeft: inset, backgroundColor: panel.hairline }} />}
+              </View>
+            ))}
+          </GlyphColour>
         </View>
       </View>
       {footer && (
@@ -58,6 +82,10 @@ export function Section({ header, footer, children, inset = 62 }: { header?: str
     </View>
   );
 }
+
+/** A coloured panel's glyph colour, for its rows (null on the usual panels, whose glyphs keep the one calm tint). */
+const GlyphContext = createContext<string | null>(null);
+const GlyphColour = GlyphContext.Provider;
 
 /** Panels are rounder than cells were: the Games app's big soft corners. */
 export const PANEL_RADIUS = 26;
@@ -94,7 +122,9 @@ export function Row({ title, subtitle, detail, icon, leading, trailing, accessor
   const dark = useScheme() === 'dark';
   // One calm tint for every glyph (pale blue over dark panels, the brand blue on light), so a list reads as one
   // set; Premium's crown stays gold and red stays red (delete, leave).
-  const glyph = (c: string) => (/crown|star/.test(icon?.symbol ?? '') ? brand.gold : c === (colors.red as unknown) ? (colors.red as string) : dark ? '#cfe0ff' : brand.violet);
+  const panelGlyph = use(GlyphContext);
+  const glyph = (c: string) =>
+    /crown|star/.test(icon?.symbol ?? '') ? brand.gold : c === (colors.red as unknown) ? (colors.red as string) : (panelGlyph ?? (dark ? '#cfe0ff' : brand.violet));
   const body = (
     <View style={{ minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: spacing.md, paddingVertical: spacing.sm }}>
       {icon && (

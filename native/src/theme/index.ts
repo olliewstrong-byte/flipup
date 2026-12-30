@@ -1,6 +1,6 @@
 // The app's one theme entry point: import { spacing, useColors } from '@/theme'.
 export { minTap, motion, radius, spacing } from '@design/tokens';
-export { brand, cardColors, gradients, party } from './brand';
+export { brand, cardColors, gradients, party, trainGlyphs } from './brand';
 export { isIOS, useColors, usePlainColors, type Colors } from './colors';
 export { gradient } from './gradient';
 export { useShadows } from './shadows';

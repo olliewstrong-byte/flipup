@@ -43,7 +43,7 @@ const S = {
   friends: `${glow('rgba(31,164,99,.5)')}${head('Your friends.', 'One table.', '#4fe08f')}${sub('Up to 9 players on their own iPhones. Bots fill the empty seats.')}
     ${phone('02-holdem.jpg')}
     ${chip('Nice hand!', { x: 30, y: 960, tilt: -4 })}${chip('Big bet?', { x: 900, y: 1240, tilt: 5 })}${chip('Run it twice!', { x: 60, y: 2050, tilt: 3 })}`,
-  coach: `${glow('rgba(37,87,214,.65)', 'rgba(245,183,0,.18)')}${free('Free')}${head('Play real hands.', 'Get coached.', BLUE)}${sub('1,400 real hands. Make the call, see why.')}
+  coach: `${glow('rgba(37,87,214,.65)', 'rgba(245,183,0,.18)')}${free('Free')}${head('Play real hands.', 'Get coached.', BLUE)}${sub('Real hands from the pros. Make the call, see why.')}
     ${phone('06c-hand-coach-4-turn.jpg')}
     ${zoom('06c-hand-coach-4-turn.jpg', [40, 1760, 1240, 720], { x: 30, y: 1960, scale: 1.0, ring: 'rgba(255,204,51,.7)' })}`,
   dice: `${glow('rgba(245,135,31,.6)', 'rgba(232,65,79,.3)')}${tag()}${head('Roll the die.', 'Swap the river.', '#ffad5c')}${sub('Die on the River')}
