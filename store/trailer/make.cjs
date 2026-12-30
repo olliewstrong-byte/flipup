@@ -38,24 +38,24 @@ const at = (clip, from) => {
 // The scenes, in order. `head` is two lines (the second in `accent`), `pill` a small label over it, `fresh` false
 // for a scene that carries on the one before it (a hard cut, the headline already in place).
 const SCENES = [
-  { clip: '01-home', from: 1.0, dur: 4.5, head: ['Poker night.', 'Reinvented.'], sub: "Texas Hold'em and 12 mini games, with friends or bots", accent: GOLD, glow: [glowOf('#f5871f'), 'rgba(37,87,214,.45)'] },
+  { clip: '01-home', from: 0.4, dur: 4.5, head: ['Poker night.', 'Reinvented.'], sub: "Texas Hold'em and 12 mini games, with friends or bots", accent: GOLD, glow: [glowOf('#f5871f'), 'rgba(37,87,214,.45)'] },
   // The owner's ask: say up front that Premium unlocks it all, its price, the $1 first month and the yearly saving.
   { still: 'premium', dur: 4.5 },
   ...[
     ['02-dice', 'dice', 'moment+3.0', 'Roll the die on the river. It can swap the card.'],
-    ['03-ghost', 'ghost', 'moment-0.4', 'A ghost plays every pot. Beat it for its bounty.'],
-    ['04-crucifix', 'crucifix', 'moment-1.6', 'Nine cards in a cross. Pick your line.'],
-    ['05-power', 'power', 'moment-0.6', 'A secret power card every hand.'],
-    ['06-deuces', 'deuces', 'moment-0.4', 'Every 2 is wild.'],
+    ['03-ghost', 'ghost', 44.3, 'A ghost plays every pot. Beat it for its bounty.'],
+    ['04-crucifix', 'crucifix', 48.4, 'Nine cards in a cross. Pick your line.'],
+    ['05-power', 'power', 5.3, 'A secret power card every hand.'],
+    ['06-deuces', 'deuces', 49.6, 'Every 2 is wild.'],
   ].map(([clip, id, from, sub], i) => ({ clip, from, dur: 2.3, head: ['13 ways', 'to play.'], sub, accent: '#ffad5c', glow: [glowOf(games[id].field, 0.6), 'rgba(37,87,214,.35)'], pill: games[id].name, fresh: i === 0 })),
   { clip: '07-lobby', from: 'seat-0-1.5', dur: 4.5, head: ['Friends join', 'with a code.'], sub: 'Up to 9 players on their own phones. No accounts.', accent: GREEN, glow: [glowOf('#1fa463', 0.5), 'rgba(37,87,214,.4)'] },
   { clip: '08-allin', from: 'allin-1.5', dur: 5, head: ['Bots fill the seats.', 'And talk back.'], sub: '40 bots, each with their own style', accent: GREEN, glow: [glowOf('#1fa463', 0.55), 'rgba(245,183,0,.18)'], size: 84 },
-  { clip: '09-botlab', from: 0.6, dur: 4.5, head: ['Build your', 'own bots.'], sub: 'Set how they play, then sit them at your table', accent: '#7fd3ff', glow: [glowOf('#4db5ee', 0.5), 'rgba(123,87,201,.35)'] },
-  { clip: '10-hand', from: 'decide-flop-1.0', dur: 5.5, head: ['Play real pro hands.', 'Get coached.'], sub: 'Make each call, then see why', accent: BLUE, glow: ['rgba(37,87,214,.65)', 'rgba(245,183,0,.18)'], size: 84 },
+  { clip: '09-botlab', from: 0.3, dur: 4.5, head: ['Build your', 'own bots.'], sub: 'Set how they play, then sit them at your table', accent: '#7fd3ff', glow: [glowOf('#4db5ee', 0.5), 'rgba(123,87,201,.35)'] },
+  { clip: '10-hand', from: 9.3, dur: 5.5, head: ['Play real pro hands.', 'Get coached.'], sub: 'Make each call, then see why', accent: BLUE, glow: ['rgba(37,87,214,.65)', 'rgba(245,183,0,.18)'], size: 84 },
   // Theory: every chapter scrolled past at twice the speed, then one chapter's worked examples under the same headline.
   { clip: '11-theory', from: 1.0, dur: 4.2, speed: 2, head: ['A full', 'poker course.'], sub: '56 chapters, from the basics to the pros', accent: GOLD, glow: ['rgba(37,87,214,.6)', 'rgba(245,183,0,.22)'] },
   { clip: '11-theory', from: 'chapter+2.4', dur: 3.4, head: ['A full', 'poker course.'], sub: 'Worked examples in every section', accent: GOLD, glow: ['rgba(37,87,214,.6)', 'rgba(245,183,0,.22)'], fresh: false },
-  { clip: '12-stats', from: 1.0, dur: 4.2, speed: 1.6, head: ['Track', 'every hand.'], sub: 'Your style, all-ins, streaks and more', accent: GREEN, glow: ['rgba(37,87,214,.6)', glowOf('#1fa463', 0.3)] },
+  { clip: '12-stats', from: 0.2, dur: 4.4, speed: 1.6, head: ['Track', 'every hand.'], sub: 'Your style, all-ins, streaks and more', accent: GREEN, glow: ['rgba(37,87,214,.6)', glowOf('#1fa463', 0.3)] },
 ];
 const END = 3.5;
 // Premium's prices as set in App Store Connect (US dollars); the saving is worked out as the app does (yearlySaving()).
