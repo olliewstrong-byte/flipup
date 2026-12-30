@@ -86,6 +86,7 @@ jobs:
 
       - name: Shoot on each iPhone
         env:
+          TRAILER: ${{ inputs.trailer && '1' || '' }}
           APPEARANCE: ${{ inputs.appearance }}
           ONLY: ${{ inputs.only }}
           OUT: ${{ runner.temp }}/store-screenshots
@@ -103,6 +104,28 @@ jobs:
             # A fresh simulator drops in a one-off "Ready for Apple Intelligence" notification a little after it
             # boots: let it come and go before the app opens.
             sleep 90
+            if [ "$TRAILER" = "1" ]; then
+              # The trailer: a fresh launch of the app for each scene, at most 6 minutes each, so one scene that
+              # hangs can't take the rest with it. The host keeps every clip's moments in marks.json.
+              for scene in ${ONLY:-01 02 03 04 05 06 07 08 09 10 11 12}; do
+                node scripts/storeshots/host.mjs "$udid" "$OUT/$folder" "$scene" >> "$RUNNER_TEMP/host-$folder.log" 2>&1 &
+                host=$!
+                sleep 2
+                xcrun simctl launch "$udid" com.clodexstudios.flipup
+                for i in $(seq 1 72); do
+                  if ! kill -0 $host 2>/dev/null; then break; fi
+                  sleep 5
+                done
+                if kill -0 $host 2>/dev/null; then echo "scene $scene ran out of time" >> "$RUNNER_TEMP/host-$folder.log"; kill $host; sleep 2; fi
+                xcrun simctl terminate "$udid" com.clodexstudios.flipup || true
+                pkill -INT -f "recordVideo" || true
+                sleep 3
+              done
+              cat "$RUNNER_TEMP/host-$folder.log"
+              xcrun simctl shutdown "$udid" || true
+              echo "::endgroup::"
+              return 0
+            fi
             node scripts/storeshots/host.mjs "$udid" "$OUT/$folder" $ONLY > "$RUNNER_TEMP/host-$folder.log" 2>&1 &
             host=$!
             sleep 2

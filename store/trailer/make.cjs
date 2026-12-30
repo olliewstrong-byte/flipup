@@ -38,22 +38,24 @@ const at = (clip, from) => {
 // The scenes, in order. `head` is two lines (the second in `accent`), `pill` a small label over it, `fresh` false
 // for a scene that carries on the one before it (a hard cut, the headline already in place).
 const SCENES = [
-  { clip: '01-home', from: 1.0, dur: 4.5, head: ['Poker night.', 'Reinvented.'], accent: GOLD, glow: [glowOf('#f5871f'), 'rgba(37,87,214,.45)'] },
+  { clip: '01-home', from: 1.0, dur: 4.5, head: ['Poker night.', 'Reinvented.'], sub: "Texas Hold'em and 12 mini games, with friends or bots", accent: GOLD, glow: [glowOf('#f5871f'), 'rgba(37,87,214,.45)'] },
   // The owner's ask: say up front that Premium unlocks it all, its price, the $1 first month and the yearly saving.
   { still: 'premium', dur: 4.5 },
   ...[
-    ['02-dice', 'dice', 'moment+3.0'],
-    ['03-ghost', 'ghost', 'moment-0.4'],
-    ['04-crucifix', 'crucifix', 'moment-1.6'],
-    ['05-power', 'power', 'moment-0.6'],
-    ['06-deuces', 'deuces', 'moment-0.4'],
-  ].map(([clip, id, from], i) => ({ clip, from, dur: 1.8, head: ['13 ways', 'to play.'], accent: '#ffad5c', glow: [glowOf(games[id].field, 0.6), 'rgba(37,87,214,.35)'], pill: games[id].name, fresh: i === 0 })),
-  { clip: '07-lobby', from: 'seat-0-1.5', dur: 4.5, head: ['Friends join', 'with a code.'], accent: GREEN, glow: [glowOf('#1fa463', 0.5), 'rgba(37,87,214,.4)'] },
-  { clip: '08-allin', from: 'allin-1.5', dur: 5, head: ['Bots fill the seats.', 'And talk back.'], accent: GREEN, glow: [glowOf('#1fa463', 0.55), 'rgba(245,183,0,.18)'], size: 84 },
-  { clip: '09-botlab', from: 0.6, dur: 5, head: ['Build your', 'own bots.'], accent: '#7fd3ff', glow: [glowOf('#4db5ee', 0.5), 'rgba(123,87,201,.35)'] },
-  { clip: '10-hand', from: 'decide-flop-1.0', dur: 6, head: ['Play real pro hands.', 'Get coached.'], accent: BLUE, glow: ['rgba(37,87,214,.65)', 'rgba(245,183,0,.18)'], size: 84 },
-  { clip: '11-theory', from: 1.0, dur: 5.5, head: ['A full', 'poker course.'], accent: GOLD, glow: ['rgba(37,87,214,.6)', 'rgba(245,183,0,.22)'], speed: 'theory' },
-  { clip: '12-stats', from: 1.0, dur: 4, head: ['Track', 'every hand.'], accent: GREEN, glow: ['rgba(37,87,214,.6)', glowOf('#1fa463', 0.3)], speed: 'stats' },
+    ['02-dice', 'dice', 'moment+3.0', 'Roll the die on the river. It can swap the card.'],
+    ['03-ghost', 'ghost', 'moment-0.4', 'A ghost plays every pot. Beat it for its bounty.'],
+    ['04-crucifix', 'crucifix', 'moment-1.6', 'Nine cards in a cross. Pick your line.'],
+    ['05-power', 'power', 'moment-0.6', 'A secret power card every hand.'],
+    ['06-deuces', 'deuces', 'moment-0.4', 'Every 2 is wild.'],
+  ].map(([clip, id, from, sub], i) => ({ clip, from, dur: 2.3, head: ['13 ways', 'to play.'], sub, accent: '#ffad5c', glow: [glowOf(games[id].field, 0.6), 'rgba(37,87,214,.35)'], pill: games[id].name, fresh: i === 0 })),
+  { clip: '07-lobby', from: 'seat-0-1.5', dur: 4.5, head: ['Friends join', 'with a code.'], sub: 'Up to 9 players on their own phones. No accounts.', accent: GREEN, glow: [glowOf('#1fa463', 0.5), 'rgba(37,87,214,.4)'] },
+  { clip: '08-allin', from: 'allin-1.5', dur: 5, head: ['Bots fill the seats.', 'And talk back.'], sub: '40 bots, each with their own style', accent: GREEN, glow: [glowOf('#1fa463', 0.55), 'rgba(245,183,0,.18)'], size: 84 },
+  { clip: '09-botlab', from: 0.6, dur: 4.5, head: ['Build your', 'own bots.'], sub: 'Set how they play, then sit them at your table', accent: '#7fd3ff', glow: [glowOf('#4db5ee', 0.5), 'rgba(123,87,201,.35)'] },
+  { clip: '10-hand', from: 'decide-flop-1.0', dur: 5.5, head: ['Play real pro hands.', 'Get coached.'], sub: 'Make each call, then see why', accent: BLUE, glow: ['rgba(37,87,214,.65)', 'rgba(245,183,0,.18)'], size: 84 },
+  // Theory: every chapter scrolled past at twice the speed, then one chapter's worked examples under the same headline.
+  { clip: '11-theory', from: 1.0, dur: 4.2, speed: 2, head: ['A full', 'poker course.'], sub: '56 chapters, from the basics to the pros', accent: GOLD, glow: ['rgba(37,87,214,.6)', 'rgba(245,183,0,.22)'] },
+  { clip: '11-theory', from: 'chapter+2.4', dur: 3.4, head: ['A full', 'poker course.'], sub: 'Worked examples in every section', accent: GOLD, glow: ['rgba(37,87,214,.6)', 'rgba(245,183,0,.22)'], fresh: false },
+  { clip: '12-stats', from: 1.0, dur: 4.2, speed: 1.6, head: ['Track', 'every hand.'], sub: 'Your style, all-ins, streaks and more', accent: GREEN, glow: ['rgba(37,87,214,.6)', glowOf('#1fa463', 0.3)] },
 ];
 const END = 3.5;
 // Premium's prices as set in App Store Connect (US dollars); the saving is worked out as the app does (yearlySaving()).
@@ -66,8 +68,9 @@ const CSS = `*{box-sizing:border-box;margin:0}
 body{width:${W}px;height:${H}px;overflow:hidden;position:relative;font-family:'Inter Display',Inter,sans-serif;-webkit-font-smoothing:antialiased;background:transparent;color:#fff}
 .bg{position:absolute;inset:0;background:#05060c}
 .glow{position:absolute;inset:0}
-h1{position:absolute;left:40px;right:40px;top:150px;text-align:center;font-weight:800;letter-spacing:-0.04em;line-height:1.0}
+h1{position:absolute;left:40px;right:40px;top:130px;text-align:center;font-weight:800;letter-spacing:-0.04em;line-height:1.0}
 .pill{position:absolute;left:50%;top:70px;transform:translateX(-50%);padding:10px 26px;border-radius:999px;font-size:34px;font-weight:700;letter-spacing:.02em;white-space:nowrap;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.3)}
+.sub{position:absolute;left:60px;right:60px;top:362px;text-align:center;font-size:38px;font-weight:600;line-height:1.2;color:rgba(255,255,255,.82)}
 .phone{position:absolute;left:${SCREEN_X - BEZEL}px;top:${SCREEN_Y - BEZEL}px;width:${SCREEN_W + BEZEL * 2}px;height:${SCREEN_H + BEZEL * 2}px;border-radius:112px;background:linear-gradient(135deg,#8b8f97,#3a3d44 30%,#25272c 60%,#6d7178)}
 .phone:before{content:'';position:absolute;inset:7px;border-radius:105px;background:#0a0a0b}
 .hole{position:absolute;left:${SCREEN_X}px;top:${SCREEN_Y}px;width:${SCREEN_W}px;height:${SCREEN_H}px;border-radius:92px;background:#000}
@@ -105,7 +108,7 @@ async function stills() {
     const glow = `<div class="glow" style="background:radial-gradient(900px 760px at 50% 26%, ${s.glow[0]}, transparent 70%),radial-gradient(900px 700px at 50% 100%, ${s.glow[1]}, transparent 70%)"></div>`;
     await shot(`<div class="bg"></div>${glow}<div class="phone"></div>`, `bg-${i}.png`);
     const size = s.size ?? 104;
-    await shot(`${s.pill ? `<div class="pill">${s.pill}</div>` : ''}<h1 style="font-size:${size}px">${s.head[0]}<br><span style="color:${s.accent}">${s.head[1]}</span></h1>`, `head-${i}.png`, true);
+    await shot(`${s.pill ? `<div class="pill">${s.pill}</div>` : ''}<h1 style="font-size:${size}px">${s.head[0]}<br><span style="color:${s.accent}">${s.head[1]}</span></h1>${s.sub ? `<p class="sub">${s.sub}</p>` : ''}`, `head-${i}.png`, true);
   }
   // The screen's rounded corners, as a mask.
   await shot(`<div class="hole" style="left:0;top:0;background:#fff"></div>`, 'mask-full.png', true);
@@ -136,7 +139,7 @@ function scene(i) {
   const head = fresh ? `[2:v]format=rgba,fade=in:st=0:d=0.35:alpha=1[h]` : `[2:v]format=rgba[h]`;
   const headY = fresh ? `'40*pow(max(0,1-t/0.35),2)'` : '0';
   const filter = [
-    `[0:v]trim=start=${from}:duration=${s.dur},setpts=PTS-STARTPTS,fps=${FPS},scale=${SCREEN_W}:${SCREEN_H}:flags=lanczos,format=rgba[c]`,
+    `[0:v]trim=start=${from}:duration=${s.dur * (s.speed ?? 1)},setpts=(PTS-STARTPTS)/${s.speed ?? 1},fps=${FPS},scale=${SCREEN_W}:${SCREEN_H}:flags=lanczos,format=rgba[c]`,
     `[3:v]format=gray,scale=${SCREEN_W}:${SCREEN_H}[m]`,
     `[c][m]alphamerge[cm]`,
     head,

@@ -9,7 +9,7 @@
 //   node scripts/storeshots/host.mjs <simulator udid> <folder> [screen ...]
 // Needs Xcode's simctl and macOS's sips.
 import { execFileSync, spawn } from 'node:child_process';
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { join } from 'node:path';
 
@@ -24,18 +24,29 @@ const stamp = () => `${Math.round((Date.now() - started) / 1000)}s`;
 const safe = (s) => String(s ?? '').replace(/[^a-z0-9-]/gi, '');
 
 let recording = null;
-const marks = {};
+// Kept across the app's relaunches (one launch a scene), so every clip's moments end up in one file.
+const marksFile = join(out, 'marks.json');
+const marks = existsSync(marksFile) ? JSON.parse(readFileSync(marksFile, 'utf8')) : {};
 function stopRecording() {
   if (!recording) return Promise.resolve();
   const { child, name, at } = recording;
   recording = null;
   return new Promise((done) => {
+    if (child.exitCode !== null || child.signalCode !== null) return done();
     child.on('exit', () => {
       console.log(`[${stamp()}] stopped ${name} (${((Date.now() - at) / 1000).toFixed(1)}s)`);
-      writeFileSync(join(out, 'marks.json'), JSON.stringify(marks, null, 2));
+      writeFileSync(marksFile, JSON.stringify(marks, null, 2));
       done();
     });
-    child.kill('SIGINT');
+    // SIGINT to the whole group (xcrun and the simctl under it), so the clip is finished and the recorder lets go
+    // of the screen; a recording that hasn't ended in 15s is killed.
+    const signal = (sig) => {
+      try {
+        process.kill(-child.pid, sig);
+      } catch {}
+    };
+    signal('SIGINT');
+    setTimeout(() => signal('SIGKILL'), 15000);
   });
 }
 
@@ -63,7 +74,7 @@ const server = createServer(async (req, res) => {
         if (q.action === 'start') {
           await stopRecording();
           const name = safe(q.name);
-          const child = spawn('xcrun', ['simctl', 'io', udid, 'recordVideo', '--codec=h264', '--force', join(out, `${name}.mp4`)], { stdio: 'ignore' });
+          const child = spawn('xcrun', ['simctl', 'io', udid, 'recordVideo', '--codec=h264', '--force', join(out, `${name}.mp4`)], { stdio: 'ignore', detached: true });
           recording = { child, name, at: Date.now() };
           marks[name] = { start: 0 };
           // recordVideo needs a moment before its first frame.
