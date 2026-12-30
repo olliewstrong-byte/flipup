@@ -120,6 +120,7 @@ jobs:
                 xcrun simctl terminate "$udid" com.clodexstudios.flipup || true
                 pkill -INT -f "recordVideo" || true
                 sleep 3
+                ls -la "$OUT/$folder" >> "$RUNNER_TEMP/host-$folder.log"
               done
               cat "$RUNNER_TEMP/host-$folder.log"
               xcrun simctl shutdown "$udid" || true

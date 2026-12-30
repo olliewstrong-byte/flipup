@@ -9,7 +9,7 @@
 //   node scripts/storeshots/host.mjs <simulator udid> <folder> [screen ...]
 // Needs Xcode's simctl and macOS's sips.
 import { execFileSync, spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { join } from 'node:path';
 
@@ -33,8 +33,21 @@ function stopRecording() {
   recording = null;
   return new Promise((done) => {
     if (child.exitCode !== null || child.signalCode !== null) return done();
-    child.on('exit', () => {
-      console.log(`[${stamp()}] stopped ${name} (${((Date.now() - at) / 1000).toFixed(1)}s)`);
+    child.on('exit', async () => {
+      // xcrun can exit before the simctl under it has finished writing the file: wait until no recorder is left
+      // writing this clip and the file is there, or a fresh launch can cut it off (a whole clip went missing so).
+      const file = join(out, `${name}.mp4`);
+      for (let i = 0; i < 60; i++) {
+        let busy = false;
+        try {
+          execFileSync('pgrep', ['-f', `recordVideo.*${name}\\.mp4`]);
+          busy = true;
+        } catch {}
+        if (!busy && existsSync(file)) break;
+        await new Promise((ok) => setTimeout(ok, 500));
+      }
+      const size = existsSync(file) ? statSync(file).size : 0;
+      console.log(`[${stamp()}] stopped ${name} (${((Date.now() - at) / 1000).toFixed(1)}s, ${size} bytes)`);
       writeFileSync(marksFile, JSON.stringify(marks, null, 2));
       done();
     });
