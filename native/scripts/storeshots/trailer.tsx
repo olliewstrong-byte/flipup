@@ -33,7 +33,7 @@ const rec = (name: string) => call('/rec', { name, action: 'start' });
 const stop = () => call('/rec', { action: 'stop' });
 const mark = (name: string) => call('/mark', { name });
 
-type G = { __storeSwipe?: (i: number) => void; __storeDial?: (patch: Record<string, number>) => void; __storeScroll?: { scrollTo: (o: { y: number; animated: boolean }) => void } | null; __storeHand?: Shoot };
+type G = { __storeAddBot?: () => void; __storeSwipe?: (i: number) => void; __storeDial?: (patch: Record<string, number>) => void; __storeScroll?: { scrollTo: (o: { y: number; animated: boolean }) => void } | null; __storeHand?: Shoot };
 type Shoot = { phase: string; decision?: { street: string; answer: unknown }; start: () => void; choose: (c: unknown) => void; carryOn: () => void };
 const g = globalThis as G;
 
@@ -94,6 +94,7 @@ async function home(): Promise<void> {
   router.replace('/');
   await sleep(4000);
   await rec('01-home');
+  await sleep(3500); // simctl's recording takes a moment to start
   await sleep(1500);
   for (let i = 1; i <= 7; i++) {
     g.__storeSwipe?.(i);
@@ -114,38 +115,15 @@ async function table(name: string, variant: Variant, bots: number, ready: (h: Ha
   router.push('/table');
   await sleep(800);
   await rec(name);
+  await sleep(3500); // simctl's recording takes a moment to start
   const ok = await playUntil(ready, after, 4 * 60_000, () => mark('moment'));
   await stop();
   await log(`${name}: ${ok ? 'recorded' : 'recorded, but the moment never came'}`);
 }
 
-/** Texas Hold'em with the bots chatty: you move all in on the flop and the hand runs out. */
+/** Texas Hold'em with the bots chatty, played to a showdown (you call along), so their talk and the result show. */
 async function allIn(): Promise<void> {
-  leaveTable();
-  router.dismissAll();
-  const settings = { ...withVariant({ ...DEFAULT_SETTINGS }, 'holdem'), turnSeconds: 0, rebuys: true };
-  openLocalTable(settings, 5, 'Alex', '😎');
-  dispatch({ type: 'start' });
-  router.push('/table');
-  await sleep(800);
-  await rec('08-allin');
-  let shoved = false;
-  const ok = await playUntil(
-    (h, _g, m) => {
-      if (!shoved && !h.result && h.toAct === m && h.street === 'flop') {
-        shoved = true;
-        void mark('allin');
-        dispatch({ type: 'act', hand: h.number, seq: h.seq, move: 'allin' });
-        return false;
-      }
-      return shoved && !!h.result;
-    },
-    5000,
-    4 * 60_000,
-    () => mark('result'),
-  );
-  await stop();
-  await log(`08-allin: ${ok ? 'recorded' : 'recorded, but no all-in came'}`);
+  await table('08-allin', 'holdem', 5, (h) => !!h.result && h.seats.filter((x) => !x.folded).length > 2, 5500);
 }
 
 /** Play with friends: the lobby opens with its code, then seats fill one by one. */
@@ -154,10 +132,11 @@ async function lobby(): Promise<void> {
   router.dismissAll();
   await sleep(900);
   await rec('07-lobby');
+  await sleep(3500); // simctl's recording takes a moment to start
   router.push({ pathname: '/play-friends', params: { variant: 'holdem' } });
   await sleep(5000);
   for (let i = 0; i < 4; i++) {
-    dispatch({ type: 'addBot' });
+    g.__storeAddBot?.();
     await mark(`seat-${i}`);
     await sleep(1100);
   }
@@ -175,6 +154,7 @@ async function botLab(): Promise<void> {
   router.push({ pathname: '/bot-lab-edit', params: { id: bot.id } });
   await sleep(3000);
   await rec('09-botlab');
+  await sleep(3500); // simctl's recording takes a moment to start
   await sleep(800);
   const ids = ['hands', 'aggression', 'bluffing', 'calling', 'skill'];
   const rounds = [
@@ -201,6 +181,7 @@ async function playTheHand(): Promise<void> {
   router.push({ pathname: '/hand-play', params: { id: 'k9dd-folding-trips' } });
   await sleep(2500);
   await rec('10-hand');
+  await sleep(3500); // simctl's recording takes a moment to start
   await sleep(1500);
   g.__storeHand?.start();
   const end = Date.now() + 3 * 60_000;
@@ -234,6 +215,7 @@ async function theory(): Promise<void> {
   router.push('/theory');
   await sleep(2500);
   await rec('11-theory');
+  await sleep(3500); // simctl's recording takes a moment to start
   await sleep(1200);
   for (let y = 500; y <= 9000; y += 500) {
     g.__storeScroll?.scrollTo({ y, animated: true });
@@ -260,6 +242,7 @@ async function stats(): Promise<void> {
   router.push('/stats');
   await sleep(2500);
   await rec('12-stats');
+  await sleep(3500); // simctl's recording takes a moment to start
   await sleep(1200);
   for (let y = 300; y <= 3600; y += 300) {
     g.__storeScroll?.scrollTo({ y, animated: true });

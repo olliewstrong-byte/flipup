@@ -45,6 +45,7 @@ patch(
 );
 // For the trailer: Home's swiper, Bot Lab's dials and the Theory and Stats pages' scroll, moved from the recorder.
 if (trailer) patch('components/home/game-swiper.tsx', '  const to = (i: number) => settle(Math.max(0, Math.min(last, i)), 0);\n', '  const to = (i: number) => settle(Math.max(0, Math.min(last, i)), 0);\n  (globalThis as { __storeSwipe?: unknown }).__storeSwipe = to;\n');
+if (trailer) patch('components/setup/friends-setup.tsx', '  const addBot = () => {\n    if (full) return;', '  (globalThis as { __storeAddBot?: unknown }).__storeAddBot = () => addBot();\n  const addBot = () => {\n    if (full) return;');
 if (trailer) patch('app/bot-lab-edit.tsx', '  const dial = (patch: Partial<LabDials>) => setBot((b) => ({ ...b, dials: { ...b.dials, ...patch } }));\n', '  const dial = (patch: Partial<LabDials>) => setBot((b) => ({ ...b, dials: { ...b.dials, ...patch } }));\n  (globalThis as { __storeDial?: unknown }).__storeDial = dial;\n');
 if (trailer) patch('components/theory/theory-page.tsx', '          <ScrollView\n            key={page}', '          <ScrollView\n            ref={(r) => {\n              (globalThis as { __storeScroll?: unknown }).__storeScroll = r;\n            }}\n            key={page}');
 if (trailer) patch('app/(tabs)/(you)/stats.tsx', '      <ScrollView contentInsetAdjustmentBehavior="automatic"', '      <ScrollView\n        ref={(r) => {\n          (globalThis as { __storeScroll?: unknown }).__storeScroll = r;\n        }}\n        contentInsetAdjustmentBehavior="automatic"');
